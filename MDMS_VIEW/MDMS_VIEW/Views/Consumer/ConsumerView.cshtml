@@ -1,0 +1,718 @@
+﻿@{
+    ViewData["Title"] = "Consumers";
+}
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <button id="loadBtn" class="btn btn-primary">
+            <i class="bi bi-arrow-clockwise"></i> Load Consumers
+        </button>
+        <h2 class="text-primary text-center flex-grow-1"><i class="bi bi-people"></i> Consumer List</h2>
+        <!-- Add Consumer Button Removed -->
+    </div>
+
+    <div class="card shadow-lg p-4">
+        <!-- Filter Section -->
+        <div class="row g-3 mb-4">
+            <!-- Status Dropdown -->
+            <div class="col-md-2">
+                <label class="form-label small text-muted">FilterByStatus</label>
+                <select class="form-select" id="statusDropdown" name="FilterByStatus">
+                    <option value="">-- Status ALL --</option>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+
+            <!-- User ID Input -->
+            <div class="col-md-2">
+                <label class="form-label small text-muted">FilterByUser Id</label>
+                <input type="text" class="form-control" placeholder="Enter User Id" id="userIdInput" name="FilterByUser Id">
+            </div>
+
+            <!-- Consumer ID Input -->
+            <div class="col-md-2">
+                <label class="form-label small text-muted">FilterByConsumer Id</label>
+                <input type="number" class="form-control" placeholder="Enter ID" id="consumerIdInput" name="FilterByConsumerId">
+            </div>
+
+            <!-- Name Search Dropdown -->
+            <div class="col-md-2">
+                <label class="form-label small text-muted">FilterByName</label>
+                <select id="consumerDropdown" class="form-select" name="FilterByName">
+                    <option value="">Search by name</option>
+                </select>
+            </div>
+
+            <!-- Clear Filters Button -->
+            <div class="col-md-1">
+                <label class="form-label small text-muted">&nbsp;</label>
+                <button class="btn btn-outline-danger w-100" id="clearFiltersBtn" title="Clear all filters">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="consumers" class="table-responsive"></div>
+    </div>
+</div>
+
+<!-- Modal for Edit Only -->
+<div class="modal fade" id="consumerModal" tabindex="-1" aria-labelledby="consumerModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="consumerModalLabel">Edit Consumer</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="consumerForm">
+                    <input type="hidden" id="consumerId" />
+                    <div class="mb-3">
+                        <label for="name" class="form-label fw-semibold">Name *</label>
+                        <input type="text" id="name" class="form-control" placeholder="Enter consumer name" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="userId" class="form-label fw-semibold">User ID *</label>
+                        <input type="text" id="userId" class="form-control" placeholder="Enter user ID" required readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label for="address" class="form-label fw-semibold">Address</label>
+                        <textarea id="address" class="form-control" placeholder="Enter address" rows="2"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="phone" class="form-label fw-semibold">Phone *</label>
+                        <input type="text" id="phone" class="form-control" placeholder="Enter 10-digit phone number" required maxlength="10" />
+                        <div class="form-text">Phone number must be exactly 10 digits</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-semibold">Email *</label>
+                        <input type="email" id="email" class="form-control" placeholder="Enter email" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="status" class="form-label fw-semibold">Status *</label>
+                        <select id="status" class="form-control" required>
+                            <option value="">-- Select Status --</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Update Consumer</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- jQuery + Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    let consumersData = [];
+    let currentPage = 1;
+    const pageSize = 5;
+    let filteredData = [];
+
+    // ✅ Load all consumers
+    $("#loadBtn").click(loadAllConsumers);
+
+    function loadAllConsumers() {
+        const token = localStorage.getItem("jwtToken");
+
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        $.ajax({
+            url: "https://localhost:7145/api/Consumer/GetAllConsumers",
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                consumersData = data;
+                filteredData = [...data];
+                populateDropdown(data);
+                currentPage = 1;
+                renderConsumerTable();
+            },
+            error: function (xhr) {
+                if (xhr.status === 401) {
+                    $("#consumers").html("<p class='text-danger'>Unauthorized. Please login again.</p>");
+                } else {
+                    $("#consumers").html("<p class='text-danger'>Error fetching data.</p>");
+                }
+            }
+        });
+    }
+
+    // ✅ Populate dropdown with consumer names
+    function populateDropdown(data) {
+        let options = "<option value=''>Search by name</option>";
+        const uniqueNames = [...new Set(data.map(c => c.name))].sort();
+        uniqueNames.forEach(name => {
+            options += `<option value='${name}'>${name}</option>`;
+        });
+        $("#consumerDropdown").html(options);
+    }
+
+    // ✅ Filter by Status
+    $("#statusDropdown").change(function () {
+        const status = $(this).val();
+        if (!status) {
+            loadAllConsumers();
+            return;
+        }
+
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        $("#consumers").html("<p class='text-muted text-center'>Loading...</p>");
+
+        $.ajax({
+            url: `https://localhost:7145/api/Consumer/GetByStatus/${encodeURIComponent(status)}`,
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                if (data) {
+                    consumersData = Array.isArray(data) ? data : [data];
+                    filteredData = [...consumersData];
+                    currentPage = 1;
+                    renderConsumerTable();
+                } else {
+                    consumersData = [];
+                    filteredData = [];
+                    $("#consumers").html("<p class='text-danger text-center'>No consumers found with that status.</p>");
+                }
+            },
+            error: function (xhr) {
+                if (xhr.status === 404) {
+                    consumersData = [];
+                    filteredData = [];
+                    $("#consumers").html("<p class='text-danger text-center'>No consumers found with that status.</p>");
+                } else {
+                    $("#consumers").html("<p class='text-danger text-center'>Error fetching consumer data.</p>");
+                }
+            }
+        });
+    });
+
+    // ✅ Filter by User ID
+    $("#userIdInput").on('input', function() {
+        const userId = $(this).val();
+        if (!userId) {
+            loadAllConsumers();
+            return;
+        }
+
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        $("#consumers").html("<p class='text-muted text-center'>Loading...</p>");
+
+        $.ajax({
+            url: `https://localhost:7145/api/Consumer/GetByUserId/${encodeURIComponent(userId)}`,
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                if (data) {
+                    consumersData = Array.isArray(data) ? data : [data];
+                    filteredData = [...consumersData];
+                    currentPage = 1;
+                    renderConsumerTable();
+                } else {
+                    consumersData = [];
+                    filteredData = [];
+                    $("#consumers").html("<p class='text-danger text-center'>No consumers found with that User ID.</p>");
+                }
+            },
+            error: function (xhr) {
+                if (xhr.status === 404) {
+                    consumersData = [];
+                    filteredData = [];
+                    $("#consumers").html("<p class='text-danger text-center'>No consumers found with that User ID.</p>");
+                } else {
+                    $("#consumers").html("<p class='text-danger text-center'>Error fetching consumer data.</p>");
+                }
+            }
+        });
+    });
+
+    // ✅ Filter by Consumer ID
+    $("#consumerIdInput").on('input', function() {
+        const consumerId = $(this).val();
+        if (!consumerId) {
+            loadAllConsumers();
+            return;
+        }
+
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        $("#consumers").html("<p class='text-muted text-center'>Loading...</p>");
+
+        $.ajax({
+            url: `https://localhost:7145/api/Consumer/GetById/${encodeURIComponent(consumerId)}`,
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                if (data) {
+                    consumersData = Array.isArray(data) ? data : [data];
+                    filteredData = [...consumersData];
+                    currentPage = 1;
+                    renderConsumerTable();
+                } else {
+                    consumersData = [];
+                    filteredData = [];
+                    $("#consumers").html("<p class='text-danger text-center'>No consumer found with that Consumer ID.</p>");
+                }
+            },
+            error: function (xhr) {
+                if (xhr.status === 404) {
+                    consumersData = [];
+                    filteredData = [];
+                    $("#consumers").html("<p class='text-danger text-center'>No consumer found with that Consumer ID.</p>");
+                } else {
+                    $("#consumers").html("<p class='text-danger text-center'>Error fetching consumer data.</p>");
+                }
+            }
+        });
+    });
+
+    // ✅ Filter by Name
+    $("#consumerDropdown").change(function () {
+        const name = $(this).val();
+        if (!name) {
+            loadAllConsumers();
+            return;
+        }
+
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        $("#consumers").html("<p class='text-muted text-center'>Loading...</p>");
+
+        $.ajax({
+            url: `https://localhost:7145/api/Consumer/GetByName/${encodeURIComponent(name)}`,
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                if (data) {
+                    consumersData = Array.isArray(data) ? data : [data];
+                    filteredData = [...consumersData];
+                    currentPage = 1;
+                    renderConsumerTable();
+                } else {
+                    consumersData = [];
+                    filteredData = [];
+                    $("#consumers").html("<p class='text-danger text-center'>No consumer found with that name.</p>");
+                }
+            },
+            error: function (xhr) {
+                if (xhr.status === 404) {
+                    consumersData = [];
+                    filteredData = [];
+                    $("#consumers").html("<p class='text-danger text-center'>No consumer found with that name.");
+                } else {
+                    $("#consumers").html("<p class='text-danger text-center'>Error fetching consumer data.</p>");
+                }
+            }
+        });
+    });
+
+    // ✅ Clear all filters
+    $("#clearFiltersBtn").click(function() {
+        $("#statusDropdown").val('');
+        $("#userIdInput").val('');
+        $("#consumerIdInput").val('');
+        $("#consumerDropdown").val('');
+        loadAllConsumers();
+    });
+
+    // ✅ Open Modal for Edit Consumer
+    $(document).on("click", ".editBtn", function () {
+        const id = $(this).data("id");
+        const consumer = consumersData.find(consumer => consumer.consumerId === id);
+        if (consumer) {
+            $("#consumerId").val(consumer.consumerId);
+            $("#name").val(consumer.name);
+            $("#userId").val(consumer.userId);
+            $("#address").val(consumer.address || '');
+            $("#phone").val(consumer.phone || '');
+            $("#email").val(consumer.email || '');
+            $("#status").val(consumer.status);
+
+            // Make UserId field read-only in Edit mode
+            $("#userId").prop('readonly', true);
+
+            $("#consumerModalLabel").text("Edit Consumer");
+            $("#consumerModal").modal("show");
+        }
+    });
+
+    //✅ Delete Consumer
+    $(document).on("click", ".deleteBtn", function () {
+        const id = $(this).data("id");
+        const consumer = consumersData.find(consumer => consumer.consumerId === id);
+
+        if (consumer && confirm(`Are you sure you want to delete ${consumer.name}?`)) {
+            const token = localStorage.getItem("jwtToken");
+
+            if (!token) {
+                alert("Please login first!");
+                window.location.href = "/Auth/Login";
+                return;
+            }
+
+            $.ajax({
+                url: `https://localhost:7145/api/Consumer/Delete/${id}`,
+                type: "DELETE",
+                headers: { "Authorization": "Bearer " + token },
+                success: function () {
+                    loadAllConsumers();
+                    alert("Consumer deleted successfully!");
+                },
+                error: function (xhr) {
+                    if (xhr.status === 403) {
+                        alert("Access denied. You don't have permission to delete consumers.");
+                    } else {
+                        alert("Error deleting consumer.");
+                    }
+                    console.error("Delete error:", xhr);
+                }
+            });
+        }
+    });
+
+    // ✅ Get current user from JWT token
+    function getCurrentUserFromToken() {
+        const token = localStorage.getItem("jwtToken");
+        if (token) {
+            try {
+                const payload = JSON.parse(atob(token.split('.')[1]));
+                return payload.role || payload.username || 'system';
+            } catch (e) {
+                return 'system';
+            }
+        }
+        return 'system';
+    }
+
+    // ✅ Format date to YYYY-MM-DD for DateOnly
+    function getCurrentDateOnly() {
+        const today = new Date();
+        return today.toISOString().split('T')[0]; // Returns YYYY-MM-DD
+    }
+
+    // ✅ Submit Consumer Form (Edit only)
+    $("#consumerForm").submit(function (e) {
+        e.preventDefault();
+
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        const currentUser = getCurrentUserFromToken();
+        const currentDate = getCurrentDateOnly();
+
+        const consumer = {
+            consumerId: $("#consumerId").val() || 0,
+            name: $("#name").val(),
+            userId: $("#userId").val(),
+            address: $("#address").val() || null,
+            phone: $("#phone").val(),
+            email: $("#email").val(),
+            status: $("#status").val()
+        };
+
+        // Phone number validation - must be exactly 10 digits
+        const phone = consumer.phone;
+        if (!phone || phone.length !== 10 || !/^\d+$/.test(phone)) {
+            alert("Phone number must be exactly 10 digits (numbers only).");
+            return;
+        }
+
+        // Set created/updated fields for edit
+        const originalConsumer = consumersData.find(c => c.consumerId == consumer.consumerId);
+        if (originalConsumer) {
+            consumer.createdAt = originalConsumer.createdAt;
+            consumer.createdBy = originalConsumer.createdBy;
+        }
+        consumer.updatedAt = currentDate;
+        consumer.updatedBy = currentUser;
+
+        $.ajax({
+            url: `https://localhost:7145/api/Consumer/UpdateConsumer/${consumer.consumerId}`,
+            type: "PUT",
+            headers: {
+                "Authorization": "Bearer " + token,
+                "Content-Type": "application/json"
+            },
+            data: JSON.stringify(consumer),
+            success: function () {
+                $("#consumerModal").modal("hide");
+                loadAllConsumers();
+                alert('Consumer updated successfully!');
+            },
+            error: function (xhr) {
+                let errorMessage = "Error updating consumer.";
+
+                // Handle HTTP 403 separately
+                if (xhr.status === 403) {
+                    alert("Access denied. You don't have permission to modify consumers.");
+                    return;
+                }
+
+                // Handle SQL exceptions under HTTP 500
+                if (xhr.status === 500) {
+                    const responseText = xhr.responseText;
+
+                    // Check for duplicate email constraint
+                    if (responseText.includes("UQ__Consumer__A9D10534BE892C99") ||
+                        responseText.includes("duplicate key value") && responseText.includes("john@example.com")) {
+                        errorMessage = "Error: A consumer with this email address already exists. Please use a different email address.";
+                    }
+                    // Check for duplicate phone constraint
+                    else if (responseText.includes("UQ__Consumer__5C7E359E5A4F62CD") ||
+                             responseText.includes("duplicate key value") && responseText.includes("9876543210")) {
+                        errorMessage = "Error: A consumer with this phone number already exists. Please use a different phone number.";
+                    }
+                    // Check for duplicate user ID constraint
+                    else if (responseText.includes("UQ_Consumers_UserId") ||
+                             responseText.includes("duplicate key value") && responseText.includes("UserId")) {
+                        errorMessage = "Error: This User ID is already associated with another consumer. Please use a different User ID.";
+                    }
+                    // Check for user foreign key constraint
+                    else if (responseText.includes("FK__Consumers__UserI__14270015") ||
+                             responseText.includes("FOREIGN KEY constraint") && responseText.includes("dbo.Users")) {
+                        errorMessage = "Error: The specified User ID does not exist. Please enter a valid User ID.";
+                    }
+                    // Check for tariff foreign key constraint
+                    else if (responseText.includes("TariffId") && responseText.includes("FOREIGN KEY constraint") ||
+                             responseText.includes("dbo.Tariffs")) {
+                        errorMessage = "Error: The specified Tariff ID does not exist. Please enter a valid Tariff ID.";
+                    }
+                    // Generic unique constraint violation
+                    else if (responseText.includes("2627") || responseText.includes("UNIQUE KEY constraint")) {
+                        errorMessage = "Error: Duplicate information detected. Please check all fields for uniqueness.";
+                    }
+                    // Generic foreign key violation
+                    else if (responseText.includes("547") || responseText.includes("FOREIGN KEY constraint")) {
+                        errorMessage = "Error: Referenced record does not exist. Please check all reference IDs.";
+                    }
+                    // Generic SQL exception
+                    else if (responseText.includes("SqlException") || responseText.includes("DbUpdateException")) {
+                        errorMessage = "Error: Database operation failed. Please check your input data.";
+                    }
+                }
+
+                alert(errorMessage);
+                console.error("Save error:", xhr);
+                console.error("Error details:", xhr.responseText);
+            }
+        });
+    });
+
+    // ✅ Generate page numbers with ellipsis (React-style)
+    function getPageNumbers() {
+        const totalPages = Math.ceil(filteredData.length / pageSize);
+        const pageNumbers = [];
+
+        if (totalPages <= 5) {
+            for (let i = 1; i <= totalPages; i++) {
+                pageNumbers.push(i);
+            }
+        } else {
+            pageNumbers.push(1);
+            let startPage = Math.max(2, currentPage - 1);
+            let endPage = Math.min(totalPages - 1, currentPage + 1);
+
+            if (startPage > 2) {
+                pageNumbers.push('...');
+            }
+
+            for (let i = startPage; i <= endPage; i++) {
+                pageNumbers.push(i);
+            }
+
+            if (endPage < totalPages - 1) {
+                pageNumbers.push('...');
+            }
+
+            pageNumbers.push(totalPages);
+        }
+
+        return pageNumbers;
+    }
+
+    // ✅ Render Table with Enhanced Pagination
+    function renderConsumerTable() {
+        if (!filteredData || filteredData.length === 0) {
+            $("#consumers").html("<p class='text-muted text-center'>No consumers found matching the filters.</p>");
+            return;
+        }
+
+        const totalPages = Math.ceil(filteredData.length / pageSize);
+        const start = (currentPage - 1) * pageSize;
+        const end = start + pageSize;
+        const paginatedData = filteredData.slice(start, end);
+        const pageNumbers = getPageNumbers();
+
+        let html = `
+            <table class='table table-hover align-middle text-center'>
+                <thead class='table-dark'>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>User ID</th>
+                        <th>Address</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+                        <th>Created By</th>
+                        <th>Updated At</th>
+                        <th>Updated By</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `;
+
+        paginatedData.forEach(consumer => {
+            html += `
+                <tr>
+                    <td>${consumer.consumerId}</td>
+                    <td>${consumer.name}</td>
+                    <td>${consumer.userId}</td>
+                    <td>${consumer.address || 'N/A'}</td>
+                    <td>${consumer.phone || 'N/A'}</td>
+                    <td>${consumer.email || 'N/A'}</td>
+                    <td><span class="badge ${consumer.status === 'Active' ? 'bg-success' : 'bg-secondary'}">${consumer.status}</span></td>
+                    <td>${formatDate(consumer.createdAt)}</td>
+                    <td>${consumer.createdBy || 'N/A'}</td>
+                    <td>${formatDate(consumer.updatedAt)}</td>
+                    <td>${consumer.updatedBy || 'N/A'}</td>
+                    <td>
+                        <button class='btn btn-warning btn-sm me-2 editBtn' data-id='${consumer.consumerId}'>
+                            <i class='bi bi-pencil-square'></i> Edit
+                        </button>
+                        <button class='btn btn-danger btn-sm deleteBtn' data-id='${consumer.consumerId}'>
+                            <i class='bi bi-trash'></i> Delete
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+
+        html += `
+                    </tbody>
+                </table>
+
+                <!-- Enhanced Pagination Controls -->
+                <div class='d-flex justify-content-between align-items-center mt-4'>
+                    <button class='btn btn-outline-primary btn-sm' id='prevPage' ${currentPage === 1 ? "disabled" : ""}>
+                        <i class='bi bi-arrow-left'></i> Previous
+                    </button>
+
+                    <div class='d-flex gap-2'>
+        `;
+
+        pageNumbers.forEach((page, index) => {
+            if (page === '...') {
+                html += `<span class='px-3 py-2 text-muted'>...</span>`;
+            } else {
+                html += `
+                    <button class='btn btn-sm ${currentPage === page ? 'btn-primary' : 'btn-outline-primary'} page-number' data-page='${page}'>
+                        ${page}
+                    </button>
+                `;
+            }
+        });
+
+        html += `
+                    </div>
+
+                    <button class='btn btn-outline-primary btn-sm' id='nextPage' ${currentPage === totalPages ? "disabled" : ""}>
+                        Next <i class='bi bi-arrow-right'></i>
+                    </button>
+                </div>
+
+                <div class='text-center mt-2'>
+                    <small class='text-muted'>
+                        Page ${currentPage} of ${totalPages} |
+                        Showing ${paginatedData.length} of ${filteredData.length} consumers
+                    </small>
+                </div>
+            `;
+
+        $("#consumers").html(html);
+
+        $("#prevPage").off('click').click(() => {
+            if (currentPage > 1) {
+                currentPage--;
+                renderConsumerTable();
+            }
+        });
+
+        $("#nextPage").off('click').click(() => {
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderConsumerTable();
+            }
+        });
+
+        $(".page-number").off('click').click(function() {
+            const page = parseInt($(this).data('page'));
+            if (page && page !== currentPage) {
+                currentPage = page;
+                renderConsumerTable();
+            }
+        });
+    }
+
+    // Format date for display
+    function formatDate(dateString) {
+        if (!dateString) return 'N/A';
+        const date = new Date(dateString);
+        return date.toLocaleDateString();
+    }
+
+    // Auto-load consumers when page loads if user is authenticated
+    $(document).ready(function () {
+        const token = localStorage.getItem("jwtToken");
+        if (token) {
+            loadAllConsumers();
+        } else {
+            window.location.href = "/Auth/Login";
+        }
+    });
+</script>
+
+
+

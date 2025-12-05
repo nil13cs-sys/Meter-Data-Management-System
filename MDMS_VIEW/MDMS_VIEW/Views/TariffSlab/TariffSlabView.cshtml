@@ -1,0 +1,505 @@
+﻿@{
+    ViewData["Title"] = "Tariff Slabs";
+}
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <button id="loadBtn" class="btn btn-primary">
+            <i class="bi bi-arrow-clockwise"></i> Load Tariff Slabs
+        </button>
+        <h2 class="text-primary"><i class="bi bi-graph-up me-2"></i> Tariff Slab List</h2>
+        <button id="addTariffSlabBtn" class="btn btn-success" style="display: none;">
+            <i class="bi bi-plus-circle"></i> Add Tariff Slab
+        </button>
+    </div>
+
+    <div class="card shadow-lg p-4">
+        <!-- Filter Section -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <label class="form-label small text-muted">FilterByTariffType</label>
+                <select class="form-select" id="tariffTypeDropdown" name="FilterByTariffType">
+                    <option value="">-- Tariff Slab ALL --</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="tariffSlabs" class="table-responsive"></div>
+    </div>
+</div>
+
+<!-- Modal for Add Tariff Slab -->
+<div class="modal fade" id="tariffSlabModal" tabindex="-1" aria-labelledby="tariffSlabModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="tariffSlabModalLabel">Add Tariff Slab</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="tariffSlabForm">
+                    <div class="mb-3">
+                        <label for="tariffId" class="form-label fw-semibold">Tariff ID *</label>
+                        <input type="number" id="tariffId" class="form-control" placeholder="Enter tariff ID" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="fromKwh" class="form-label fw-semibold">From kWh *</label>
+                        <input type="number" step="0.01" id="fromKwh" class="form-control" placeholder="Enter starting kWh" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="toKwh" class="form-label fw-semibold">To kWh *</label>
+                        <input type="number" step="0.01" id="toKwh" class="form-control" placeholder="Enter ending kWh" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="ratePerKwh" class="form-label fw-semibold">Rate Per kWh *</label>
+                        <input type="number" step="0.01" id="ratePerKwh" class="form-control" placeholder="Enter rate per kWh" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Save</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- jQuery + Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    let tariffSlabsData = [];
+    let currentPage = 1;
+    const pageSize = 5;
+    let userRole = '';
+    let filteredData = [];
+    let tariffsData = [];
+
+    // ✅ Get user role from token
+    function getUserRole() {
+        const token = localStorage.getItem("jwtToken");
+        if (token) {
+            try {
+                const payload = JSON.parse(atob(token.split('.')[1]));
+                return payload.role || 'User';
+            } catch (e) {
+                console.error('Error parsing token:', e);
+                return 'User';
+            }
+        }
+        return 'User';
+    }
+
+    // ✅ Check if user is admin
+    function isAdmin() {
+        return userRole === 'Admin';
+    }
+
+    // ✅ Update UI based on user role
+    function updateUIForRole() {
+        userRole = getUserRole();
+
+        if (isAdmin()) {
+            $("#addTariffSlabBtn").show();
+        } else {
+            $("#addTariffSlabBtn").hide();
+        }
+    }
+
+    // ✅ Load all tariffs for dropdown
+    function loadAllTariffs() {
+        const token = localStorage.getItem("jwtToken");
+
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        $.ajax({
+            url: "https://localhost:7145/api/Tariff/GetAllTariffs",
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                tariffsData = data;
+                populateTariffDropdown(data);
+            },
+            error: function (xhr) {
+                console.error("Error fetching tariffs:", xhr);
+                // Continue loading tariff slabs even if tariffs fail
+                loadAllTariffSlabs();
+            }
+        });
+    }
+
+    // ✅ Populate tariff dropdown with tariff names
+    function populateTariffDropdown(data) {
+        let options = "<option value=''>-- Tariff Slab ALL --</option>";
+
+        // Sort tariffs by name for better user experience
+        const sortedTariffs = data.sort((a, b) => a.name.localeCompare(b.name));
+
+        sortedTariffs.forEach(tariff => {
+            options += `<option value='${tariff.tariffId}'>${tariff.name}</option>`;
+        });
+
+        $("#tariffTypeDropdown").html(options);
+    }
+
+    // ✅ Load all tariff slabs
+    $("#loadBtn").click(loadAllTariffSlabs);
+
+    function loadAllTariffSlabs() {
+        const token = localStorage.getItem("jwtToken");
+
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        $.ajax({
+            url: "https://localhost:7145/api/TariffSlabs/GetAllTariffSlabs",
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                tariffSlabsData = data;
+                filteredData = [...data];
+                currentPage = 1;
+                renderTariffSlabTable();
+            },
+            error: function (xhr) {
+                if (xhr.status === 401) {
+                    $("#tariffSlabs").html("<p class='text-danger'>Unauthorized. Please login again.</p>");
+                } else {
+                    $("#tariffSlabs").html("<p class='text-danger'>Error fetching data.</p>");
+                }
+            }
+        });
+    }
+
+    // ✅ Filter by Tariff Type
+    $("#tariffTypeDropdown").change(function () {
+        const tariffId = $(this).val();
+        if (!tariffId) {
+            loadAllTariffSlabs();
+            return;
+        }
+
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        $("#tariffSlabs").html("<p class='text-muted text-center'>Loading...</p>");
+
+        $.ajax({
+            url: `https://localhost:7145/api/TariffSlabs/GetByTariffType/${tariffId}`,
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                if (data) {
+                    tariffSlabsData = Array.isArray(data) ? data : [data];
+                    filteredData = [...tariffSlabsData];
+                    currentPage = 1;
+                    renderTariffSlabTable();
+                } else {
+                    tariffSlabsData = [];
+                    filteredData = [];
+                    $("#tariffSlabs").html("<p class='text-danger text-center'>No tariff slabs found for this tariff type.</p>");
+                }
+            },
+            error: function (xhr) {
+                if (xhr.status === 404) {
+                    tariffSlabsData = [];
+                    filteredData = [];
+                    $("#tariffSlabs").html("<p class='text-danger text-center'>No tariff slabs found for this tariff type.</p>");
+                } else {
+                    $("#tariffSlabs").html("<p class='text-danger text-center'>Error fetching tariff slab data.</p>");
+                }
+            }
+        });
+    });
+
+    // ✅ Open Modal for Add Tariff Slab (only for Admin)
+    $("#addTariffSlabBtn").click(function () {
+        if (!isAdmin()) {
+            alert("You don't have permission to add tariff slabs.");
+            return;
+        }
+
+        $("#tariffSlabForm")[0].reset();
+        $("#tariffSlabModalLabel").text("Add Tariff Slab");
+        $("#tariffSlabModal").modal("show");
+    });
+
+    // ✅ Delete Tariff Slab (only for Admin)
+    $(document).on("click", ".deleteBtn", function () {
+        if (!isAdmin()) {
+            alert("You don't have permission to delete tariff slabs.");
+            return;
+        }
+
+        const id = $(this).data("id");
+        const tariffSlab = tariffSlabsData.find(tariffSlab => tariffSlab.tariffSlabId === id);
+
+        if (tariffSlab && confirm(`Are you sure you want to delete tariff slab (${tariffSlab.fromKwh} - ${tariffSlab.toKwh} kWh)?`)) {
+            const token = localStorage.getItem("jwtToken");
+
+            if (!token) {
+                alert("Please login first!");
+                window.location.href = "/Auth/Login";
+                return;
+            }
+
+            $.ajax({
+                url: `https://localhost:7145/api/TariffSlabs/Delete/${id}`,
+                type: "DELETE",
+                headers: { "Authorization": "Bearer " + token },
+                success: function () {
+                    loadAllTariffSlabs();
+                    alert("Tariff slab deleted successfully!");
+                },
+                error: function (xhr) {
+                    if (xhr.status === 403) {
+                        alert("Access denied. You don't have permission to delete tariff slabs.");
+                    } else {
+                        alert("Error deleting tariff slab.");
+                    }
+                    console.error("Delete error:", xhr);
+                }
+            });
+        }
+    });
+
+    // ✅ Submit Tariff Slab Form (Add only)
+    $("#tariffSlabForm").submit(function (e) {
+        e.preventDefault();
+
+        if (!isAdmin()) {
+            alert("You don't have permission to add tariff slabs.");
+            return;
+        }
+
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        const tariffSlab = {
+            tariffId: parseInt($("#tariffId").val()),
+            fromKwh: parseFloat($("#fromKwh").val()),
+            toKwh: parseFloat($("#toKwh").val()),
+            ratePerKwh: parseFloat($("#ratePerKwh").val())
+        };
+
+        $.ajax({
+            url: "https://localhost:7145/api/TariffSlabs/CreateTariffSlabs",
+            type: "POST",
+            headers: {
+                "Authorization": "Bearer " + token,
+                "Content-Type": "application/json"
+            },
+            data: JSON.stringify(tariffSlab),
+            success: function () {
+                $("#tariffSlabModal").modal("hide");
+                loadAllTariffSlabs();
+                alert("Tariff slab added successfully!");
+            },
+            error: function (xhr) {
+                if (xhr.status === 403) {
+                    alert("Access denied. You don't have permission to add tariff slabs.");
+                } else {
+                    alert("Error saving tariff slab.");
+                }
+                console.error("Save error:", xhr);
+            }
+        });
+    });
+
+    // ✅ Generate page numbers with ellipsis
+    function getPageNumbers() {
+        const totalPages = Math.ceil(filteredData.length / pageSize);
+        const pageNumbers = [];
+
+        if (totalPages <= 5) {
+            for (let i = 1; i <= totalPages; i++) {
+                pageNumbers.push(i);
+            }
+        } else {
+            pageNumbers.push(1);
+            let startPage = Math.max(2, currentPage - 1);
+            let endPage = Math.min(totalPages - 1, currentPage + 1);
+
+            if (startPage > 2) {
+                pageNumbers.push('...');
+            }
+
+            for (let i = startPage; i <= endPage; i++) {
+                pageNumbers.push(i);
+            }
+
+            if (endPage < totalPages - 1) {
+                pageNumbers.push('...');
+            }
+
+            pageNumbers.push(totalPages);
+        }
+
+        return pageNumbers;
+    }
+
+    // ✅ Render Table with Enhanced Pagination
+    function renderTariffSlabTable() {
+        if (!filteredData || filteredData.length === 0) {
+            $("#tariffSlabs").html("<p class='text-muted text-center'>No tariff slabs found.</p>");
+            return;
+        }
+
+        const totalPages = Math.ceil(filteredData.length / pageSize);
+        const start = (currentPage - 1) * pageSize;
+        const end = start + pageSize;
+        const paginatedData = filteredData.slice(start, end);
+        const pageNumbers = getPageNumbers();
+
+        const showActionsColumn = isAdmin();
+
+        let html = `
+            <table class='table table-hover align-middle text-center'>
+                <thead class='table-dark'>
+                    <tr>
+                        <th>ID</th>
+                        <th>Tariff ID</th>
+                        <th>From kWh</th>
+                        <th>To kWh</th>
+                        <th>Rate Per kWh</th>
+                        ${showActionsColumn ? '<th>Actions</th>' : ''}
+                    </tr>
+                </thead>
+                <tbody>
+        `;
+
+        paginatedData.forEach(tariffSlab => {
+            html += `
+                <tr>
+                    <td>${tariffSlab.tariffSlabId}</td>
+                    <td>${tariffSlab.tariffId}</td>
+                    <td>${tariffSlab.fromKwh.toFixed(2)}</td>
+                    <td>${tariffSlab.toKwh.toFixed(2)}</td>
+                    <td><i class="bi bi-currency-rupee"></i>${tariffSlab.ratePerKwh.toFixed(2)}</td>
+            `;
+
+            if (showActionsColumn) {
+                html += `
+                    <td>
+                        <button class='btn btn-danger btn-sm deleteBtn' data-id='${tariffSlab.tariffSlabId}'>
+                            <i class='bi bi-trash'></i> Delete
+                        </button>
+                    </td>
+                `;
+            }
+
+            html += `</tr>`;
+        });
+
+        html += `
+                    </tbody>
+                </table>
+
+                <!-- Enhanced Pagination Controls -->
+                <div class='d-flex justify-content-between align-items-center mt-4'>
+                    <button class='btn btn-outline-primary btn-sm' id='prevPage' ${currentPage === 1 ? "disabled" : ""}>
+                        <i class='bi bi-arrow-left'></i> Previous
+                    </button>
+
+                    <div class='d-flex gap-2'>
+        `;
+
+        pageNumbers.forEach((page, index) => {
+            if (page === '...') {
+                html += `<span class='px-3 py-2 text-muted'>...</span>`;
+            } else {
+                html += `
+                    <button class='btn btn-sm ${currentPage === page ? 'btn-primary' : 'btn-outline-primary'} page-number' data-page='${page}'>
+                        ${page}
+                    </button>
+                `;
+            }
+        });
+
+        html += `
+                    </div>
+
+                    <button class='btn btn-outline-primary btn-sm' id='nextPage' ${currentPage === totalPages ? "disabled" : ""}>
+                        Next <i class='bi bi-arrow-right'></i>
+                    </button>
+                </div>
+
+                <div class='text-center mt-2'>
+                    <small class='text-muted'>
+                        Page ${currentPage} of ${totalPages} |
+                        Showing ${paginatedData.length} of ${filteredData.length} tariff slabs |
+                        Role: <span class='fw-semibold'>${userRole}</span>
+                    </small>
+                </div>
+            `;
+
+        $("#tariffSlabs").html(html);
+
+        $("#prevPage").off('click').click(() => {
+            if (currentPage > 1) {
+                currentPage--;
+                renderTariffSlabTable();
+            }
+        });
+
+        $("#nextPage").off('click').click(() => {
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderTariffSlabTable();
+            }
+        });
+
+        $(".page-number").off('click').click(function() {
+            const page = parseInt($(this).data('page'));
+            if (page && page !== currentPage) {
+                currentPage = page;
+                renderTariffSlabTable();
+            }
+        });
+    }
+
+    // Auto-load tariffs and tariff slabs when page loads if user is authenticated
+    $(document).ready(function () {
+        const token = localStorage.getItem("jwtToken");
+        if (token) {
+            updateUIForRole();
+            loadAllTariffs(); // Load tariffs first to populate dropdown
+            loadAllTariffSlabs(); // Then load tariff slabs
+        } else {
+            window.location.href = "/Auth/Login";
+        }
+    });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

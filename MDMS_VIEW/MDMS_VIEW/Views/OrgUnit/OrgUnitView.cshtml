@@ -1,0 +1,1397 @@
+﻿@{
+    ViewData["Title"] = "Org Units";
+}
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+<div class="container my-5">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <button id="loadBtn" class="btn btn-primary">
+            <i class="bi bi-arrow-clockwise"></i> Load Org Units
+        </button>
+        <h2 class="text-primary text-center flex-grow-1 mx-3"><i class="bi bi-diagram-3"></i> Org Unit List</h2>
+        <div style="width: 130px;">
+            <!-- Spacer for balance -->
+            <!-- This empty div maintains layout balance -->
+        </div>
+    </div>
+
+    <!-- Add Buttons Section - Full Width -->
+    <div class="row g-2 mb-4">
+        <div class="col-md-3">
+            <button id="addZoneBtn" class="btn btn-primary w-100">
+                <i class="bi bi-plus-circle"></i> Add Zone
+            </button>
+        </div>
+        <div class="col-md-3">
+            <button id="addSubstationBtn" class="btn btn-success w-100">
+                <i class="bi bi-plus-circle"></i> Add Substation
+            </button>
+        </div>
+        <div class="col-md-3">
+            <button id="addFeederBtn" class="btn btn-warning w-100">
+                <i class="bi bi-plus-circle"></i> Add Feeder
+            </button>
+        </div>
+        <div class="col-md-3">
+            <button id="addDTRBtn" class="btn btn-info w-100">
+                <i class="bi bi-plus-circle"></i> Add DTR
+            </button>
+        </div>
+    </div>
+
+    <div class="card shadow-lg p-4">
+        <!-- Filter Section - Fixed width distribution -->
+        <div class="row g-3 mb-4">
+            <!-- Meter Serial No Input -->
+            <div class="col-md-2">
+                <label class="form-label small text-muted">Filter by Meter Serial No</label>
+                <input type="text" class="form-control" placeholder="Enter meter serial" id="meterSerialInput" name="FilterByMeterSerial">
+            </div>
+
+            <!-- Zone Dropdown -->
+            <div class="col-md-2">
+                <label class="form-label small text-muted">Filter by Zone</label>
+                <select class="form-select" id="zoneDropdown" name="FilterByZone">
+                    <option value="">-- Select Zone --</option>
+                </select>
+            </div>
+
+            <!-- Substation Dropdown -->
+            <div class="col-md-2">
+                <label class="form-label small text-muted">Filter by Substation</label>
+                <select class="form-select" id="substationDropdown" name="FilterBySubstation" disabled>
+                    <option value="">-- Select Substation --</option>
+                </select>
+            </div>
+
+            <!-- Feeder Dropdown -->
+            <div class="col-md-2">
+                <label class="form-label small text-muted">Filter by Feeder</label>
+                <select class="form-select" id="feederDropdown" name="FilterByFeeder" disabled>
+                    <option value="">-- Select Feeder --</option>
+                </select>
+            </div>
+
+            <!-- DTR Dropdown -->
+            <div class="col-md-2">
+                <label class="form-label small text-muted">Filter by DTR</label>
+                <select class="form-select" id="dtrDropdown" name="FilterByDTR" disabled>
+                    <option value="">-- Select DTR --</option>
+                </select>
+            </div>
+
+            <!-- Clear Filters Button -->
+            <div class="col-md-2">
+                <label class="form-label small text-muted">&nbsp;</label>
+                <button class="btn btn-outline-danger d-flex align-items-center justify-content-center w-100" id="clearFiltersBtn" title="Clear all filters">
+                    <i class="bi bi-x-lg"></i> Clear Filters
+                </button>
+            </div>
+        </div>
+
+        <div id="orgUnits" class="table-responsive"></div>
+    </div>
+</div>
+
+<!-- Modal for Add Zone -->
+<div class="modal fade" id="addZoneModal" tabindex="-1" aria-labelledby="addZoneModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="addZoneModalLabel">Add Zone</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addZoneForm">
+                    <div class="mb-3">
+                        <label for="zoneName" class="form-label fw-semibold">Zone Name *</label>
+                        <input type="text" id="zoneName" class="form-control" placeholder="Enter zone name" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-plus-circle"></i> Add Zone
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Add Substation -->
+<div class="modal fade" id="addSubstationModal" tabindex="-1" aria-labelledby="addSubstationModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title" id="addSubstationModalLabel">Add Substation</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addSubstationForm">
+                    <div class="mb-3">
+                        <label for="substationZone" class="form-label fw-semibold">Zone *</label>
+                        <select class="form-select" id="substationZone" required>
+                            <option value="">-- Select Zone --</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="substationName" class="form-label fw-semibold">Substation Name *</label>
+                        <input type="text" id="substationName" class="form-control" placeholder="Enter substation name" required />
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">
+                        <i class="bi bi-plus-circle"></i> Add Substation
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Add Feeder -->
+<div class="modal fade" id="addFeederModal" tabindex="-1" aria-labelledby="addFeederModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title" id="addFeederModalLabel">Add Feeder</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addFeederForm">
+                    <div class="mb-3">
+                        <label for="feederZone" class="form-label fw-semibold">Zone *</label>
+                        <select class="form-select" id="feederZone" required>
+                            <option value="">-- Select Zone --</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="feederSubstation" class="form-label fw-semibold">Substation *</label>
+                        <select class="form-select" id="feederSubstation" required disabled>
+                            <option value="">-- Select Substation --</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="feederName" class="form-label fw-semibold">Feeder Name *</label>
+                        <input type="text" id="feederName" class="form-control" placeholder="Enter feeder name" required />
+                    </div>
+                    <button type="submit" class="btn btn-warning w-100">
+                        <i class="bi bi-plus-circle"></i> Add Feeder
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Add DTR -->
+<div class="modal fade" id="addDTRModal" tabindex="-1" aria-labelledby="addDTRModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title" id="addDTRModalLabel">Add DTR</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addDTRForm">
+                    <div class="mb-3">
+                        <label for="dtrZone" class="form-label fw-semibold">Zone *</label>
+                        <select class="form-select" id="dtrZone" required>
+                            <option value="">-- Select Zone --</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="dtrSubstation" class="form-label fw-semibold">Substation *</label>
+                        <select class="form-select" id="dtrSubstation" required disabled>
+                            <option value="">-- Select Substation --</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="dtrFeeder" class="form-label fw-semibold">Feeder *</label>
+                        <select class="form-select" id="dtrFeeder" required disabled>
+                            <option value="">-- Select Feeder --</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="dtrName" class="form-label fw-semibold">DTR Name *</label>
+                        <input type="text" id="dtrName" class="form-control" placeholder="Enter DTR name" required />
+                    </div>
+                    <button type="submit" class="btn btn-info w-100">
+                        <i class="bi bi-plus-circle"></i> Add DTR
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Smart Meter Details -->
+<div class="modal fade" id="smartMeterModal" tabindex="-1" aria-labelledby="smartMeterModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title" id="smartMeterModalLabel">Smart Meter Details</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="smartMeterDetails" class="row g-3">
+                    <!-- Smart Meter details will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- jQuery + Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    let orgUnitsData = [];
+    let currentPage = 1;
+    const pageSize = 5;
+    let filteredData = [];
+
+    // ✅ Load all org units - Initial load with GetAllMeters
+    $("#loadBtn").click(loadAllOrgUnits);
+
+    function loadAllOrgUnits() {
+        const token = localStorage.getItem("jwtToken");
+
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        // Show loading state
+        $("#orgUnits").html("<p class='text-muted text-center'>Loading org units...</p>");
+
+        $.ajax({
+            url: "https://localhost:7145/api/OrgUnit/GetAllMeters",
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                orgUnitsData = data;
+                filteredData = [...data];
+                currentPage = 1;
+                renderOrgUnitTable();
+                loadZoneDropdown();
+            },
+            error: function (xhr) {
+                if (xhr.status === 401) {
+                    $("#orgUnits").html("<p class='text-danger'>Unauthorized. Please login again.</p>");
+                } else {
+                    $("#orgUnits").html("<p class='text-danger'>Error fetching data.</p>");
+                }
+            }
+        });
+    }
+
+    // ✅ Load Zone Dropdown
+    function loadZoneDropdown() {
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+            console.error("No JWT token found in localStorage");
+            return;
+        }
+
+        console.log("Loading zones from API...");
+
+        // Show loading state
+        $("#zoneDropdown").html('<option value="">Loading zones...</option>');
+
+        $.ajax({
+            url: "https://localhost:7145/api/Zone/GetAllZones",
+            type: "GET",
+            headers: {
+                "Authorization": "Bearer " + token
+            },
+            success: function (data) {
+                console.log("✅ Zones API Success - Response:", data);
+
+                const zoneDropdown = $("#zoneDropdown");
+                zoneDropdown.empty();
+                zoneDropdown.append('<option value="">-- Select Zone --</option>');
+
+                if (data && Array.isArray(data) && data.length > 0) {
+                    data.forEach(zone => {
+                        zoneDropdown.append(`<option value="${zone}">${zone}</option>`);
+                    });
+                    console.log(`✅ Successfully loaded ${data.length} zones`);
+                } else {
+                    console.warn("⚠️ No zones data received or empty array");
+                    zoneDropdown.append('<option value="">No zones available</option>');
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("❌ Zones API Error:", {
+                    status: xhr.status,
+                    statusText: xhr.statusText,
+                    error: error
+                });
+
+                $("#zoneDropdown").html('<option value="">Error loading zones</option>');
+            }
+        });
+    }
+
+    // ✅ Load Zone Dropdown for Add Forms
+    function loadZoneDropdownForForms() {
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+            console.error("No JWT token found in localStorage");
+            return;
+        }
+
+        $.ajax({
+            url: "https://localhost:7145/api/Zone/GetAllZones",
+            type: "GET",
+            headers: {
+                "Authorization": "Bearer " + token
+            },
+            success: function (data) {
+                const dropdowns = ["#substationZone", "#feederZone", "#dtrZone"];
+
+                dropdowns.forEach(selector => {
+                    const dropdown = $(selector);
+                    dropdown.empty();
+                    dropdown.append('<option value="">-- Select Zone --</option>');
+
+                    if (data && Array.isArray(data) && data.length > 0) {
+                        data.forEach(zone => {
+                            dropdown.append(`<option value="${zone}">${zone}</option>`);
+                        });
+                    } else {
+                        dropdown.append('<option value="">No zones available</option>');
+                    }
+                });
+            },
+            error: function (xhr, status, error) {
+                console.error("❌ Zones API Error:", error);
+            }
+        });
+    }
+
+    // ✅ Load Substation Dropdown based on Zone
+    function loadSubstationDropdown(zone) {
+        const token = localStorage.getItem("jwtToken");
+        if (!token) return;
+
+        $("#substationDropdown").prop('disabled', true).empty().append('<option value="">-- Select Substation --</option>');
+        $("#feederDropdown").prop('disabled', true).empty().append('<option value="">-- Select Feeder --</option>');
+        $("#dtrDropdown").prop('disabled', true).empty().append('<option value="">-- Select DTR --</option>');
+
+        if (!zone) return;
+
+        $.ajax({
+            url: `https://localhost:7145/api/Substation/GetAllSubstations/${encodeURIComponent(zone)}`,
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                const substationDropdown = $("#substationDropdown");
+                substationDropdown.empty().append('<option value="">-- Select Substation --</option>');
+
+                if (data && Array.isArray(data) && data.length > 0) {
+                    data.forEach(substation => {
+                        substationDropdown.append(`<option value="${substation}">${substation}</option>`);
+                    });
+                    substationDropdown.prop('disabled', false);
+                } else {
+                    substationDropdown.append('<option value="">No substations available</option>');
+                }
+            },
+            error: function (xhr) {
+                console.error("Error loading substations:", xhr);
+                $("#substationDropdown").append('<option value="">Error loading substations</option>');
+            }
+        });
+    }
+
+    // ✅ Load Substation Dropdown for Add Forms
+    function loadSubstationDropdownForForms(zone, targetDropdown) {
+        const token = localStorage.getItem("jwtToken");
+        if (!token) return;
+
+        $(targetDropdown).prop('disabled', true).empty().append('<option value="">-- Select Substation --</option>');
+
+        if (!zone) return;
+
+        $.ajax({
+            url: `https://localhost:7145/api/Substation/GetAllSubstations/${encodeURIComponent(zone)}`,
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                const dropdown = $(targetDropdown);
+                dropdown.empty().append('<option value="">-- Select Substation --</option>');
+
+                if (data && Array.isArray(data) && data.length > 0) {
+                    data.forEach(substation => {
+                        dropdown.append(`<option value="${substation}">${substation}</option>`);
+                    });
+                    dropdown.prop('disabled', false);
+                } else {
+                    dropdown.append('<option value="">No substations available</option>');
+                }
+            },
+            error: function (xhr) {
+                console.error("Error loading substations:", xhr);
+                $(targetDropdown).append('<option value="">Error loading substations</option>');
+            }
+        });
+    }
+
+    // ✅ Load Feeder Dropdown based on Substation - UPDATED API
+    function loadFeederDropdown(zone, substation) {
+        const token = localStorage.getItem("jwtToken");
+        if (!token) return;
+
+        $("#feederDropdown").prop('disabled', true).empty().append('<option value="">-- Select Feeder --</option>');
+        $("#dtrDropdown").prop('disabled', true).empty().append('<option value="">-- Select DTR --</option>');
+
+        if (!zone || !substation) return;
+
+        $.ajax({
+            url: `https://localhost:7145/api/Feeder/GetAllFeeders/${encodeURIComponent(substation)}`,
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                const feederDropdown = $("#feederDropdown");
+                feederDropdown.empty().append('<option value="">-- Select Feeder --</option>');
+
+                if (data && Array.isArray(data) && data.length > 0) {
+                    data.forEach(feeder => {
+                        feederDropdown.append(`<option value="${feeder}">${feeder}</option>`);
+                    });
+                    feederDropdown.prop('disabled', false);
+                } else {
+                    feederDropdown.append('<option value="">No feeders available</option>');
+                }
+            },
+            error: function (xhr) {
+                console.error("Error loading feeders:", xhr);
+                $("#feederDropdown").append('<option value="">Error loading feeders</option>');
+            }
+        });
+    }
+
+    // ✅ Load Feeder Dropdown for Add Forms
+    function loadFeederDropdownForForms(zone, substation, targetDropdown) {
+        const token = localStorage.getItem("jwtToken");
+        if (!token) return;
+
+        $(targetDropdown).prop('disabled', true).empty().append('<option value="">-- Select Feeder --</option>');
+
+        if (!zone || !substation) return;
+
+        $.ajax({
+            url: `https://localhost:7145/api/Feeder/GetAllFeeders/${encodeURIComponent(substation)}`,
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                const dropdown = $(targetDropdown);
+                dropdown.empty().append('<option value="">-- Select Feeder --</option>');
+
+                if (data && Array.isArray(data) && data.length > 0) {
+                    data.forEach(feeder => {
+                        dropdown.append(`<option value="${feeder}">${feeder}</option>`);
+                    });
+                    dropdown.prop('disabled', false);
+                } else {
+                    dropdown.append('<option value="">No feeders available</option>');
+                }
+            },
+            error: function (xhr) {
+                console.error("Error loading feeders:", xhr);
+                $(targetDropdown).append('<option value="">Error loading feeders</option>');
+            }
+        });
+    }
+
+    // ✅ Load DTR Dropdown based on Feeder - UPDATED API
+    function loadDTRDropdown(zone, substation, feeder) {
+        const token = localStorage.getItem("jwtToken");
+        if (!token) return;
+
+        $("#dtrDropdown").prop('disabled', true).empty().append('<option value="">-- Select DTR --</option>');
+
+        if (!zone || !substation || !feeder) return;
+
+        $.ajax({
+            url: `https://localhost:7145/api/DTR/GetAllDTRs/${encodeURIComponent(feeder)}`,
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                const dtrDropdown = $("#dtrDropdown");
+                dtrDropdown.empty().append('<option value="">-- Select DTR --</option>');
+
+                if (data && Array.isArray(data) && data.length > 0) {
+                    data.forEach(dtr => {
+                        dtrDropdown.append(`<option value="${dtr}">${dtr}</option>`);
+                    });
+                    dtrDropdown.prop('disabled', false);
+                } else {
+                    dtrDropdown.append('<option value="">No DTRs available</option>');
+                }
+            },
+            error: function (xhr) {
+                console.error("Error loading DTRs:", xhr);
+                $("#dtrDropdown").append('<option value="">Error loading DTRs</option>');
+            }
+        });
+    }
+
+    // ✅ Load Meters by Zone
+    function loadMetersByZone(zone) {
+        const token = localStorage.getItem("jwtToken");
+        if (!token) return;
+
+        $("#orgUnits").html("<p class='text-muted text-center'>Loading meters for selected zone...</p>");
+
+        $.ajax({
+            url: `https://localhost:7145/api/OrgUnit/GetMetersByZone/${encodeURIComponent(zone)}`,
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                orgUnitsData = data;
+                filteredData = [...data];
+                currentPage = 1;
+                renderOrgUnitTable();
+            },
+            error: function (xhr) {
+                if (xhr.status === 404) {
+                    $("#orgUnits").html("<p class='text-danger text-center'>No meters found for the selected zone.</p>");
+                } else {
+                    $("#orgUnits").html("<p class='text-danger text-center'>Error fetching meters for the selected zone.</p>");
+                }
+            }
+        });
+    }
+
+    // ✅ Load Meters by Zone and Substation
+    function loadMetersByZoneAndSubstation(zone, substation) {
+        const token = localStorage.getItem("jwtToken");
+        if (!token) return;
+
+        $("#orgUnits").html("<p class='text-muted text-center'>Loading meters for selected zone and substation...</p>");
+
+        $.ajax({
+            url: `https://localhost:7145/api/OrgUnit/GetMetersByZoneAndSubstation/${encodeURIComponent(zone)}/${encodeURIComponent(substation)}`,
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                orgUnitsData = data;
+                filteredData = [...data];
+                currentPage = 1;
+                renderOrgUnitTable();
+            },
+            error: function (xhr) {
+                if (xhr.status === 404) {
+                    $("#orgUnits").html("<p class='text-danger text-center'>No meters found for the selected zone and substation.</p>");
+                } else {
+                    $("#orgUnits").html("<p class='text-danger text-center'>Error fetching meters.</p>");
+                }
+            }
+        });
+    }
+
+    // ✅ Load Meters by Zone, Substation and Feeder - UPDATED API
+    function loadMetersByZoneSubstationAndFeeder(zone, substation, feeder) {
+        const token = localStorage.getItem("jwtToken");
+        if (!token) return;
+
+        $("#orgUnits").html("<p class='text-muted text-center'>Loading meters for selected filters...</p>");
+
+        $.ajax({
+            url: `https://localhost:7145/api/OrgUnit/GetMetersByZoneSubstationAndFeeder/${encodeURIComponent(zone)}/${encodeURIComponent(substation)}/${encodeURIComponent(feeder)}`,
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                orgUnitsData = data;
+                filteredData = [...data];
+                currentPage = 1;
+                renderOrgUnitTable();
+            },
+            error: function (xhr) {
+                if (xhr.status === 404) {
+                    $("#orgUnits").html("<p class='text-danger text-center'>No meters found for the selected filters.</p>");
+                } else {
+                    $("#orgUnits").html("<p class='text-danger text-center'>Error fetching meters.</p>");
+                }
+            }
+        });
+    }
+
+    // ✅ Load Meters by All Filters - NEW API
+    function loadMetersByAllFilters(zone, substation, feeder, dtr) {
+        const token = localStorage.getItem("jwtToken");
+        if (!token) return;
+
+        $("#orgUnits").html("<p class='text-muted text-center'>Loading meters for selected filters...</p>");
+
+        $.ajax({
+            url: `https://localhost:7145/api/OrgUnit/GetMetersByAllFilters/${encodeURIComponent(zone)}/${encodeURIComponent(substation)}/${encodeURIComponent(feeder)}/${encodeURIComponent(dtr)}`,
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                orgUnitsData = data;
+                filteredData = [...data];
+                currentPage = 1;
+                renderOrgUnitTable();
+            },
+            error: function (xhr) {
+                if (xhr.status === 404) {
+                    $("#orgUnits").html("<p class='text-danger text-center'>No meters found for the selected filters.</p>");
+                } else {
+                    $("#orgUnits").html("<p class='text-danger text-center'>Error fetching meters.</p>");
+                }
+            }
+        });
+    }
+
+    // ✅ Zone Dropdown Change Event
+    $("#zoneDropdown").change(function () {
+        const selectedZone = $(this).val();
+
+        if (selectedZone) {
+            loadMetersByZone(selectedZone);
+            loadSubstationDropdown(selectedZone);
+        } else {
+            // If no zone selected, load all meters
+            loadAllOrgUnits();
+        }
+    });
+
+    // ✅ Substation Dropdown Change Event
+    $("#substationDropdown").change(function () {
+        const zone = $("#zoneDropdown").val();
+        const substation = $(this).val();
+
+        if (zone && substation) {
+            loadMetersByZoneAndSubstation(zone, substation);
+            loadFeederDropdown(zone, substation);
+        } else if (zone) {
+            // If only zone is selected, load meters by zone
+            loadMetersByZone(zone);
+        } else {
+            // If nothing selected, load all meters
+            loadAllOrgUnits();
+        }
+    });
+
+    // ✅ Feeder Dropdown Change Event - UPDATED to use correct API
+    $("#feederDropdown").change(function () {
+        const zone = $("#zoneDropdown").val();
+        const substation = $("#substationDropdown").val();
+        const feeder = $(this).val();
+
+        if (zone && substation && feeder) {
+            loadMetersByZoneSubstationAndFeeder(zone, substation, feeder);
+            loadDTRDropdown(zone, substation, feeder);
+        } else if (zone && substation) {
+            // If only zone and substation selected, load by zone and substation
+            loadMetersByZoneAndSubstation(zone, substation);
+        } else if (zone) {
+            // If only zone selected, load by zone
+            loadMetersByZone(zone);
+        } else {
+            // If nothing selected, load all meters
+            loadAllOrgUnits();
+        }
+    });
+
+    // ✅ DTR Dropdown Change Event - UPDATED to use correct API
+    $("#dtrDropdown").change(function () {
+        const zone = $("#zoneDropdown").val();
+        const substation = $("#substationDropdown").val();
+        const feeder = $("#feederDropdown").val();
+        const dtr = $(this).val();
+
+        if (zone && substation && feeder && dtr) {
+            loadMetersByAllFilters(zone, substation, feeder, dtr);
+        } else if (zone && substation && feeder) {
+            loadMetersByZoneSubstationAndFeeder(zone, substation, feeder);
+        } else if (zone && substation) {
+            loadMetersByZoneAndSubstation(zone, substation);
+        } else if (zone) {
+            loadMetersByZone(zone);
+        } else {
+            loadAllOrgUnits();
+        }
+    });
+
+    // ✅ Clear all filters
+    $("#clearFiltersBtn").click(function() {
+        $("#meterSerialInput").val('');
+        $("#zoneDropdown").val('');
+        $("#substationDropdown").prop('disabled', true).val('');
+        $("#feederDropdown").prop('disabled', true).val('');
+        $("#dtrDropdown").prop('disabled', true).val('');
+        loadAllOrgUnits(); // Reload all meters when clearing filters
+    });
+
+        // ✅ Filter by Meter Serial No Input
+    $("#meterSerialInput").on("input", function() {
+        const meterSerial = $(this).val().trim().toLowerCase();
+
+        if (meterSerial) {
+            // Filter the current data by meter serial number
+            filteredData = orgUnitsData.filter(unit =>
+                unit.meterSerialNo.toLowerCase().includes(meterSerial)
+            );
+        } else {
+            // If input is empty, show all data
+            filteredData = [...orgUnitsData];
+        }
+
+        currentPage = 1;
+        renderOrgUnitTable();
+    });
+
+    // ✅ Open Modal for Add Zone
+    $("#addZoneBtn").click(function () {
+        $("#addZoneForm")[0].reset();
+        $("#addZoneModal").modal("show");
+    });
+
+    // ✅ Handle Add Zone Form Submission
+    $("#addZoneForm").submit(function (e) {
+        e.preventDefault();
+
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        const zoneName = $("#zoneName").val().trim();
+
+        if (!zoneName) {
+            alert("Please enter a zone name.");
+            return;
+        }
+
+        // Show loading state
+        const submitBtn = $(this).find('button[type="submit"]');
+        const originalText = submitBtn.html();
+        submitBtn.prop('disabled', true).html('<i class="bi bi-hourglass-split"></i> Adding...');
+
+        // Make API call to add zone
+        $.ajax({
+            url: "https://localhost:7145/api/Zone/CreateZones",
+            type: "POST",
+            headers: {
+                "Authorization": "Bearer " + token,
+                "Content-Type": "application/json"
+            },
+            data: JSON.stringify({ zone1: zoneName }),
+            success: function (response) {
+                $("#addZoneModal").modal("hide");
+                alert("Zone added successfully!");
+                loadZoneDropdown(); // Refresh the zone dropdown
+                loadZoneDropdownForForms(); // Refresh zone dropdowns in other forms
+            },
+            error: function (xhr) {
+                console.error("Error adding zone:", xhr);
+
+                let errorMessage = "Failed to add zone. ";
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMessage += xhr.responseJSON.message;
+                } else if (xhr.status === 400) {
+                    errorMessage += "Bad request. Please check your input.";
+                } else if (xhr.status === 401) {
+                    errorMessage += "Unauthorized. Please login again.";
+                } else if (xhr.status === 500) {
+                    errorMessage += "Server error. Please try again later.";
+                }
+
+                alert(errorMessage);
+            },
+            complete: function () {
+                submitBtn.prop('disabled', false).html(originalText);
+            }
+        });
+    });
+
+    // ✅ Open Modal for Add Substation
+    $("#addSubstationBtn").click(function () {
+        $("#addSubstationForm")[0].reset();
+        loadZoneDropdownForForms();
+        $("#addSubstationModal").modal("show");
+    });
+
+    // ✅ Handle Add Substation Form Submission
+    $("#addSubstationForm").submit(function (e) {
+        e.preventDefault();
+
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        const zone = $("#substationZone").val();
+        const substationName = $("#substationName").val().trim();
+
+        if (!zone || !substationName) {
+            alert("Please select a zone and enter a substation name.");
+            return;
+        }
+
+        // Show loading state
+        const submitBtn = $(this).find('button[type="submit"]');
+        const originalText = submitBtn.html();
+        submitBtn.prop('disabled', true).html('<i class="bi bi-hourglass-split"></i> Adding...');
+
+        // Make API call to add substation
+        $.ajax({
+            url: "https://localhost:7145/api/Substation/CreateSubstation",
+            type: "POST",
+            headers: {
+                "Authorization": "Bearer " + token,
+                "Content-Type": "application/json"
+            },
+            data: JSON.stringify({
+                substation1: substationName,
+                zone: zone,
+            }),
+            success: function (response) {
+                $("#addSubstationModal").modal("hide");
+                alert("Substation added successfully!");
+                // Refresh the substation dropdown if a zone is selected
+                const selectedZone = $("#zoneDropdown").val();
+                if (selectedZone) {
+                    loadSubstationDropdown(selectedZone);
+                }
+            },
+            error: function (xhr) {
+                console.error("Error adding substation:", xhr);
+
+                let errorMessage = "Failed to add substation. ";
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMessage += xhr.responseJSON.message;
+                } else if (xhr.status === 400) {
+                    errorMessage += "Bad request. Please check your input.";
+                } else if (xhr.status === 401) {
+                    errorMessage += "Unauthorized. Please login again.";
+                } else if (xhr.status === 500) {
+                    errorMessage += "Server error. Please try again later.";
+                }
+
+                alert(errorMessage);
+            },
+            complete: function () {
+                submitBtn.prop('disabled', false).html(originalText);
+            }
+        });
+    });
+
+    // ✅ Open Modal for Add Feeder
+    $("#addFeederBtn").click(function () {
+        $("#addFeederForm")[0].reset();
+        loadZoneDropdownForForms();
+        $("#feederSubstation").prop('disabled', true).empty().append('<option value="">-- Select Substation --</option>');
+        $("#addFeederModal").modal("show");
+    });
+
+    // ✅ Handle Zone Change in Add Feeder Form
+    $("#feederZone").change(function() {
+        const zone = $(this).val();
+        if (zone) {
+            loadSubstationDropdownForForms(zone, "#feederSubstation");
+        } else {
+            $("#feederSubstation").prop('disabled', true).empty().append('<option value="">-- Select Substation --</option>');
+        }
+    });
+
+    // ✅ Handle Add Feeder Form Submission
+    $("#addFeederForm").submit(function (e) {
+        e.preventDefault();
+
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        const zone = $("#feederZone").val();
+        const substation = $("#feederSubstation").val();
+        const feederName = $("#feederName").val().trim();
+
+        if (!zone || !substation || !feederName) {
+            alert("Please select a zone, substation and enter a feeder name.");
+            return;
+        }
+
+        // Show loading state
+        const submitBtn = $(this).find('button[type="submit"]');
+        const originalText = submitBtn.html();
+        submitBtn.prop('disabled', true).html('<i class="bi bi-hourglass-split"></i> Adding...');
+
+        // Make API call to add feeder
+        $.ajax({
+            url: "https://localhost:7145/api/Feeder/CreateFeeder",
+            type: "POST",
+            headers: {
+                "Authorization": "Bearer " + token,
+                "Content-Type": "application/json"
+            },
+            data: JSON.stringify({
+                feeder1: feederName,
+                substation: substation
+            }),
+            success: function (response) {
+                $("#addFeederModal").modal("hide");
+                alert("Feeder added successfully!");
+                // Refresh the feeder dropdown if zone and substation are selected
+                const selectedZone = $("#zoneDropdown").val();
+                const selectedSubstation = $("#substationDropdown").val();
+                if (selectedZone && selectedSubstation) {
+                    loadFeederDropdown(selectedZone, selectedSubstation);
+                }
+            },
+            error: function (xhr) {
+                console.error("Error adding feeder:", xhr);
+
+                let errorMessage = "Failed to add feeder. ";
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMessage += xhr.responseJSON.message;
+                } else if (xhr.status === 400) {
+                    errorMessage += "Bad request. Please check your input.";
+                } else if (xhr.status === 401) {
+                    errorMessage += "Unauthorized. Please login again.";
+                } else if (xhr.status === 500) {
+                    errorMessage += "Server error. Please try again later.";
+                }
+
+                alert(errorMessage);
+            },
+            complete: function () {
+                submitBtn.prop('disabled', false).html(originalText);
+            }
+        });
+    });
+
+    // ✅ Open Modal for Add DTR
+    $("#addDTRBtn").click(function () {
+        $("#addDTRForm")[0].reset();
+        loadZoneDropdownForForms();
+        $("#dtrSubstation").prop('disabled', true).empty().append('<option value="">-- Select Substation --</option>');
+        $("#dtrFeeder").prop('disabled', true).empty().append('<option value="">-- Select Feeder --</option>');
+        $("#addDTRModal").modal("show");
+    });
+
+    // ✅ Handle Zone Change in Add DTR Form
+    $("#dtrZone").change(function() {
+        const zone = $(this).val();
+        if (zone) {
+            loadSubstationDropdownForForms(zone, "#dtrSubstation");
+        } else {
+            $("#dtrSubstation").prop('disabled', true).empty().append('<option value="">-- Select Substation --</option>');
+            $("#dtrFeeder").prop('disabled', true).empty().append('<option value="">-- Select Feeder --</option>');
+        }
+    });
+
+    // ✅ Handle Substation Change in Add DTR Form
+    $("#dtrSubstation").change(function() {
+        const zone = $("#dtrZone").val();
+        const substation = $(this).val();
+        if (zone && substation) {
+            loadFeederDropdownForForms(zone, substation, "#dtrFeeder");
+        } else {
+            $("#dtrFeeder").prop('disabled', true).empty().append('<option value="">-- Select Feeder --</option>');
+        }
+    });
+
+    // ✅ Handle Add DTR Form Submission
+    $("#addDTRForm").submit(function (e) {
+        e.preventDefault();
+
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        const zone = $("#dtrZone").val();
+        const substation = $("#dtrSubstation").val();
+        const feeder = $("#dtrFeeder").val();
+        const dtrName = $("#dtrName").val().trim();
+
+        if (!zone || !substation || !feeder || !dtrName) {
+            alert("Please select a zone, substation, feeder and enter a DTR name.");
+            return;
+        }
+
+        // Show loading state
+        const submitBtn = $(this).find('button[type="submit"]');
+        const originalText = submitBtn.html();
+        submitBtn.prop('disabled', true).html('<i class="bi bi-hourglass-split"></i> Adding...');
+
+        // Make API call to add DTR
+        $.ajax({
+            url: "https://localhost:7145/api/DTR/CreateDTR",
+            type: "POST",
+            headers: {
+                "Authorization": "Bearer " + token,
+                "Content-Type": "application/json"
+            },
+            data: JSON.stringify({
+                dtr1: dtrName,
+                feeder: feeder
+            }),
+            success: function (response) {
+                $("#addDTRModal").modal("hide");
+                alert("DTR added successfully!");
+                // Refresh the DTR dropdown if zone, substation and feeder are selected
+                const selectedZone = $("#zoneDropdown").val();
+                const selectedSubstation = $("#substationDropdown").val();
+                const selectedFeeder = $("#feederDropdown").val();
+                if (selectedZone && selectedSubstation && selectedFeeder) {
+                    loadDTRDropdown(selectedZone, selectedSubstation, selectedFeeder);
+                }
+            },
+            error: function (xhr) {
+                console.error("Error adding DTR:", xhr);
+
+                let errorMessage = "Failed to add DTR. ";
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMessage += xhr.responseJSON.message;
+                } else if (xhr.status === 400) {
+                    errorMessage += "Bad request. Please check your input.";
+                } else if (xhr.status === 401) {
+                    errorMessage += "Unauthorized. Please login again.";
+                } else if (xhr.status === 500) {
+                    errorMessage += "Server error. Please try again later.";
+                }
+
+                alert(errorMessage);
+            },
+            complete: function () {
+                submitBtn.prop('disabled', false).html(originalText);
+            }
+        });
+    });
+
+    // ✅ View Smart Meter Details
+    $(document).on("click", ".viewBtn", function () {
+        const meterSerialNo = $(this).data("meterserialno");
+        loadSmartMeterDetails(meterSerialNo);
+    });
+
+        // ✅ Load Smart Meter Details - SIMPLIFIED VERSION
+    function loadSmartMeterDetails(meterSerialNo) {
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        // Show loading state
+        $("#smartMeterDetails").html(`
+            <div class="col-12 text-center">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-2 text-muted">Loading smart meter details...</p>
+            </div>
+        `);
+
+        $("#smartMeterModalLabel").text(`Smart Meter Details - ${meterSerialNo}`);
+        $("#smartMeterModal").modal("show");
+
+        $.ajax({
+            url: `https://localhost:7145/api/SmartMeterContoller/GetBySerial/${encodeURIComponent(meterSerialNo)}`,
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                console.log("Smart Meter API Response:", data);
+
+                if (data && data.length > 0) {
+                    const meter = data[0];
+                    displaySmartMeterDetails(meter);
+                } else {
+                    $("#smartMeterDetails").html(`
+                        <div class="col-12 text-center">
+                            <i class="bi bi-exclamation-triangle text-warning" style="font-size: 3rem;"></i>
+                            <h5 class="mt-3">No details found</h5>
+                            <p class="text-muted">No smart meter details found for serial number: ${meterSerialNo}</p>
+                        </div>
+                    `);
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("Error loading smart meter details:", {
+                    status: xhr.status,
+                    statusText: xhr.statusText,
+                    error: error,
+                    responseText: xhr.responseText
+                });
+
+                $("#smartMeterDetails").html(`
+                    <div class="col-12 text-center">
+                        <i class="bi bi-x-circle text-danger" style="font-size: 3rem;"></i>
+                        <h5 class="mt-3">Error loading details</h5>
+                        <p class="text-muted">Failed to load smart meter details for serial number: ${meterSerialNo}</p>
+                        <small class="text-danger">Status: ${xhr.status} - ${xhr.statusText}</small>
+                    </div>
+                `);
+            }
+        });
+    }
+
+    // ✅ Display Smart Meter Details in Modal - SIMPLIFIED VERSION
+    function displaySmartMeterDetails(meter) {
+        console.log("Meter Data:", meter);
+
+        const statusBadge = meter.status === 'Active' ?
+            '<span class="badge bg-success">Active</span>' :
+            '<span class="badge bg-secondary">' + (meter.status || 'Unknown') + '</span>';
+
+        const installDate = meter.installDate ? new Date(meter.installDate).toLocaleDateString() : 'Not set';
+
+        $("#smartMeterDetails").html(`
+            <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-header bg-light">
+                        <h6 class="mb-0"><i class="bi bi-info-circle"></i> Basic Information</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-2">
+                            <small class="text-muted">Meter Serial No</small>
+                            <p class="fw-semibold mb-1">${meter.meterSerialNo || 'N/A'}</p>
+                        </div>
+                        <div class="mb-2">
+                            <small class="text-muted">IP Address</small>
+                            <p class="fw-semibold mb-1">${meter.ipAddress || 'N/A'}</p>
+                        </div>
+                        <div class="mb-2">
+                            <small class="text-muted">Status</small>
+                            <p class="mb-1">${statusBadge}</p>
+                        </div>
+                        <div class="mb-2">
+                            <small class="text-muted">Installation Date</small>
+                            <p class="fw-semibold mb-1">${installDate}</p>
+                        </div>
+                        <div class="mb-2">
+                            <small class="text-muted">Category</small>
+                            <p class="fw-semibold mb-1">${meter.category || 'N/A'}</p>
+                        </div>
+                        <div class="mb-2">
+                            <small class="text-muted">Consumer ID</small>
+                            <p class="fw-semibold mb-1">${meter.consumerId || 'N/A'}</p>
+                        </div>
+                        <div class="mb-2">
+                            <small class="text-muted">DTR</small>
+                            <p class="fw-semibold mb-1">${meter.dtr || 'N/A'}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-header bg-light">
+                        <h6 class="mb-0"><i class="bi bi-cpu"></i> Technical Details</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-2">
+                            <small class="text-muted">ICCID</small>
+                            <p class="fw-semibold mb-1">${meter.iccid || 'N/A'}</p>
+                        </div>
+                        <div class="mb-2">
+                            <small class="text-muted">IMSI</small>
+                            <p class="fw-semibold mb-1">${meter.imsi || 'N/A'}</p>
+                        </div>
+                        <div class="mb-2">
+                            <small class="text-muted">Manufacturer</small>
+                            <p class="fw-semibold mb-1">${meter.manufacturer || 'N/A'}</p>
+                        </div>
+                        <div class="mb-2">
+                            <small class="text-muted">Firmware</small>
+                            <p class="fw-semibold mb-1">${meter.firmware || 'N/A'}</p>
+                        </div>
+                        <div class="mb-2">
+                            <small class="text-muted">Tariff ID</small>
+                            <p class="fw-semibold mb-1">${meter.tariffId || 'N/A'}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `);
+    }
+
+    // ✅ Generate page numbers with ellipsis
+    function getPageNumbers() {
+        const totalPages = Math.ceil(filteredData.length / pageSize);
+        const pageNumbers = [];
+
+        if (totalPages <= 5) {
+            for (let i = 1; i <= totalPages; i++) {
+                pageNumbers.push(i);
+            }
+        } else {
+            pageNumbers.push(1);
+            let startPage = Math.max(2, currentPage - 1);
+            let endPage = Math.min(totalPages - 1, currentPage + 1);
+
+            if (startPage > 2) {
+                pageNumbers.push('...');
+            }
+
+            for (let i = startPage; i <= endPage; i++) {
+                pageNumbers.push(i);
+            }
+
+            if (endPage < totalPages - 1) {
+                pageNumbers.push('...');
+            }
+
+            pageNumbers.push(totalPages);
+        }
+
+        return pageNumbers;
+    }
+
+    // ✅ Render Table with Enhanced Pagination
+    function renderOrgUnitTable() {
+        if (!filteredData || filteredData.length === 0) {
+            $("#orgUnits").html("<p class='text-muted text-center'>No org units found.</p>");
+            return;
+        }
+
+        const totalPages = Math.ceil(filteredData.length / pageSize);
+        const start = (currentPage - 1) * pageSize;
+        const end = start + pageSize;
+        const paginatedData = filteredData.slice(start, end);
+        const pageNumbers = getPageNumbers();
+
+        let html = `
+            <table class='table table-hover align-middle text-center'>
+                <thead class='table-dark'>
+                    <tr>
+                        <th>Org Unit ID</th>
+                        <th>Meter Serial No</th>
+                        <th>DTR</th>
+                        <th>Feeder</th>
+                        <th>Substation</th>
+                        <th>Zone</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `;
+
+        paginatedData.forEach(unit => {
+            html += `
+                <tr>
+                    <td>${unit.orgUnitId}</td>
+                    <td>${unit.meterSerialNo}</td>
+                    <td>${unit.dtr}</td>
+                    <td>${unit.feeder}</td>
+                    <td>${unit.substation}</td>
+                    <td>${unit.zone}</td>
+                    <td>
+                        <button class='btn btn-info btn-sm viewBtn' data-meterserialno='${unit.meterSerialNo}'>
+                            <i class='bi bi-eye'></i> View
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+
+        html += `
+                    </tbody>
+                </table>
+
+                <!-- Enhanced Pagination Controls -->
+                <div class='d-flex justify-content-between align-items-center mt-4'>
+                    <button class='btn btn-outline-primary btn-sm' id='prevPage' ${currentPage === 1 ? "disabled" : ""}>
+                        <i class='bi bi-arrow-left'></i> Previous
+                    </button>
+
+                    <div class='d-flex gap-2'>
+        `;
+
+        pageNumbers.forEach((page, index) => {
+            if (page === '...') {
+                html += `<span class='px-3 py-2 text-muted'>...</span>`;
+            } else {
+                html += `
+                    <button class='btn btn-sm ${currentPage === page ? 'btn-primary' : 'btn-outline-primary'} page-number' data-page='${page}'>
+                        ${page}
+                    </button>
+                `;
+            }
+        });
+
+        html += `
+                    </div>
+
+                    <button class='btn btn-outline-primary btn-sm' id='nextPage' ${currentPage === totalPages ? "disabled" : ""}>
+                        Next <i class='bi bi-arrow-right'></i>
+                    </button>
+                </div>
+
+                <div class='text-center mt-2'>
+                    <small class='text-muted'>
+                        Page ${currentPage} of ${totalPages} |
+                        Showing ${paginatedData.length} of ${filteredData.length} org units
+                    </small>
+                </div>
+            `;
+
+        $("#orgUnits").html(html);
+
+        $("#prevPage").off('click').click(() => {
+            if (currentPage > 1) {
+                currentPage--;
+                renderOrgUnitTable();
+            }
+        });
+
+        $("#nextPage").off('click').click(() => {
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderOrgUnitTable();
+            }
+        });
+
+        $(".page-number").off('click').click(function() {
+            const page = parseInt($(this).data('page'));
+            if (page && page !== currentPage) {
+                currentPage = page;
+                renderOrgUnitTable();
+            }
+        });
+    }
+
+    // Auto-load org units when page loads if user is authenticated
+    $(document).ready(function () {
+        const token = localStorage.getItem("jwtToken");
+        if (token) {
+            loadAllOrgUnits(); // This will load the full table using GetAllMeters API
+            loadZoneDropdownForForms(); // Load zones for the add forms
+        } else {
+            window.location.href = "/Auth/Login";
+        }
+    });
+</script>
+
+
+
+
+
+
+
+
+
+
+

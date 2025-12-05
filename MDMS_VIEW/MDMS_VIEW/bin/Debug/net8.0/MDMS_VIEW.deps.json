@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "MDMS_VIEW/1.0.0": {
+        "runtime": {
+          "MDMS_VIEW.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "MDMS_VIEW/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

@@ -1,0 +1,401 @@
+﻿@* 
+@{
+    ViewData["Title"] = "Login";
+}
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<style>
+    body {
+        background-color: #000 !important;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        padding: 0;
+    }
+
+    .login-container {
+        background: linear-gradient(145deg, #0a0a0a, #1a1a1a);
+        border: 1px solid #28a745;
+        box-shadow: 0 0 30px rgba(40, 167, 69, 0.3);
+    }
+
+    .login-title {
+        color: #28a745;
+        font-weight: 700;
+        text-shadow: 0 0 10px rgba(40, 167, 69, 0.5);
+    }
+
+    .form-label {
+        color: #28a745 !important;
+        font-weight: 600;
+    }
+
+    .form-control {
+        background-color: #1a1a1a !important;
+        border: 1px solid #28a745 !important;
+        color: #fff !important;
+    }
+
+        .form-control:focus {
+            background-color: #1a1a1a !important;
+            border-color: #32cd32 !important;
+            box-shadow: 0 0 0 0.25rem rgba(40, 167, 69, 0.25) !important;
+            color: #fff !important;
+        }
+
+        .form-control::placeholder {
+            color: #6c757d !important;
+        }
+
+    .btn-login {
+        background: linear-gradient(145deg, #28a745, #20c997);
+        border: none;
+        color: #000;
+        font-weight: 700;
+        transition: all 0.3s ease;
+    }
+
+        .btn-login:hover {
+            background: linear-gradient(145deg, #32cd32, #28a745);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+</style>
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="card login-container p-4" style="width: 400px; border-radius: 15px;">
+        <h3 class="text-center mb-4 login-title">User Login</h3>
+
+        <div class="form-group mb-3">
+            <label for="userId" class="form-label fw-semibold">User ID</label>
+            <input type="text" id="userId" class="form-control" placeholder="Enter User ID" />
+        </div>
+
+        <div class="form-group mb-4">
+            <label for="password" class="form-label fw-semibold">Password</label>
+            <input type="password" id="password" class="form-control" placeholder="Enter password" />
+        </div>
+
+        <div class="d-grid">
+            <button id="btnLogin" class="btn btn-login btn-lg">
+                <i class="bi bi-box-arrow-in-right"></i> Login
+            </button>
+        </div>
+
+        <p id="msg" class="mt-3 text-center fw-bold"></p>
+    </div>
+</div>
+
+<!-- Bootstrap & jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<script>
+    $("#btnLogin").click(function () {
+        var user = {
+            userId: $("#userId").val(),  // Changed from username to userId
+            password: $("#password").val()
+        };
+
+        // Basic validation
+        if (!user.userId || !user.password) {
+            $("#msg").text("Please enter both User ID and Password").addClass("text-danger");
+            return;
+        }
+
+        $.ajax({
+            url: "https://localhost:7145/api/Auth/login",
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(user),
+            success: function (response) {
+                // Store token and user info
+                localStorage.setItem("jwtToken", response.token);
+                if (response.user) {
+                    localStorage.setItem("userInfo", JSON.stringify(response.user));
+                }
+
+                $("#msg").text("Login successful!").removeClass("text-danger").addClass("text-success");
+
+                // Extract user role from JWT token and redirect accordingly
+                const userRole = getUserRoleFromToken(response.token);
+
+                // Redirect based on user role
+                setTimeout(function() {
+                    if (userRole === 'Admin') {
+                        window.location.href = "/Dashboard/DashboardView";
+                    } else {
+                        // Default to Consumer role or any other role
+                        window.location.href = "/ConsumerMeter/ConsumerMeterView";
+                    }
+                }, 1000);
+            },
+            error: function (xhr) {
+                if (xhr.status === 401) {
+                    $("#msg").text("Invalid User ID or Password").addClass("text-danger");
+                } else if (xhr.status === 400) {
+                    $("#msg").text("User ID and Password are required").addClass("text-danger");
+                } else {
+                    $("#msg").text("Login failed. Please try again.").addClass("text-danger");
+                }
+            }
+        });
+    });
+
+    // Function to extract user role from JWT token
+    function getUserRoleFromToken(token) {
+        try {
+            // JWT token has 3 parts: header.payload.signature
+            const payload = JSON.parse(atob(token.split('.')[1]));
+            return payload.role || 'Consumer'; // Default to Consumer if no role specified
+        } catch (e) {
+            console.error('Error parsing JWT token:', e);
+            return 'Consumer'; // Default to Consumer on error
+        }
+    }
+
+    // Allow login on Enter key press
+    $("#userId, #password").keypress(function (e) {
+        if (e.which == 13) {
+            $("#btnLogin").click();
+        }
+    });
+
+    // Clear error message when user starts typing
+    $("#userId, #password").on('input', function() {
+        $("#msg").text("").removeClass("text-danger text-success");
+    });
+
+    // Check if user is already logged in and redirect accordingly
+    $(document).ready(function() {
+        const token = localStorage.getItem("jwtToken");
+        if (token) {
+            const userRole = getUserRoleFromToken(token);
+            if (userRole === 'Admin') {
+                window.location.href = "/SmartMeter/MeterView";
+            } else {
+                window.location.href = "/ConsumerMeter/ConsumerMeterView";
+            }
+        }
+    });
+</script> *@
+
+
+
+
+
+
+
+
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<style>
+    body {
+        background-color: #000 !important;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        padding: 0;
+    }
+
+    .login-container {
+        background: linear-gradient(145deg, #0a0a0a, #1a1a1a);
+        border: 1px solid #28a745;
+        box-shadow: 0 0 30px rgba(40, 167, 69, 0.3);
+    }
+
+    .login-title {
+        color: #28a745;
+        font-weight: 700;
+        text-shadow: 0 0 10px rgba(40, 167, 69, 0.5);
+    }
+
+    .form-label {
+        color: #28a745 !important;
+        font-weight: 600;
+    }
+
+    .form-control {
+        background-color: #1a1a1a !important;
+        border: 1px solid #28a745 !important;
+        color: #fff !important;
+    }
+
+        .form-control:focus {
+            background-color: #1a1a1a !important;
+            border-color: #32cd32 !important;
+            box-shadow: 0 0 0 0.25rem rgba(40, 167, 69, 0.25) !important;
+            color: #fff !important;
+        }
+
+        .form-control::placeholder {
+            color: #6c757d !important;
+        }
+
+    .btn-login {
+        background: linear-gradient(145deg, #28a745, #20c997);
+        border: none;
+        color: #000;
+        font-weight: 700;
+        transition: all 0.3s ease;
+    }
+
+        .btn-login:hover {
+            background: linear-gradient(145deg, #32cd32, #28a745);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+</style>
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="card login-container p-4" style="width: 400px; border-radius: 15px;">
+        <h3 class="text-center mb-4 login-title">User Login</h3>
+
+        <div class="form-group mb-3">
+            <label for="userId" class="form-label fw-semibold">User ID</label>
+            <input type="text" id="userId" class="form-control" placeholder="Enter User ID" />
+        </div>
+
+        <div class="form-group mb-4">
+            <label for="password" class="form-label fw-semibold">Password</label>
+            <input type="password" id="password" class="form-control" placeholder="Enter password" />
+        </div>
+
+        <div class="d-grid">
+            <button id="btnLogin" class="btn btn-login btn-lg">
+                <i class="bi bi-box-arrow-in-right"></i> Login
+            </button>
+        </div>
+
+        <!-- Sign Up link section -->
+        <div class="text-center mt-3">
+            <a href="#" id="signUpLink" class="text-success text-decoration-none fw-semibold">
+                <i class="bi bi-person-plus"></i> Consumer SignUp
+            </a>
+        </div>
+
+        <p id="msg" class="mt-3 text-center fw-bold"></p>
+    </div>
+</div>
+
+<!-- Bootstrap & jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<script>
+    $("#btnLogin").click(function () {
+        var user = {
+            userId: $("#userId").val(),  // Changed from username to userId
+            password: $("#password").val()
+        };
+
+        // Basic validation
+        if (!user.userId || !user.password) {
+            $("#msg").text("Please enter both User ID and Password").addClass("text-danger");
+            return;
+        }
+
+        $.ajax({
+            url: "https://localhost:7145/api/Auth/login",
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(user),
+            success: function (response) {
+                // Store token and user info
+                localStorage.setItem("jwtToken", response.token);
+                if (response.user) {
+                    localStorage.setItem("userInfo", JSON.stringify(response.user));
+                }
+
+                $("#msg").text("Login successful!").removeClass("text-danger").addClass("text-success");
+
+                // Extract user role from JWT token and redirect accordingly
+                const userRole = getUserRoleFromToken(response.token);
+
+                // Redirect based on user role
+                setTimeout(function() {
+                    if (userRole === 'Admin') {
+                        window.location.href = "/Consumer/ConsumerView";
+                    } else {
+                        // Default to Consumer role or any other role
+                        window.location.href = "/ConsumerMeter/ConsumerMeterView";
+                    }
+                }, 1000);
+            },
+            error: function (xhr) {
+                if (xhr.status === 401) {
+                    $("#msg").text("Invalid User ID or Password").addClass("text-danger");
+                } else if (xhr.status === 400) {
+                    $("#msg").text("User ID and Password are required").addClass("text-danger");
+                } else {
+                    $("#msg").text("Login failed. Please try again.").addClass("text-danger");
+                }
+            }
+        });
+    });
+
+    // Function to extract user role from JWT token
+    function getUserRoleFromToken(token) {
+        try {
+            // JWT token has 3 parts: header.payload.signature
+            const payload = JSON.parse(atob(token.split('.')[1]));
+            return payload.role || 'Consumer'; // Default to Consumer if no role specified
+        } catch (e) {
+            console.error('Error parsing JWT token:', e);
+            return 'Consumer'; // Default to Consumer on error
+        }
+    }
+
+    // Add Sign Up link functionality
+    $("#signUpLink").click(function(e) {
+        e.preventDefault();
+        window.location.href = "/Auth/SignUp";
+    });
+
+    // Allow login on Enter key press
+    $("#userId, #password").keypress(function (e) {
+        if (e.which == 13) {
+            $("#btnLogin").click();
+        }
+    });
+
+    // Clear error message when user starts typing
+    $("#userId, #password").on('input', function() {
+        $("#msg").text("").removeClass("text-danger text-success");
+    });
+
+    // Check if user is already logged in and redirect accordingly
+    $(document).ready(function() {
+        const token = localStorage.getItem("jwtToken");
+        if (token) {
+            const userRole = getUserRoleFromToken(token);
+            if (userRole === 'Admin') {
+                window.location.href = "/SmartMeter/MeterView";
+            } else {
+                window.location.href = "/ConsumerMeter/ConsumerMeterView";
+            }
+        }
+    });
+</script>

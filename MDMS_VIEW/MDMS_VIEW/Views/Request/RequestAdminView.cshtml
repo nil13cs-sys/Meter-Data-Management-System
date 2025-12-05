@@ -1,0 +1,994 @@
+﻿@{
+    ViewData["Title"] = "Meter Requests";
+}
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <button id="loadBtn" class="btn btn-primary">
+            <i class="bi bi-arrow-clockwise"></i> Load Meter Requests
+        </button>
+        <h2 class="text-primary text-center flex-grow-1"><i class="bi bi-clipboard-check"></i> Meter Request List</h2>
+        <div style="width: 120px;"></div> <!-- Spacer for alignment -->
+    </div>
+
+    <div class="card shadow-lg p-4">
+        <!-- Filter Section -->
+        <div class="row g-3 mb-4">
+            <!-- Consumer ID Search -->
+            <div class="col-md-4">
+                <label class="form-label small text-muted">Filter By Consumer ID</label>
+                <input type="number" class="form-control" placeholder="Enter Consumer ID" id="consumerIdInput" name="FilterByConsumerId">
+            </div>
+
+            <!-- Zone Dropdown -->
+            <div class="col-md-4">
+                <label class="form-label small text-muted">Filter By Zone</label>
+                <select class="form-select" id="zoneDropdown" name="FilterByZone">
+                    <option value="">-- Zone ALL --</option>
+                    <!-- Will be populated by API -->
+                </select>
+            </div>
+
+            <!-- Clear Filters Button -->
+            <div class="col-md-2">
+                <label class="form-label small text-muted">&nbsp;</label>
+                <button class="btn btn-outline-danger w-100" id="clearFiltersBtn" title="Clear all filters">
+                    <i class="bi bi-x-lg"></i> Clear
+                </button>
+            </div>
+        </div>
+
+        <div id="meterRequests" class="table-responsive"></div>
+    </div>
+</div>
+
+<!-- Modal for Add Smart Meter -->
+<div class="modal fade" id="meterModal" tabindex="-1" aria-labelledby="meterModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="meterModalLabel">Add Smart Meter</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="meterForm">
+                    <input type="hidden" id="requestId" />
+                    <input type="hidden" id="tariffId" />
+                    <div class="mb-3">
+                        <label for="meterSerialNoInput" class="form-label fw-semibold">Meter Serial No *</label>
+                        <input type="text" id="meterSerialNoInput" class="form-control" placeholder="Enter meter serial number" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="ipAddress" class="form-label fw-semibold">IP Address *</label>
+                        <input type="text" id="ipAddress" class="form-control" placeholder="Enter IP address" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="iccid" class="form-label fw-semibold">ICCID *</label>
+                        <input type="text" id="iccid" class="form-control" placeholder="Enter ICCID" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="imsi" class="form-label fw-semibold">IMSI *</label>
+                        <input type="text" id="imsi" class="form-control" placeholder="Enter IMSI" required />
+                    </div>
+
+                    <!-- Zone, Substation, Feeder -->
+                    <div class="mb-3">
+                        <label for="zone" class="form-label fw-semibold">Zone *</label>
+                        <select id="zone" class="form-control" required>
+                            <option value="">-- Select Zone --</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="substation" class="form-label fw-semibold">Substation *</label>
+                        <select id="substation" class="form-control" disabled required>
+                            <option value="">-- Select Substation --</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="feeder" class="form-label fw-semibold">Feeder *</label>
+                        <select id="feeder" class="form-control" disabled required>
+                            <option value="">-- Select Feeder --</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="dtr" class="form-label fw-semibold">DTR *</label>
+                        <select id="dtr" class="form-control" disabled required>
+                            <option value="">-- Select DTR --</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="manufacturer" class="form-label fw-semibold">Manufacturer *</label>
+                        <input type="text" id="manufacturer" class="form-control" placeholder="Enter manufacturer" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="firmware" class="form-label fw-semibold">Firmware</label>
+                        <input type="text" id="firmware" class="form-control" placeholder="Enter firmware version" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="category" class="form-label fw-semibold">Category *</label>
+                        <select id="category" class="form-control" required>
+                            <option value="">-- Select Category --</option>
+                            <!-- Will be populated by API -->
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="installDate" class="form-label fw-semibold">Install Date *</label>
+                        <input type="date" id="installDate" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="status" class="form-label fw-semibold">Status *</label>
+                        <select id="status" class="form-control" required>
+                            <option value="">-- Select Status --</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                            <option value="Decommissioned">Decommissioned</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Consumer ID</label>
+                        <input type="text" class="form-control" id="consumerIdDisplay" readonly />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Save</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Status Dropdown Modal -->
+<div class="modal fade" id="statusModal" tabindex="-1" aria-labelledby="statusModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header bg-warning text-white">
+                <h5 class="modal-title" id="statusModalLabel">Update Request Status</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="statusRequestId" />
+                <div class="mb-3">
+                    <label for="statusSelect" class="form-label fw-semibold">Select Status</label>
+                    <select class="form-select" id="statusSelect">
+                        <option value="Pending">Pending</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Installed">Installed</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="updateStatusBtn">Update</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- jQuery + Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    let meterRequestsData = [];
+    let currentPage = 1;
+    const pageSize = 5;
+    let filteredData = [];
+    let tariffsData = []; // Store tariffs data
+
+    // ✅ Load all meter requests
+    $("#loadBtn").click(loadAllMeterRequests);
+
+    function loadAllMeterRequests() {
+        const token = localStorage.getItem("jwtToken");
+
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        $.ajax({
+            url: "https://localhost:7145/api/Request/GetAllRequests",
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                meterRequestsData = data;
+                filteredData = [...data];
+                currentPage = 1;
+                renderMeterRequestsTable();
+                loadZonesForFilter(); // Load zones for filter dropdown
+            },
+            error: function (xhr) {
+                if (xhr.status === 401) {
+                    $("#meterRequests").html("<p class='text-danger'>Unauthorized. Please login again.</p>");
+                } else {
+                    $("#meterRequests").html("<p class='text-danger'>Error fetching data.</p>");
+                }
+            }
+        });
+    }
+
+    // ✅ Load Zones for Filter Dropdown
+    function loadZonesForFilter() {
+        const token = localStorage.getItem("jwtToken");
+        if (!token) return;
+
+        $.ajax({
+            url: "https://localhost:7145/api/Zone/GetAllZones",
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                const zoneDropdown = $("#zoneDropdown");
+                zoneDropdown.empty().append('<option value="">-- Zone ALL --</option>');
+
+                if (Array.isArray(data)) {
+                    data.forEach(zone => {
+                        zoneDropdown.append(`<option value="${zone}">${zone}</option>`);
+                    });
+                }
+            },
+            error: function (xhr) {
+                console.error("Error loading zones for filter:", xhr);
+            }
+        });
+    }
+
+    // ✅ Load Tariffs for Category Dropdown
+    function loadTariffs() {
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        $.ajax({
+            url: "https://localhost:7145/api/Tariff/GetAllTariffs",
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                tariffsData = data;
+
+                // Populate Category dropdown in modal
+                const categoryDropdown = $("#category");
+                categoryDropdown.empty().append('<option value="">-- Select Category --</option>');
+
+                if (Array.isArray(data)) {
+                    data.forEach(tariff => {
+                        categoryDropdown.append(`<option value="${tariff.name}" data-tariff-id="${tariff.tariffId}">${tariff.name}</option>`);
+                    });
+                }
+            },
+            error: function (xhr) {
+                console.error("Error loading tariffs:", xhr);
+                // Fallback to static categories if API fails
+                const staticCategories = ['Residential', 'Industrial', 'Agricultural'];
+
+                const categoryDropdown = $("#category");
+                categoryDropdown.empty().append('<option value="">-- Select Category --</option>');
+                staticCategories.forEach(cat => {
+                    categoryDropdown.append(`<option value="${cat}">${cat}</option>`);
+                });
+            }
+        });
+    }
+
+    // ✅ Event handler for Category selection
+    $(document).on('change', '#category', function() {
+        const selectedCategory = $(this).val();
+        const selectedOption = $(this).find('option:selected');
+        const tariffId = selectedOption.data('tariff-id');
+
+        if (tariffId) {
+            $("#tariffId").val(tariffId);
+        }
+    });
+
+    // ✅ Load Zones for Dropdown
+    function loadZones() {
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        $.ajax({
+            url: "https://localhost:7145/api/Zone/GetAllZones",
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                const zoneDropdown = $("#zone");
+                zoneDropdown.empty().append('<option value="">-- Select Zone --</option>');
+
+                if (Array.isArray(data)) {
+                    data.forEach(zone => {
+                        zoneDropdown.append(`<option value="${zone}">${zone}</option>`);
+                    });
+                }
+            },
+            error: function (xhr) {
+                console.error("Error loading zones:", xhr);
+                alert("Error loading zones. Please try again.");
+            }
+        });
+    }
+
+    // ✅ Load Substations based on selected Zone
+    function loadSubstations(zone) {
+        const token = localStorage.getItem("jwtToken");
+        if (!token) return;
+
+        $("#substation").empty().append('<option value="">-- Select Substation --</option>').prop('disabled', true);
+        $("#feeder").empty().append('<option value="">-- Select Feeder --</option>').prop('disabled', true);
+        $("#dtr").empty().append('<option value="">-- Select DTR --</option>').prop('disabled', true);
+
+        if (!zone) return;
+
+        $.ajax({
+            url: `https://localhost:7145/api/Substation/GetAllSubstations/${encodeURIComponent(zone)}`,
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                const substationDropdown = $("#substation");
+                substationDropdown.empty().append('<option value="">-- Select Substation --</option>');
+
+                if (Array.isArray(data)) {
+                    data.forEach(substation => {
+                        substationDropdown.append(`<option value="${substation}">${substation}</option>`);
+                    });
+                    substationDropdown.prop('disabled', false);
+                }
+            },
+            error: function (xhr) {
+                console.error("Error loading substations:", xhr);
+                $("#substation").prop('disabled', true);
+            }
+        });
+    }
+
+    // ✅ Load Feeders based on selected Substation
+    function loadFeeders(substation) {
+        const token = localStorage.getItem("jwtToken");
+        if (!token) return;
+
+        $("#feeder").empty().append('<option value="">-- Select Feeder --</option>').prop('disabled', true);
+        $("#dtr").empty().append('<option value="">-- Select DTR --</option>').prop('disabled', true);
+
+        if (!substation) return;
+
+        $.ajax({
+            url: `https://localhost:7145/api/Feeder/GetAllFeeders/${encodeURIComponent(substation)}`,
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                const feederDropdown = $("#feeder");
+                feederDropdown.empty().append('<option value="">-- Select Feeder --</option>');
+
+                if (Array.isArray(data)) {
+                    data.forEach(feeder => {
+                        feederDropdown.append(`<option value="${feeder}">${feeder}</option>`);
+                    });
+                    feederDropdown.prop('disabled', false);
+                }
+            },
+            error: function (xhr) {
+                console.error("Error loading feeders:", xhr);
+                $("#feeder").prop('disabled', true);
+            }
+        });
+    }
+
+    // ✅ Load DTRs based on selected Feeder
+    function loadDTRs(feeder) {
+        const token = localStorage.getItem("jwtToken");
+        if (!token) return;
+
+        $("#dtr").empty().append('<option value="">-- Select DTR --</option>').prop('disabled', true);
+
+        if (!feeder) return;
+
+        $.ajax({
+            url: `https://localhost:7145/api/DTR/GetAllDTRs/${encodeURIComponent(feeder)}`,
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                const dtrDropdown = $("#dtr");
+                dtrDropdown.empty().append('<option value="">-- Select DTR --</option>');
+
+                if (Array.isArray(data)) {
+                    data.forEach(dtr => {
+                        dtrDropdown.append(`<option value="${dtr}">${dtr}</option>`);
+                    });
+                    dtrDropdown.prop('disabled', false);
+                }
+            },
+            error: function (xhr) {
+                console.error("Error loading DTRs:", xhr);
+                $("#dtr").prop('disabled', true);
+            }
+        });
+    }
+
+    // ✅ Event handlers for cascading dropdowns
+    $(document).on('change', '#zone', function() {
+        const selectedZone = $(this).val();
+        loadSubstations(selectedZone);
+    });
+
+    $(document).on('change', '#substation', function() {
+        const selectedSubstation = $(this).val();
+        loadFeeders(selectedSubstation);
+    });
+
+    $(document).on('change', '#feeder', function() {
+        const selectedFeeder = $(this).val();
+        loadDTRs(selectedFeeder);
+    });
+
+    // ✅ Filter by Consumer ID
+    $("#consumerIdInput").on('input', function() {
+        const consumerId = $(this).val();
+        if (!consumerId) {
+            filteredData = [...meterRequestsData];
+            currentPage = 1;
+            renderMeterRequestsTable();
+            return;
+        }
+
+        filteredData = meterRequestsData.filter(request =>
+            request.consumerId.toString().includes(consumerId)
+        );
+        currentPage = 1;
+        renderMeterRequestsTable();
+    });
+
+    // ✅ Filter by Zone
+    $("#zoneDropdown").change(function () {
+        const zone = $(this).val();
+        if (!zone) {
+            filteredData = [...meterRequestsData];
+            currentPage = 1;
+            renderMeterRequestsTable();
+            return;
+        }
+
+        filteredData = meterRequestsData.filter(request =>
+            request.zone === zone
+        );
+        currentPage = 1;
+        renderMeterRequestsTable();
+    });
+
+    // ✅ Clear all filters
+    $("#clearFiltersBtn").click(function() {
+        $("#consumerIdInput").val('');
+        $("#zoneDropdown").val('');
+        filteredData = [...meterRequestsData];
+        currentPage = 1;
+        renderMeterRequestsTable();
+    });
+
+    // ✅ Open Status Update Modal
+    $(document).on("click", ".statusBtn", function () {
+        const requestId = $(this).data("requestid");
+        const request = meterRequestsData.find(req => req.requestId === requestId);
+
+        if (request) {
+            $("#statusRequestId").val(request.requestId);
+            $("#statusSelect").val(request.status);
+            $("#statusModal").modal("show");
+        }
+    });
+
+    // ✅ Update Status
+    $("#updateStatusBtn").click(function() {
+        const requestId = $("#statusRequestId").val();
+        const newStatus = $("#statusSelect").val();
+
+        if (!requestId || !newStatus) {
+            alert("Please select a status.");
+            return;
+        }
+
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        // API call to update request status
+        $.ajax({
+            url: `https://localhost:7145/api/Request/UpdateStatus/${requestId}/${encodeURIComponent(newStatus)}`,
+            type: "PUT",
+            headers: {
+                "Authorization": "Bearer " + token,
+                "Content-Type": "application/json"
+            },
+            success: function () {
+                $("#statusModal").modal("hide");
+                alert("Request status updated successfully!");
+                loadAllMeterRequests();
+            },
+            error: function (xhr) {
+                alert("Error updating request status.");
+                console.error("Status update error:", xhr);
+            }
+        });
+    });
+
+
+
+
+
+
+
+        // ✅ Open Modal for Add Smart Meter
+    $(document).on("click", ".addBtn", function () {
+        const requestId = $(this).data("requestid");
+        const request = meterRequestsData.find(req => req.requestId === requestId);
+
+        if (request) {
+            $("#requestId").val(request.requestId);
+            $("#consumerIdDisplay").val(request.consumerId);
+
+            // Reset form
+            $("#meterForm")[0].reset();
+            $("#meterModalLabel").text("Add Smart Meter");
+
+            // Set Consumer ID from the request data
+            $("#consumerIdDisplay").val(request.consumerId);
+
+            // Enable fields for Add mode
+            $("#meterSerialNoInput").prop('readonly', false);
+            $("#ipAddress").prop('readonly', false);
+
+            // Set current date for Install Date
+            const today = new Date().toISOString().split('T')[0];
+            $("#installDate").val(today);
+
+            // Load zones and tariffs, and reset cascading dropdowns
+            loadZones();
+            loadTariffs();
+            $("#substation").empty().append('<option value="">-- Select Substation --</option>').prop('disabled', true);
+            $("#feeder").empty().append('<option value="">-- Select Feeder --</option>').prop('disabled', true);
+            $("#dtr").empty().append('<option value="">-- Select DTR --</option>').prop('disabled', true);
+
+            $("#meterModal").modal("show");
+        }
+    });
+
+
+
+    // ✅ Submit Smart Meter Form
+    $("#meterForm").submit(function (e) {
+        e.preventDefault();
+
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        const smartMeter = {
+            meterSerialNo: $("#meterSerialNoInput").val(),
+            ipAddress: $("#ipAddress").val(),
+            iccid: $("#iccid").val(),
+            imsi: $("#imsi").val(),
+            dtr: $("#dtr").val(),
+            manufacturer: $("#manufacturer").val(),
+            firmware: $("#firmware").val() || null,
+            category: $("#category").val(),
+            tariffId: parseInt($("#tariffId").val()),
+            installDate: $("#installDate").val(),
+            status: $("#status").val(),
+            consumerId: $("#consumerIdDisplay").val() ? parseInt($("#consumerIdDisplay").val()) : null
+        };
+
+        createSmartMeterWithOrgHierarchy(smartMeter, token);
+    });
+
+    // ✅ Create Smart Meter with Org Hierarchy
+    function createSmartMeterWithOrgHierarchy(smartMeter, token) {
+        const orgHierarchy = {
+            meterSerialNo: smartMeter.meterSerialNo,
+            dtr: smartMeter.dtr,
+            feeder: $("#feeder").val(),
+            substation: $("#substation").val(),
+            zone: $("#zone").val()
+        };
+
+        // Validate org hierarchy fields
+        if (!orgHierarchy.zone || !orgHierarchy.substation || !orgHierarchy.feeder) {
+            alert("Please select Zone, Substation, and Feeder.");
+            return;
+        }
+
+        // Validate tariff ID is set
+        if (!smartMeter.tariffId) {
+            alert("Please select a valid Category.");
+            return;
+        }
+
+        // First create the smart meter
+        $.ajax({
+            url: "https://localhost:7145/api/SmartMeterContoller/CreateSmartMeter",
+            type: "POST",
+            headers: {
+                "Authorization": "Bearer " + token,
+                "Content-Type": "application/json"
+            },
+            data: JSON.stringify(smartMeter),
+            success: function () {
+                // Then create the org hierarchy
+                createOrgHierarchy(orgHierarchy, token, smartMeter.meterSerialNo);
+            },
+            error: function (xhr) {
+                handleSaveError(xhr, "creating");
+            }
+        });
+    }
+
+    // ✅ Create Org Hierarchy
+    function createOrgHierarchy(orgHierarchy, token, meterSerialNo) {
+        $.ajax({
+            url: "https://localhost:7145/api/OrgUnit/CreateOrgHierarchy",
+            type: "POST",
+            headers: {
+                "Authorization": "Bearer " + token,
+                "Content-Type": "application/json"
+            },
+            data: JSON.stringify(orgHierarchy),
+            success: function () {
+                $("#meterModal").modal("hide");
+
+                // Update the request status to "Completed" after successful meter creation
+                const requestId = $("#requestId").val();
+                updateRequestStatus(requestId, "Installed", token);
+
+                loadAllMeterRequests();
+                alert("Smart meter and organization hierarchy added successfully!");
+            },
+            error: function (xhr) {
+                // If org hierarchy creation fails, delete the smart meter that was just created
+                $.ajax({
+                    url: `https://localhost:7145/api/SmartMeterContoller/DeleteSmartMeter/${encodeURIComponent(meterSerialNo)}`,
+                    type: "DELETE",
+                    headers: { "Authorization": "Bearer " + token },
+                    success: function () {
+                        alert("Error creating organization hierarchy. Smart meter was rolled back.");
+                    },
+                    error: function () {
+                        alert("Error creating organization hierarchy. Please contact administrator.");
+                    }
+                });
+            }
+        });
+    }
+
+    // ✅ Update Request Status after Meter Creation
+    function updateRequestStatus(requestId, status, token) {
+        $.ajax({
+            url: `https://localhost:7145/api/Request/UpdateStatus/${requestId}/${encodeURIComponent(status)}`,
+            type: "PUT",
+            headers: {
+                "Authorization": "Bearer " + token,
+                "Content-Type": "application/json"
+            },
+            success: function () {
+                console.log("Request status updated to Completed");
+            },
+            error: function (xhr) {
+                console.error("Error updating request status:", xhr);
+            }
+        });
+    }
+
+    // ✅ Handle Save Errors
+    function handleSaveError(xhr, operation) {
+        let errorMessage = `An error occurred while ${operation} the smart meter.`;
+
+        try {
+            const response = JSON.parse(xhr.responseText);
+
+            if (response && (response.message || response.title || response.detail)) {
+                const fullMessage = response.message || response.title || response.detail;
+
+                if (fullMessage.includes("Violation of PRIMARY KEY constraint") ||
+                    fullMessage.includes("Cannot insert duplicate key") ||
+                    fullMessage.includes("duplicate key value") ||
+                    (response.message && response.message.includes("2627"))) {
+                    errorMessage = "Error: A smart meter with this serial number already exists. Please use a unique serial number.";
+                }
+                else if (fullMessage.includes("FOREIGN KEY constraint") ||
+                         fullMessage.includes("FK__SmartMete__Consu__1EA48E88") ||
+                         fullMessage.includes("conflict occurred in database") ||
+                         (response.message && response.message.includes("547"))) {
+                    errorMessage = "Error: The specified Consumer ID does not exist. Please enter a valid Consumer ID.";
+                }
+                else if (fullMessage.includes("DbUpdateException")) {
+                    if (fullMessage.includes("PRIMARY KEY") || fullMessage.includes("duplicate")) {
+                        errorMessage = "Error: A smart meter with this serial number already exists. Please use a unique serial number.";
+                    } else if (fullMessage.includes("FOREIGN KEY") || fullMessage.includes("Consu")) {
+                        errorMessage = "Error: The specified Consumer ID does not exist. Please enter a valid Consumer ID.";
+                    } else {
+                        errorMessage = "Database Error: " + fullMessage;
+                    }
+                }
+                else {
+                    errorMessage = `Server Error: ${fullMessage}`;
+                }
+            }
+            else if (response && response.errors) {
+                const firstError = Object.values(response.errors)[0][0];
+                errorMessage = `Validation Error: ${firstError}`;
+            }
+            else {
+                const responseText = xhr.responseText;
+                if (responseText.includes("2627") || responseText.includes("PRIMARY KEY constraint") || responseText.includes("duplicate key")) {
+                    errorMessage = "Error: A smart meter with this serial number already exists. Please use a unique serial number.";
+                }
+                else if (responseText.includes("547") || responseText.includes("FOREIGN KEY constraint") || responseText.includes("FK__SmartMete__Consu__1EA48E88")) {
+                    errorMessage = "Error: The specified Consumer ID does not exist. Please enter a valid Consumer ID.";
+                }
+                else if (xhr.status === 400) {
+                    errorMessage = "Validation Error: Please check your input data.";
+                }
+                else if (xhr.status === 401) {
+                    errorMessage = "Session expired. Please login again.";
+                    window.location.href = "/Auth/Login";
+                    return;
+                }
+                else if (xhr.status === 403) {
+                    errorMessage = "You don't have permission to perform this action.";
+                }
+            }
+        } catch (e) {
+            const responseText = xhr.responseText;
+            if (responseText.includes("2627") || responseText.includes("PRIMARY KEY constraint") || responseText.includes("duplicate key")) {
+                errorMessage = "Error: A smart meter with this serial number already exists. Please use a unique serial number.";
+            }
+            else if (responseText.includes("547") || responseText.includes("FOREIGN KEY constraint") || responseText.includes("FK__SmartMete__Consu__1EA48E88")) {
+                errorMessage = "Error: The specified Consumer ID does not exist. Please enter a valid Consumer ID.";
+            }
+            else if (xhr.status === 400) {
+                errorMessage = "Validation Error: Please check your input data.";
+            }
+            else if (xhr.status === 401) {
+                errorMessage = "Session expired. Please login again.";
+                window.location.href = "/Auth/Login";
+                return;
+            }
+            else if (xhr.status === 403) {
+                errorMessage = "You don't have permission to perform this action.";
+            }
+        }
+
+        alert(errorMessage);
+        console.error("Save error:", xhr);
+        console.error("Error details:", xhr.responseText);
+    }
+
+    // ✅ Generate page numbers with ellipsis
+    function getPageNumbers() {
+        const totalPages = Math.ceil(filteredData.length / pageSize);
+        const pageNumbers = [];
+
+        if (totalPages <= 5) {
+            for (let i = 1; i <= totalPages; i++) {
+                pageNumbers.push(i);
+            }
+        } else {
+            pageNumbers.push(1);
+            let startPage = Math.max(2, currentPage - 1);
+            let endPage = Math.min(totalPages - 1, currentPage + 1);
+
+            if (startPage > 2) {
+                pageNumbers.push('...');
+            }
+
+            for (let i = startPage; i <= endPage; i++) {
+                pageNumbers.push(i);
+            }
+
+            if (endPage < totalPages - 1) {
+                pageNumbers.push('...');
+            }
+
+            pageNumbers.push(totalPages);
+        }
+
+        return pageNumbers;
+    }
+
+    // ✅ Render Table with Enhanced Pagination
+    function renderMeterRequestsTable() {
+        if (!filteredData || filteredData.length === 0) {
+            $("#meterRequests").html("<p class='text-muted text-center'>No meter requests found matching the filters.</p>");
+            return;
+        }
+
+        const totalPages = Math.ceil(filteredData.length / pageSize);
+        const start = (currentPage - 1) * pageSize;
+        const end = start + pageSize;
+        const paginatedData = filteredData.slice(start, end);
+        const pageNumbers = getPageNumbers();
+
+        let html = `
+            <table class='table table-hover align-middle text-center'>
+                <thead class='table-dark'>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Consumer ID</th>
+                        <th>Name</th>
+                        <th>User ID</th>
+                        <th>Address</th>
+                        <th>Status</th>
+                        <th>Category</th>
+                        <th>Zone</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `;
+
+        paginatedData.forEach(request => {
+            html += `
+                <tr>
+                    <td>${request.requestId}</td>
+                    <td>${request.consumerId}</td>
+                    <td>${request.name}</td>
+                    <td>${request.userId}</td>
+                    <td>${request.address}</td>
+                    <td><span class="badge ${getStatusBadgeClass(request.status)}">${request.status}</span></td>
+                    <td>${request.category}</td>
+                    <td>${request.zone}</td>
+                    <td>
+                        <div class="dropdown">
+                            <button class="btn btn-warning btn-sm dropdown-toggle statusBtn" type="button" data-bs-toggle="dropdown" aria-expanded="false" data-requestid="${request.requestId}">
+                                <i class="bi bi-pencil-square"></i> Status
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item status-option" href="#" data-status="Pending">Pending</a></li>
+                                <li><a class="dropdown-item status-option" href="#" data-status="Approved">Approved</a></li>
+                                <li><a class="dropdown-item status-option" href="#" data-status="Rejected">Rejected</a></li>
+                            </ul>
+                        </div>
+                        <button class='btn btn-success btn-sm addBtn mt-1' data-requestid='${request.requestId}'>
+                            <i class='bi bi-plus-circle'></i> Add
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+
+        html += `
+                    </tbody>
+                </table>
+
+                <!-- Enhanced Pagination Controls -->
+                <div class='d-flex justify-content-between align-items-center mt-4'>
+                    <button class='btn btn-outline-primary btn-sm' id='prevPage' ${currentPage === 1 ? "disabled" : ""}>
+                        <i class='bi bi-arrow-left'></i> Previous
+                    </button>
+
+                    <div class='d-flex gap-2'>
+        `;
+
+        pageNumbers.forEach((page, index) => {
+            if (page === '...') {
+                html += `<span class='px-3 py-2 text-muted'>...</span>`;
+            } else {
+                html += `
+                    <button class='btn btn-sm ${currentPage === page ? 'btn-primary' : 'btn-outline-primary'} page-number' data-page='${page}'>
+                        ${page}
+                    </button>
+                `;
+            }
+        });
+
+        html += `
+                    </div>
+
+                    <button class='btn btn-outline-primary btn-sm' id='nextPage' ${currentPage === totalPages ? "disabled" : ""}>
+                        Next <i class='bi bi-arrow-right'></i>
+                    </button>
+                </div>
+
+                <div class='text-center mt-2'>
+                    <small class='text-muted'>
+                        Page ${currentPage} of ${totalPages} |
+                        Showing ${paginatedData.length} of ${filteredData.length} meter requests
+                    </small>
+                </div>
+            `;
+
+        $("#meterRequests").html(html);
+
+        // Add event handlers for status dropdown options
+        $(".status-option").off('click').click(function(e) {
+            e.preventDefault();
+            const status = $(this).data("status");
+            const requestId = $(this).closest('.dropdown').find('.statusBtn').data("requestid");
+
+            updateRequestStatusDirect(requestId, status);
+        });
+
+        $("#prevPage").off('click').click(() => {
+            if (currentPage > 1) {
+                currentPage--;
+                renderMeterRequestsTable();
+            }
+        });
+
+        $("#nextPage").off('click').click(() => {
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderMeterRequestsTable();
+            }
+        });
+
+        $(".page-number").off('click').click(function() {
+            const page = parseInt($(this).data('page'));
+            if (page && page !== currentPage) {
+                currentPage = page;
+                renderMeterRequestsTable();
+            }
+        });
+    }
+
+    // ✅ Update Status directly from dropdown
+    function updateRequestStatusDirect(requestId, status) {
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        // API call to update request status
+        $.ajax({
+            url: `https://localhost:7145/api/Request/UpdateStatus/${requestId}/${encodeURIComponent(status)}`,
+            type: "PUT",
+            headers: {
+                "Authorization": "Bearer " + token,
+                "Content-Type": "application/json"
+            },
+            success: function () {
+                alert("Request status updated successfully!");
+                loadAllMeterRequests();
+            },
+            error: function (xhr) {
+                alert("Error updating request status.");
+                console.error("Status update error:", xhr);
+            }
+        });
+    }
+
+    // Get badge class based on status
+    function getStatusBadgeClass(status) {
+        switch (status) {
+            case 'Pending': return 'bg-warning';
+            case 'Approved': return 'bg-info';
+            case 'Installed': return 'bg-success';
+            case 'Rejected': return 'bg-danger';
+            default: return 'bg-secondary';
+        }
+    }
+
+    // Auto-load meter requests when page loads if user is authenticated
+    $(document).ready(function () {
+        const token = localStorage.getItem("jwtToken");
+        if (token) {
+            loadAllMeterRequests();
+        } else {
+            window.location.href = "/Auth/Login";
+        }
+    });
+</script>

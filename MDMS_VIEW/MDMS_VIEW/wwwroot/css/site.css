@@ -1,0 +1,237 @@
+
+
+/* Background animation styles */
+body {
+    position: relative;
+    min-height: 100vh;
+}
+
+.background-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: url('/back.gif') center center no-repeat;
+    background-size: cover;
+    display: none; /* Hidden by default */
+}
+
+/* Ensure content is readable over background */
+/*#main-content {
+    position: relative;
+    z-index: 1;
+    font-size: 0.8rem;*/ /* Makes all text slightly smaller */
+/*}*/
+
+    /* Optional: Make specific elements even smaller if needed */
+    /*#main-content table {
+        font-size: 0.8rem;
+    }
+
+    #main-content .small-text {
+        font-size: 0.8rem;
+    }*/
+
+/* Center logo styles */
+.navbar-center-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+    .navbar-center-logo img {
+        height: 50px;
+        width: 150px;
+    }
+
+
+
+
+
+/* Black navbar */
+.navbar {
+    background-color: #000 !important;
+    border-bottom: 1px solid #333 !important;
+}
+
+/* Styled MDMS heading */
+.navbar-brand {
+    color: #28a745 !important;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    text-shadow: 0 0 5px rgba(40, 167, 69, 0.3);
+    transition: all 0.3s ease;
+}
+
+    .navbar-brand:hover {
+        color: #20c997 !important;
+        text-shadow: 0 0 8px rgba(40, 167, 69, 0.5);
+    }
+
+/* Profile dropdown styles */
+.profile-dropdown {
+    position: relative;
+}
+
+    .profile-dropdown button {
+        color: #f8f9fa !important;
+        border: 1px solid #495057;
+        background-color: #343a40;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+    }
+
+        .profile-dropdown button:hover {
+            background-color: #495057;
+            color: #fff !important;
+        }
+
+.profile-dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    background-color: #343a40; /* Changed to match navbar theme */
+    min-width: 200px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1000;
+    border-radius: 5px;
+    padding: 10px;
+    border: 1px solid #495057; /* Added border to match button */
+}
+
+.profile-dropdown:hover .profile-dropdown-content {
+    display: block;
+}
+
+.profile-info {
+    padding: 8px 12px;
+    border-bottom: 1px solid #495057; /* Changed to match theme */
+    margin-bottom: 5px;
+    color: #f8f9fa; /* Added text color for dark background */
+}
+
+.profile-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: none;
+    color: #f8f9fa; /* Added text color for dark background */
+}
+
+    .profile-item:hover {
+        background-color: #495057; /* Changed to match dark theme */
+        border-radius: 3px;
+        color: #fff; /* Ensure text remains visible on hover */
+    }
+
+.logout-item:hover {
+    background-color: #dc3545; /* Changed to Bootstrap danger color */
+    color: #fff; /* White text on red background */
+}
+
+/* Sidebar styles - Lighter black background with white text */
+#sidebar.sidebar {
+    position: fixed !important;
+    top: 56px !important;
+    left: 0 !important;
+    height: calc(100vh - 56px) !important;
+    width: 200px !important;
+    background: #1a1a1a !important; /* Changed to lighter black background */
+    z-index: 1020 !important;
+    overflow-y: auto !important;
+    padding: 0 !important;
+    box-shadow: 3px 0 15px rgba(0, 0, 0, 0.1) !important;
+    transition: all 0.3s ease !important;
+    border-right: 1px solid #333 !important; /* Darker border for black background */
+}
+
+    #sidebar.sidebar .nav {
+        width: 100% !important;
+        padding: 1rem 0 !important;
+    }
+
+    #sidebar.sidebar .nav-item {
+        width: 100% !important;
+        margin: 0.25rem 0 !important;
+    }
+
+    #sidebar.sidebar .nav-link {
+        color: #ffffff !important; /* White text for non-active tabs */
+        border-radius: 0 25px 25px 0 !important;
+        margin: 0 0.75rem !important;
+        padding: 0.85rem 1.25rem !important;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        width: calc(100% - 1.5rem) !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 0.75rem !important;
+        text-decoration: none !important;
+        border: none !important;
+        background: transparent !important;
+        position: relative !important;
+        overflow: hidden !important;
+        font-weight: 500 !important;
+    }
+
+        #sidebar.sidebar .nav-link::before {
+            content: '' !important;
+            position: absolute !important;
+            left: 0 !important;
+            top: 0 !important;
+            height: 100% !important;
+            width: 4px !important;
+            background: #28a745 !important;
+            transform: scaleY(0) !important;
+            transition: transform 0.3s ease !important;
+        }
+
+        #sidebar.sidebar .nav-link:hover {
+            background: rgba(40, 167, 69, 0.25) !important; /* Green hover background */
+            color: #28a745 !important; /* Green text on hover */
+            transform: translateX(5px) !important;
+        }
+
+            #sidebar.sidebar .nav-link:hover::before {
+                transform: scaleY(1) !important;
+            }
+
+        /* ACTIVE TAB STYLES - Green background with white text */
+        #sidebar.sidebar .nav-link.active {
+            background: rgba(40, 167, 69, 0.4) !important; /* More green background for active tab */
+            color: #ffffff !important; /* White text for active tab */
+            backdrop-filter: blur(10px) !important;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3) !important; /* Green shadow */
+            font-weight: 600 !important;
+        }
+
+            #sidebar.sidebar .nav-link.active::before {
+                transform: scaleY(1) !important;
+                background: #32cd32 !important; /* Brighter green for active indicator */
+            }
+
+        #sidebar.sidebar .nav-link i {
+            font-size: 1.1em !important;
+            transition: all 0.3s ease !important;
+            min-width: 20px !important;
+            color: #ffffff !important; /* White icons by default */
+        }
+
+        #sidebar.sidebar .nav-link:hover i {
+            color: #28a745 !important; /* Green icons on hover */
+        }
+
+        #sidebar.sidebar .nav-link.active i {
+            color: #ffffff !important; /* White icons for active tab */
+        }
+
+/* Main content with sidebar adjustment */
+.main-content-with-sidebar {
+    margin-left: 200px;
+    transition: margin-left 0.3s ease;
+}

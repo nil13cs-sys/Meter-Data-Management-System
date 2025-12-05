@@ -1,0 +1,1186 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Nilanjan\\MDMS\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\consumerrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\consumerrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\models\\smartmeter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\models\\smartmeter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\models\\substation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\models\\substation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\models\\consumer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\models\\consumer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\models\\consumermeterdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\models\\consumermeterdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\controllers\\consumercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\controllers\\consumercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\controllers\\walletcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\controllers\\walletcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\models\\wallet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\models\\wallet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\walletrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\walletrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\zonerepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\zonerepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\iwallet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\iwallet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\izone.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\izone.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\controllers\\zonecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\controllers\\zonecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\models\\billing.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\models\\billing.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\controllers\\billingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\controllers\\billingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\smartmeterrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\smartmeterrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\substationrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\substationrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\tariffrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\tariffrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\tariffslabrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\tariffslabrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\tarifflistrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\tarifflistrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\userrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\userrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\ibilling.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\ibilling.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\models\\zone.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\models\\zone.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\models\\userdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\models\\userdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\models\\tariffslab.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\models\\tariffslab.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\models\\tarifflist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\models\\tarifflist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\models\\tariff.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\models\\tariff.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\models\\request.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\models\\request.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\models\\orgunitdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\models\\orgunitdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\models\\orgunit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\models\\orgunit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\models\\feeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\models\\feeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\models\\dtr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\models\\dtr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\models\\consumermeterdatum.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\models\\consumermeterdatum.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\mdmscontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\mdmscontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\billingrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\billingrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\controllers\\requestcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\controllers\\requestcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\requestrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\requestrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\irequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\irequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\controllers\\orgunitcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\controllers\\orgunitcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\orgunitrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\orgunitrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\controllers\\dtrcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\controllers\\dtrcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\iorgunit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\iorgunit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\iconsumer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\iconsumer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\controllers\\tarifflistcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\controllers\\tarifflistcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\itarifflist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\itarifflist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\itariff.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\itariff.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\controllers\\tariffcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\controllers\\tariffcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\dtrrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\dtrrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\idtr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\idtr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\controllers\\substationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\controllers\\substationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\controllers\\smartmetercontoller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\controllers\\smartmetercontoller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\controllers\\feedercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\controllers\\feedercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\feederrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\feederrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\ifeeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\ifeeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\isubstation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\isubstation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\controllers\\tariffslabscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\controllers\\tariffslabscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\consumermeterdatarepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\consumermeterdatarepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\iconsumermeterdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\iconsumermeterdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\ismartmeter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\ismartmeter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\itariffslab.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\itariffslab.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\data\\repositories\\iuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\data\\repositories\\iuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|c:\\nilanjan\\mdms\\mdms\\controllers\\consumermeterdatacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AAE421B-16A0-48A3-B89B-D5B303121872}|MDMS\\MDMS.csproj|solutionrelative:mdms\\controllers\\consumermeterdatacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\user\\Downloads\\MDMS files (2)\\MDMS files\\IConsumerMeterData.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\user\\Downloads\\MDMS files (2)\\MDMS files\\SmartMeterContoller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\user\\Downloads\\MDMS files (2)\\MDMS files\\SmartMeterRepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Nilanjan\\MDMS\\MDMS\\Models\\MdmsContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:MDMS\\Models\\MdmsContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\user\\.idlerc\\recent-files.lst||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\MDMS Backend Trial\\MDMS\\MDMS\\Models\\MdmsContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ConsumerRepo.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\ConsumerRepo.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\ConsumerRepo.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\ConsumerRepo.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\ConsumerRepo.cs",
+              "ViewState": "AgIAAEAAAAAAAAAAAAAQwFwAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T06:22:20.408Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Consumer.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\Consumer.cs",
+              "RelativeDocumentMoniker": "MDMS\\Models\\Consumer.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\Consumer.cs",
+              "RelativeToolTip": "MDMS\\Models\\Consumer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T07:03:34.203Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "SmartMeter.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\SmartMeter.cs",
+              "RelativeDocumentMoniker": "MDMS\\Models\\SmartMeter.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\SmartMeter.cs",
+              "RelativeToolTip": "MDMS\\Models\\SmartMeter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T07:03:32.543Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ConsumerMeterData.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\ConsumerMeterData.cs",
+              "RelativeDocumentMoniker": "MDMS\\Models\\ConsumerMeterData.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\ConsumerMeterData.cs",
+              "RelativeToolTip": "MDMS\\Models\\ConsumerMeterData.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAIwBQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-06T13:16:19.905Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Substation.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\Substation.cs",
+              "RelativeDocumentMoniker": "MDMS\\Models\\Substation.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\Substation.cs",
+              "RelativeToolTip": "MDMS\\Models\\Substation.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T09:07:56.065Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ConsumerController.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\ConsumerController.cs",
+              "RelativeDocumentMoniker": "MDMS\\Controllers\\ConsumerController.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\ConsumerController.cs",
+              "RelativeToolTip": "MDMS\\Controllers\\ConsumerController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-03T15:44:31.4Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "IZone.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\IZone.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\IZone.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\IZone.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\IZone.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAYAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-15T13:23:44.182Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Wallet.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\Wallet.cs",
+              "RelativeDocumentMoniker": "MDMS\\Models\\Wallet.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\Wallet.cs",
+              "RelativeToolTip": "MDMS\\Models\\Wallet.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T09:08:24.582Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "WalletController.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\WalletController.cs",
+              "RelativeDocumentMoniker": "MDMS\\Controllers\\WalletController.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\WalletController.cs",
+              "RelativeToolTip": "MDMS\\Controllers\\WalletController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T10:45:21.343Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "IWallet.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\IWallet.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\IWallet.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\IWallet.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\IWallet.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T10:29:23.958Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ZoneRepo.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\ZoneRepo.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\ZoneRepo.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\ZoneRepo.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\ZoneRepo.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAAwBUAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-15T13:22:46.943Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "WalletRepo.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\WalletRepo.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\WalletRepo.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\WalletRepo.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\WalletRepo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADEAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T10:33:17.107Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "MDMS\\Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "MDMS\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-03T09:45:19.201Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Billing.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\Billing.cs",
+              "RelativeDocumentMoniker": "MDMS\\Models\\Billing.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\Billing.cs",
+              "RelativeToolTip": "MDMS\\Models\\Billing.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAA7wBcAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-07T04:13:39.185Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ZoneController.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\ZoneController.cs",
+              "RelativeDocumentMoniker": "MDMS\\Controllers\\ZoneController.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\ZoneController.cs",
+              "RelativeToolTip": "MDMS\\Controllers\\ZoneController.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAiwBEAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-15T13:53:04.783Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Program.cs",
+              "RelativeDocumentMoniker": "MDMS\\Program.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Program.cs",
+              "RelativeToolTip": "MDMS\\Program.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAQwDQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-03T07:17:44.332Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "BillingController.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\BillingController.cs",
+              "RelativeDocumentMoniker": "MDMS\\Controllers\\BillingController.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\BillingController.cs",
+              "RelativeToolTip": "MDMS\\Controllers\\BillingController.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAkwBEAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-06T13:19:10.51Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "UserController.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\UserController.cs",
+              "RelativeDocumentMoniker": "MDMS\\Controllers\\UserController.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\UserController.cs",
+              "RelativeToolTip": "MDMS\\Controllers\\UserController.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAQwBQAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-09T13:39:13.49Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "SubstationRepo.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\SubstationRepo.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\SubstationRepo.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\SubstationRepo.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\SubstationRepo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-15T13:38:03.451Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "TariffRepo.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\TariffRepo.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\TariffRepo.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\TariffRepo.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\TariffRepo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-16T13:54:06.799Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "TariffSlabRepo.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\TariffSlabRepo.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\TariffSlabRepo.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\TariffSlabRepo.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\TariffSlabRepo.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAYwAUAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T10:31:26.391Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "TariffListRepo.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\TariffListRepo.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\TariffListRepo.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\TariffListRepo.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\TariffListRepo.cs",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAowCsAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T10:31:19.735Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "SmartMeterRepo.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\SmartMeterRepo.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\SmartMeterRepo.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\SmartMeterRepo.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\SmartMeterRepo.cs",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAswBIAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T06:22:58.608Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "UserRepo.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\UserRepo.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\UserRepo.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\UserRepo.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\UserRepo.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAYwAgAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-09T12:58:54.703Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "IBilling.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\IBilling.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\IBilling.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\IBilling.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\IBilling.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-06T13:09:25.774Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "UserDTO.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\UserDTO.cs",
+              "RelativeDocumentMoniker": "MDMS\\Models\\UserDTO.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\UserDTO.cs",
+              "RelativeToolTip": "MDMS\\Models\\UserDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-09T13:26:24.088Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\User.cs",
+              "RelativeDocumentMoniker": "MDMS\\Models\\User.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\User.cs",
+              "RelativeToolTip": "MDMS\\Models\\User.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAxwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T09:08:16.585Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "TariffSlab.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\TariffSlab.cs",
+              "RelativeDocumentMoniker": "MDMS\\Models\\TariffSlab.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\TariffSlab.cs",
+              "RelativeToolTip": "MDMS\\Models\\TariffSlab.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwBAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-07T04:26:21.368Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "TariffList.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\TariffList.cs",
+              "RelativeDocumentMoniker": "MDMS\\Models\\TariffList.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\TariffList.cs",
+              "RelativeToolTip": "MDMS\\Models\\TariffList.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAA1wBcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-14T05:21:51.694Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Tariff.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\Tariff.cs",
+              "RelativeDocumentMoniker": "MDMS\\Models\\Tariff.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\Tariff.cs",
+              "RelativeToolTip": "MDMS\\Models\\Tariff.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAiwAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-07T04:26:14.58Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Request.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\Request.cs",
+              "RelativeDocumentMoniker": "MDMS\\Models\\Request.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\Request.cs",
+              "RelativeToolTip": "MDMS\\Models\\Request.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAxwBcAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-17T06:53:04.874Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Zone.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\Zone.cs",
+              "RelativeDocumentMoniker": "MDMS\\Models\\Zone.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\Zone.cs",
+              "RelativeToolTip": "MDMS\\Models\\Zone.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T09:08:26.393Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "OrgUnitDTO.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\OrgUnitDTO.cs",
+              "RelativeDocumentMoniker": "MDMS\\Models\\OrgUnitDTO.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\OrgUnitDTO.cs",
+              "RelativeToolTip": "MDMS\\Models\\OrgUnitDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-06T05:54:57.948Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "OrgUnit.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\OrgUnit.cs",
+              "RelativeDocumentMoniker": "MDMS\\Models\\OrgUnit.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\OrgUnit.cs",
+              "RelativeToolTip": "MDMS\\Models\\OrgUnit.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAkwBMAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T04:14:09.029Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "Feeder.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\Feeder.cs",
+              "RelativeDocumentMoniker": "MDMS\\Models\\Feeder.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\Feeder.cs",
+              "RelativeToolTip": "MDMS\\Models\\Feeder.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T09:06:36.61Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "Dtr.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\Dtr.cs",
+              "RelativeDocumentMoniker": "MDMS\\Models\\Dtr.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\Dtr.cs",
+              "RelativeToolTip": "MDMS\\Models\\Dtr.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T09:06:24.078Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "ConsumerMeterDatum.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\ConsumerMeterDatum.cs",
+              "RelativeDocumentMoniker": "MDMS\\Models\\ConsumerMeterDatum.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\ConsumerMeterDatum.cs",
+              "RelativeToolTip": "MDMS\\Models\\ConsumerMeterDatum.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAzwBEAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-12T05:19:52.149Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "MdmsContext.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\MdmsContext.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\MdmsContext.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\MdmsContext.cs",
+              "RelativeToolTip": "MDMS\\Data\\MdmsContext.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAIwB4AAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T06:38:06.316Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "BillingRepo.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\BillingRepo.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\BillingRepo.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\BillingRepo.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\BillingRepo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoBAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-06T13:09:42.008Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\appsettings.json",
+              "RelativeDocumentMoniker": "MDMS\\appsettings.json",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\appsettings.json",
+              "RelativeToolTip": "MDMS\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAACIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-17T18:10:47.028Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "RequestController.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\RequestController.cs",
+              "RelativeDocumentMoniker": "MDMS\\Controllers\\RequestController.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\RequestController.cs",
+              "RelativeToolTip": "MDMS\\Controllers\\RequestController.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABkAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-17T09:37:38.236Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "IRequest.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\IRequest.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\IRequest.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\IRequest.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\IRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-17T09:21:49.458Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "RequestRepo.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\RequestRepo.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\RequestRepo.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\RequestRepo.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\RequestRepo.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAuwDAAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-17T09:19:35.27Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "DTRController.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\DTRController.cs",
+              "RelativeDocumentMoniker": "MDMS\\Controllers\\DTRController.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\DTRController.cs",
+              "RelativeToolTip": "MDMS\\Controllers\\DTRController.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAwwCQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-15T13:53:59.099Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "OrgUnitController.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\OrgUnitController.cs",
+              "RelativeDocumentMoniker": "MDMS\\Controllers\\OrgUnitController.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\OrgUnitController.cs",
+              "RelativeToolTip": "MDMS\\Controllers\\OrgUnitController.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAowBQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T10:29:07.828Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "OrgUnitRepo.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\OrgUnitRepo.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\OrgUnitRepo.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\OrgUnitRepo.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\OrgUnitRepo.cs",
+              "ViewState": "AgIAAHAAAAAAAAAAAAAcwGkAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T10:30:46.772Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "IOrgUnit.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\IOrgUnit.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\IOrgUnit.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\IOrgUnit.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\IOrgUnit.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T10:30:24.179Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "IConsumer.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\IConsumer.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\IConsumer.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\IConsumer.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\IConsumer.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAcAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T06:26:39.677Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "TariffListController.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\TariffListController.cs",
+              "RelativeDocumentMoniker": "MDMS\\Controllers\\TariffListController.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\TariffListController.cs",
+              "RelativeToolTip": "MDMS\\Controllers\\TariffListController.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAiwBoAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T10:35:21.379Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "ITariff.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\ITariff.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\ITariff.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\ITariff.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\ITariff.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-16T13:52:46.856Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "ITariffList.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\ITariffList.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\ITariffList.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\ITariffList.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\ITariffList.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T10:31:00.868Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "DTRRepo.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\DTRRepo.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\DTRRepo.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\DTRRepo.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\DTRRepo.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAuwCAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-15T13:40:02.274Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "SmartMeterContoller.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\SmartMeterContoller.cs",
+              "RelativeDocumentMoniker": "MDMS\\Controllers\\SmartMeterContoller.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\SmartMeterContoller.cs",
+              "RelativeToolTip": "MDMS\\Controllers\\SmartMeterContoller.cs",
+              "ViewState": "AgIAAGkAAAAAAAAAAAAIwI8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T06:27:17.881Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "IDTR.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\IDTR.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\IDTR.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\IDTR.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\IDTR.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-15T13:37:13.56Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "TariffController.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\TariffController.cs",
+              "RelativeDocumentMoniker": "MDMS\\Controllers\\TariffController.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\TariffController.cs",
+              "RelativeToolTip": "MDMS\\Controllers\\TariffController.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAACIAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-16T14:07:57.434Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "SubstationController.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\SubstationController.cs",
+              "RelativeDocumentMoniker": "MDMS\\Controllers\\SubstationController.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\SubstationController.cs",
+              "RelativeToolTip": "MDMS\\Controllers\\SubstationController.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAA+wB4AAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-15T13:53:22.691Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": "FeederController.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\FeederController.cs",
+              "RelativeDocumentMoniker": "MDMS\\Controllers\\FeederController.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\FeederController.cs",
+              "RelativeToolTip": "MDMS\\Controllers\\FeederController.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABMAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-15T13:53:42.003Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": "FeederRepo.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\FeederRepo.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\FeederRepo.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\FeederRepo.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\FeederRepo.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAAwBUAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-15T13:39:32.698Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 58,
+              "Title": "IFeeder.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\IFeeder.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\IFeeder.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\IFeeder.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\IFeeder.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-15T13:36:57.344Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 59,
+              "Title": "ISubstation.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\ISubstation.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\ISubstation.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\ISubstation.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\ISubstation.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-15T13:36:41.576Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 62,
+              "Title": "IConsumerMeterData.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\IConsumerMeterData.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\IConsumerMeterData.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\IConsumerMeterData.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\IConsumerMeterData.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-06T13:10:08.836Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 60,
+              "Title": "TariffSlabsController.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\TariffSlabsController.cs",
+              "RelativeDocumentMoniker": "MDMS\\Controllers\\TariffSlabsController.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\TariffSlabsController.cs",
+              "RelativeToolTip": "MDMS\\Controllers\\TariffSlabsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T10:35:28.11Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 61,
+              "Title": "ConsumerMeterDataRepo.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\ConsumerMeterDataRepo.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\ConsumerMeterDataRepo.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\ConsumerMeterDataRepo.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\ConsumerMeterDataRepo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-06T13:18:36.87Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 63,
+              "Title": "ISmartMeter.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\ISmartMeter.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\ISmartMeter.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\ISmartMeter.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\ISmartMeter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAABKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T06:26:08.738Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 64,
+              "Title": "ITariffSlab.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\ITariffSlab.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\ITariffSlab.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\ITariffSlab.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\ITariffSlab.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T10:31:07.589Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 65,
+              "Title": "IUser.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\IUser.cs",
+              "RelativeDocumentMoniker": "MDMS\\Data\\Repositories\\IUser.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Data\\Repositories\\IUser.cs",
+              "RelativeToolTip": "MDMS\\Data\\Repositories\\IUser.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-09T12:51:58.883Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 66,
+              "Title": "ConsumerMeterDataController.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\ConsumerMeterDataController.cs",
+              "RelativeDocumentMoniker": "MDMS\\Controllers\\ConsumerMeterDataController.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Controllers\\ConsumerMeterDataController.cs",
+              "RelativeToolTip": "MDMS\\Controllers\\ConsumerMeterDataController.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAIAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-06T13:19:27.799Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 67,
+              "Title": "IConsumerMeterData.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Downloads\\MDMS files (2)\\MDMS files\\IConsumerMeterData.cs",
+              "RelativeDocumentMoniker": "..\\..\\Users\\user\\Downloads\\MDMS files (2)\\MDMS files\\IConsumerMeterData.cs",
+              "ToolTip": "C:\\Users\\user\\Downloads\\MDMS files (2)\\MDMS files\\IConsumerMeterData.cs",
+              "RelativeToolTip": "..\\..\\Users\\user\\Downloads\\MDMS files (2)\\MDMS files\\IConsumerMeterData.cs",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-06T13:27:55.865Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 68,
+              "Title": "SmartMeterContoller.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Downloads\\MDMS files (2)\\MDMS files\\SmartMeterContoller.cs",
+              "RelativeDocumentMoniker": "..\\..\\Users\\user\\Downloads\\MDMS files (2)\\MDMS files\\SmartMeterContoller.cs",
+              "ToolTip": "C:\\Users\\user\\Downloads\\MDMS files (2)\\MDMS files\\SmartMeterContoller.cs",
+              "RelativeToolTip": "..\\..\\Users\\user\\Downloads\\MDMS files (2)\\MDMS files\\SmartMeterContoller.cs",
+              "ViewState": "AgIAAHMAAAAAAAAAAAAAAIkAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-06T13:07:15.285Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 69,
+              "Title": "SmartMeterRepo.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Downloads\\MDMS files (2)\\MDMS files\\SmartMeterRepo.cs",
+              "RelativeDocumentMoniker": "..\\..\\Users\\user\\Downloads\\MDMS files (2)\\MDMS files\\SmartMeterRepo.cs",
+              "ToolTip": "C:\\Users\\user\\Downloads\\MDMS files (2)\\MDMS files\\SmartMeterRepo.cs",
+              "RelativeToolTip": "..\\..\\Users\\user\\Downloads\\MDMS files (2)\\MDMS files\\SmartMeterRepo.cs",
+              "ViewState": "AgIAAEsAAAAAAAAAAAAAAG8AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-06T13:05:51.953Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 70,
+              "Title": "MdmsContext.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\MdmsContext.cs",
+              "RelativeDocumentMoniker": "MDMS\\Models\\MdmsContext.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS\\MDMS\\Models\\MdmsContext.cs",
+              "RelativeToolTip": "MDMS\\Models\\MdmsContext.cs",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-03T14:48:20.13Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 71,
+              "Title": "recent-files.lst",
+              "DocumentMoniker": "C:\\Users\\user\\.idlerc\\recent-files.lst",
+              "RelativeDocumentMoniker": "..\\..\\Users\\user\\.idlerc\\recent-files.lst",
+              "ToolTip": "C:\\Users\\user\\.idlerc\\recent-files.lst",
+              "RelativeToolTip": "..\\..\\Users\\user\\.idlerc\\recent-files.lst",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-11-04T04:06:12.767Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 72,
+              "Title": "MdmsContext.cs",
+              "DocumentMoniker": "C:\\MDMS Backend Trial\\MDMS\\MDMS\\Models\\MdmsContext.cs",
+              "RelativeDocumentMoniker": "..\\..\\MDMS Backend Trial\\MDMS\\MDMS\\Models\\MdmsContext.cs",
+              "ToolTip": "C:\\MDMS Backend Trial\\MDMS\\MDMS\\Models\\MdmsContext.cs",
+              "RelativeToolTip": "..\\..\\MDMS Backend Trial\\MDMS\\MDMS\\Models\\MdmsContext.cs",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-03T07:25:19.335Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

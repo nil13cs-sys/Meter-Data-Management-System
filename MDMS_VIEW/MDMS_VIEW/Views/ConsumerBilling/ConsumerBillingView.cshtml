@@ -1,0 +1,1176 @@
+﻿@{
+    ViewData["Title"] = "My Bill Details";
+}
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <button id="loadBtn" class="btn btn-primary">
+            <i class="bi bi-arrow-clockwise"></i> Load My Bill Data
+        </button>
+        <h2 class="text-primary text-center flex-grow-1"><i class="bi bi-receipt"></i> My Bill Details</h2>
+        <!-- Empty div to balance the layout -->
+        <div style="width: 130px;"></div>
+    </div>
+
+    <div class="card shadow-lg p-4">
+        <!-- Filter Section -->
+        <div class="row g-3 mb-4">
+            <!-- Billing Month Filter -->
+            <div class="col-md-3">
+                <label class="form-label small text-muted">Filter By Month</label>
+                <select class="form-select" id="monthDropdown" name="FilterByMonth">
+                    <option value="">-- All Months --</option>
+                    <option value="01">January</option>
+                    <option value="02">February</option>
+                    <option value="03">March</option>
+                    <option value="04">April</option>
+                    <option value="05">May</option>
+                    <option value="06">June</option>
+                    <option value="07">July</option>
+                    <option value="08">August</option>
+                    <option value="09">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                </select>
+            </div>
+
+            <!-- Year Filter -->
+            <div class="col-md-3">
+                <label class="form-label small text-muted">Filter By Year</label>
+                <select class="form-select" id="yearDropdown" name="FilterByYear">
+                    <option value="">-- All Years --</option>
+                    <!-- Years will be populated dynamically -->
+                </select>
+            </div>
+
+            <!-- Meter Serial No Filter -->
+            <div class="col-md-3">
+                <label class="form-label small text-muted">Filter By Meter</label>
+                <select class="form-select" id="meterDropdown" name="FilterByMeter">
+                    <option value="">-- All Meters --</option>
+                    <!-- Meter serial numbers will be populated dynamically -->
+                </select>
+            </div>
+
+            <!-- Clear Filters Button -->
+            <div class="col-md-3">
+                <label class="form-label small text-muted">&nbsp;</label>
+                <button class="btn btn-outline-danger w-100" id="clearFiltersBtn">
+                    <i class="bi bi-x-lg"></i> Clear Filters
+                </button>
+            </div>
+        </div>
+
+        <div id="billData" class="table-responsive"></div>
+
+        <!-- Bill Details Card (initially hidden) -->
+        <div id="billDetailsCard" class="card mt-4" style="display: none;">
+            <div class="card-header bg-primary text-white">
+                <h4 class="card-title mb-0"><i class="bi bi-receipt"></i> Electricity Bill</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5 class="text-primary">Consumer Information</h5>
+                        <table class="table table-borderless">
+                            <tr>
+                                <td><strong>Consumer Name:</strong></td>
+                                <td id="consumerName">-</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Consumer ID:</strong></td>
+                                <td id="consumerId">-</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Meter Serial No:</strong></td>
+                                <td id="billMeterSerialNo">-</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Type of Meter:</strong></td>
+                                <td id="billMeterType">-</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="text-primary">Bill Information</h5>
+                        <table class="table table-borderless">
+                            <tr>
+                                <td><strong>Bill No:</strong></td>
+                                <td id="billNo">-</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Billing Month:</strong></td>
+                                <td id="billMonth">-</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Status:</strong></td>
+                                <td><span id="billStatus" class="badge">-</span></td>
+                            </tr>
+                            <!-- Paid Date Row - Only shown for Paid bills -->
+                            <tr id="paidDateRow" style="display: none;">
+                                <td><strong>Paid Date:</strong></td>
+                                <td id="billPaidDate">-</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="row">
+                    <div class="col-12">
+                        <h5 class="text-primary">Consumption Details</h5>
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Description</th>
+                                    <th>Units</th>
+                                    <th>Rate (₹)</th>
+                                    <th>Amount (₹)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Energy Consumption</strong></td>
+                                    <td id="totalReading">-</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                </tr>
+                                <tr>
+                                    <td>&nbsp;&nbsp;&nbsp;Base Rate</td>
+                                    <td>-</td>
+                                    <td id="baseRate">-</td>
+                                    <td id="baseAmount">-</td>
+                                </tr>
+                                <tr>
+                                    <td>&nbsp;&nbsp;&nbsp;Tariff Rate</td>
+                                    <td>-</td>
+                                    <td id="tariffRate">-</td>
+                                    <td id="tariffAmount">-</td>
+                                </tr>
+                                <!-- New Tax Row -->
+                                <tr>
+                                    <td>&nbsp;&nbsp;&nbsp;Tax</td>
+                                    <td>-</td>
+                                    <td id="taxRate">-</td>
+                                    <td id="taxAmount">-</td>
+                                </tr>
+                                <tr class="table-active">
+                                    <td colspan="3" class="text-end"><strong>Total Bill Amount:</strong></td>
+                                    <td><strong id="totalBillAmount">-</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="row" id="billActionButtons">
+                    <!-- Buttons will be dynamically populated based on bill status -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- jQuery + Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- jsPDF library for PDF generation -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+<script>
+    let billData = [];
+    let currentPage = 1;
+    const pageSize = 5;
+    let filteredData = [];
+    let currentBillNo = null;
+    let currentBillData = null;
+    let currentBillingMonth = null;
+    let currentMeterSerialNo = null;
+
+    // ✅ Load bill data for the logged-in consumer
+    $("#loadBtn").click(loadMyBillData);
+
+    function loadMyBillData() {
+        const token = localStorage.getItem("jwtToken");
+
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        // Get consumerId from JWT token
+        const consumerId = getConsumerIdFromToken(token);
+
+        if (!consumerId) {
+            alert("Consumer ID not found in token. Please login again.");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        $("#billData").html("<p class='text-muted text-center'>Loading your bill data...</p>");
+
+        $.ajax({
+            url: `https://localhost:7145/api/Billing/BillData/${consumerId}`,
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                if (data && Array.isArray(data) && data.length > 0) {
+                    billData = data;
+                    filteredData = [...data];
+                    populateYearDropdown(data);
+                    populateMeterDropdown(data);
+                    currentPage = 1;
+                    renderBillTable();
+                } else {
+                    billData = [];
+                    filteredData = [];
+                    $("#billData").html("<p class='text-muted text-center'>No bill data found for your account.</p>");
+                }
+            },
+            error: function (xhr) {
+                if (xhr.status === 401) {
+                    $("#billData").html("<p class='text-danger'>Unauthorized. Please login again.</p>");
+                } else if (xhr.status === 404) {
+                    $("#billData").html("<p class='text-muted text-center'>No bill data found for your account.</p>");
+                } else {
+                    $("#billData").html("<p class='text-danger'>Error fetching bill data.</p>");
+                }
+            }
+        });
+    }
+
+    // ✅ Extract consumerId and userName from JWT token
+    function getUserInfoFromToken(token) {
+        try {
+            const payload = JSON.parse(atob(token.split('.')[1]));
+            return {
+                consumerId: payload.consumerId || payload.ConsumerId || null,
+                userName: payload.unique_name || payload.userName || 'Consumer'
+            };
+        } catch (e) {
+            console.error('Error parsing JWT token:', e);
+            return {
+                consumerId: null,
+                userName: 'Consumer'
+            };
+        }
+    }
+
+    // ✅ Extract consumerId from JWT token (for backward compatibility)
+    function getConsumerIdFromToken(token) {
+        const userInfo = getUserInfoFromToken(token);
+        return userInfo.consumerId;
+    }
+
+    // ✅ Populate year dropdown with available years from data
+    function populateYearDropdown(data) {
+        // Extract year from billing month (assuming format like "2025-10")
+        const years = [...new Set(data.map(item => {
+            if (item.billingMonth && item.billingMonth.includes('-')) {
+                return item.billingMonth.split('-')[0];
+            }
+            return null;
+        }))].filter(year => year).sort((a, b) => b - a); // Sort descending (newest first)
+
+        let options = "<option value=''>-- All Years --</option>";
+        years.forEach(year => {
+            options += `<option value='${year}'>${year}</option>`;
+        });
+        $("#yearDropdown").html(options);
+    }
+
+    // ✅ Populate meter dropdown with available meter serial numbers
+    function populateMeterDropdown(data) {
+        const meterSerials = [...new Set(data.map(item => item.meterSerialNo))].sort();
+
+        let options = "<option value=''>-- All Meters --</option>";
+        meterSerials.forEach(meterSerial => {
+            options += `<option value='${meterSerial}'>${meterSerial}</option>`;
+        });
+        $("#meterDropdown").html(options);
+    }
+
+    // ✅ Filter by Month
+    $("#monthDropdown").change(function () {
+        applyFilters();
+    });
+
+    // ✅ Filter by Year
+    $("#yearDropdown").change(function () {
+        applyFilters();
+    });
+
+    // ✅ Filter by Meter Serial No
+    $("#meterDropdown").change(function () {
+        applyFilters();
+    });
+
+    // ✅ Apply all filters
+    function applyFilters() {
+        const selectedMonth = $("#monthDropdown").val();
+        const selectedYear = $("#yearDropdown").val();
+        const selectedMeter = $("#meterDropdown").val();
+
+        if (!selectedMonth && !selectedYear && !selectedMeter) {
+            filteredData = [...billData];
+        } else {
+            filteredData = billData.filter(item => {
+                let monthMatch = true;
+                let yearMatch = true;
+                let meterMatch = true;
+
+                if (selectedMonth) {
+                    // Extract month from billingMonth (format: "2025-10")
+                    const itemMonth = item.billingMonth ? item.billingMonth.split('-')[1] : null;
+                    monthMatch = itemMonth === selectedMonth;
+                }
+                if (selectedYear) {
+                    // Extract year from billingMonth (format: "2025-10")
+                    const itemYear = item.billingMonth ? item.billingMonth.split('-')[0] : null;
+                    yearMatch = itemYear === selectedYear;
+                }
+                if (selectedMeter) {
+                    meterMatch = item.meterSerialNo === selectedMeter;
+                }
+
+                return monthMatch && yearMatch && meterMatch;
+            });
+        }
+
+        currentPage = 1;
+        renderBillTable();
+    }
+
+    // ✅ Clear all filters
+    $("#clearFiltersBtn").click(function() {
+        $("#monthDropdown").val('');
+        $("#yearDropdown").val('');
+        $("#meterDropdown").val('');
+        filteredData = [...billData];
+        currentPage = 1;
+        renderBillTable();
+    });
+
+    // ✅ Generate page numbers with ellipsis
+    function getPageNumbers() {
+        const totalPages = Math.ceil(filteredData.length / pageSize);
+        const pageNumbers = [];
+
+        if (totalPages <= 5) {
+            for (let i = 1; i <= totalPages; i++) {
+                pageNumbers.push(i);
+            }
+        } else {
+            pageNumbers.push(1);
+            let startPage = Math.max(2, currentPage - 1);
+            let endPage = Math.min(totalPages - 1, currentPage + 1);
+
+            if (startPage > 2) {
+                pageNumbers.push('...');
+            }
+
+            for (let i = startPage; i <= endPage; i++) {
+                pageNumbers.push(i);
+            }
+
+            if (endPage < totalPages - 1) {
+                pageNumbers.push('...');
+            }
+
+            pageNumbers.push(totalPages);
+        }
+
+        return pageNumbers;
+    }
+
+    // ✅ Render Bill Table with Enhanced Pagination
+    function renderBillTable() {
+        if (!filteredData || filteredData.length === 0) {
+            $("#billData").html("<p class='text-muted text-center'>No bill data found matching the filters.</p>");
+            return;
+        }
+
+        const totalPages = Math.ceil(filteredData.length / pageSize);
+        const start = (currentPage - 1) * pageSize;
+        const end = start + pageSize;
+        const paginatedData = filteredData.slice(start, end);
+        const pageNumbers = getPageNumbers();
+
+        let html = `
+            <table class='table table-hover align-middle text-center'>
+                <thead class='table-dark'>
+                    <tr>
+                        <th>Bill No</th>
+                        <th>Meter Serial No</th>
+                        <th>Billing Month</th>
+                        <th>Total Reading</th>
+                        <th>Type of Meter</th>
+                        <th>Base Rate</th>
+                        <th>Tariff Rate</th>
+                        <th>Total Bill</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `;
+
+        paginatedData.forEach(bill => {
+            // Format the billing month for better display (convert "2025-10" to "October 2025")
+            const formattedMonth = formatBillingMonth(bill.billingMonth);
+
+            html += `
+                <tr>
+                    <td>${bill.billNo}</td>
+                    <td>${bill.meterSerialNo}</td>
+                    <td>${formattedMonth}</td>
+                    <td>${bill.totalReading}</td>
+                    <td>${bill.typeOfMeter}</td>
+                    <td>₹${bill.baseRate.toFixed(2)}</td>
+                    <td>₹${bill.tariffRate.toFixed(2)}</td>
+                    <td>₹${bill.totalBill.toFixed(2)}</td>
+                    <td>
+                        <span class="badge ${bill.status === 'Paid' ? 'bg-success' : bill.status === 'Pending' ? 'bg-warning' : 'bg-danger'}">
+                            ${bill.status}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-success btn-sm generate-bill-btn"
+                                data-status="${bill.status}"
+                                data-bill-month="${bill.billingMonth}"
+                                data-meter-serial="${bill.meterSerialNo}">
+                            <i class="bi bi-file-earmark-text"></i> Generate Bill
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+
+        html += `
+                    </tbody>
+                </table>
+
+                <!-- Enhanced Pagination Controls -->
+                <div class='d-flex justify-content-between align-items-center mt-4'>
+                    <button class='btn btn-outline-primary btn-sm' id='prevPage' ${currentPage === 1 ? "disabled" : ""}>
+                        <i class='bi bi-arrow-left'></i> Previous
+                    </button>
+
+                    <div class='d-flex gap-2'>
+        `;
+
+        pageNumbers.forEach((page, index) => {
+            if (page === '...') {
+                html += `<span class='px-3 py-2 text-muted'>...</span>`;
+            } else {
+                html += `
+                    <button class='btn btn-sm ${currentPage === page ? 'btn-primary' : 'btn-outline-primary'} page-number' data-page='${page}'>
+                        ${page}
+                    </button>
+                `;
+            }
+        });
+
+        html += `
+                    </div>
+
+                    <button class='btn btn-outline-primary btn-sm' id='nextPage' ${currentPage === totalPages ? "disabled" : ""}>
+                        Next <i class='bi bi-arrow-right'></i>
+                    </button>
+                </div>
+
+                <div class='text-center mt-2'>
+                    <small class='text-muted'>
+                        Page ${currentPage} of ${totalPages} |
+                        Showing ${paginatedData.length} of ${filteredData.length} bills
+                    </small>
+                </div>
+            `;
+
+        $("#billData").html(html);
+
+        $("#prevPage").off('click').click(() => {
+            if (currentPage > 1) {
+                currentPage--;
+                renderBillTable();
+            }
+        });
+
+        $("#nextPage").off('click').click(() => {
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderBillTable();
+            }
+        });
+
+        $(".page-number").off('click').click(function() {
+            const page = parseInt($(this).data('page'));
+            if (page && page !== currentPage) {
+                currentPage = page;
+                renderBillTable();
+            }
+        });
+
+        $(".generate-bill-btn").click(function() {
+            const status = $(this).data('status');
+            const meterSerialNo = $(this).data('meter-serial');
+            let billingMonth;
+
+            console.log(status);
+
+            if (status === "Paid") {
+                billingMonth = $(this).data('bill-month').split('-')[1];
+            } else {
+                billingMonth = $(this).data('bill-month');
+            }
+
+            generateBill(billingMonth, meterSerialNo, status);
+        });
+    }
+
+    // ✅ Generate Bill function - FIXED for exact bill matching
+    function generateBill(billingMonth, meterSerialNo) {
+        const token = localStorage.getItem("jwtToken");
+        const userInfo = getUserInfoFromToken(token);
+        const consumerId = userInfo.consumerId;
+
+        if (!consumerId) {
+            alert("Consumer ID not found. Please login again.");
+            return;
+        }
+
+        // Store the parameters for pay bill functionality
+        currentBillingMonth = billingMonth;
+        currentMeterSerialNo = meterSerialNo;
+
+        // Show loading state
+        const tempMessage = $("<div class='alert alert-info text-center'>Generating bill details...</div>");
+        $("#billDetailsCard").before(tempMessage);
+
+        // Call the API to get bill details
+        $.ajax({
+            url: `https://localhost:7145/api/Billing/BillByMeterSerialNoAndMonth/${billingMonth}/${consumerId}/${meterSerialNo}`,
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                tempMessage.remove(); // Remove loading message
+
+                if (data && Array.isArray(data) && data.length > 0) {
+                    let clickedBill = null;
+
+                    // ALWAYS try to find the exact bill that was clicked first
+                    clickedBill = data.find(bill => {
+                        console.log('Comparing:', bill.billingMonth, '===', billingMonth, 'Result:', bill.billingMonth === billingMonth);
+                        return bill.billingMonth === billingMonth;
+                    });
+
+                    // If exact match not found, use the first bill (for Paid bills that return single item)
+                    if (!clickedBill && data.length === 1) {
+                        console.log('Using first bill as fallback');
+                        clickedBill = data[0];
+                    }
+
+                    if (!clickedBill) {
+                        console.log('No bill found. Available bills:', data.map(b => b.billingMonth));
+                        alert("Bill data not found for the selected month.");
+                        return;
+                    }
+
+                    console.log('Found bill:', clickedBill.billingMonth, 'Status:', clickedBill.status);
+
+                    // Get tax rate for the bill
+                    getTaxRate(clickedBill.billingMonth, clickedBill.typeOfMeter, function(taxRate) {
+                        // Check if the clicked bill is Paid
+                        if (clickedBill.status === 'Paid') {
+                            // For Paid bills: Show only the current bill, no pending dues
+                            currentBillNo = clickedBill.billNo;
+                            currentBillData = clickedBill;
+                            displayBillSummary(clickedBill, [], 0, 0, clickedBill.totalBill, userInfo.userName, taxRate);
+                        } else {
+                            // For Pending bills: Show current bill + previous pending bills
+                            const pendingBills = data.filter(bill =>
+                                bill.billingMonth < clickedBill.billingMonth && bill.status === 'Pending'
+                            );
+
+                            const totalPendingReading = pendingBills.reduce((total, bill) => total + bill.totalReading, 0);
+                            const totalPendingAmount = pendingBills.reduce((total, bill) => total + bill.totalBill, 0);
+                            const totalPayable = clickedBill.totalBill + totalPendingAmount;
+
+                            currentBillNo = clickedBill.billNo;
+                            currentBillData = clickedBill;
+                            displayBillSummary(clickedBill, pendingBills, totalPendingReading, totalPendingAmount, totalPayable, userInfo.userName, taxRate);
+                        }
+                    });
+                } else {
+                    alert("No bill details found for the selected criteria.");
+                }
+            },
+            error: function (xhr) {
+                tempMessage.remove(); // Remove loading message
+                console.error('Error fetching bill details:', xhr);
+                alert("Error fetching bill details. Please try again.");
+            }
+        });
+    }
+
+    // ✅ Get Tax Rate from API
+    function getTaxRate(billingMonth, meterType, callback) {
+        const token = localStorage.getItem("jwtToken");
+
+        // Format date as yyyy-mm (remove the day part if present)
+        const formattedDate = billingMonth.split('T')[0].substring(0, 7); // Ensure yyyy-mm format
+
+        $.ajax({
+            url: `https://localhost:7145/api/TariffList/GetTaxRate/${formattedDate}/${encodeURIComponent(meterType)}`,
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (taxRate) {
+                console.log('Tax rate retrieved:', taxRate);
+                callback(taxRate);
+            },
+            error: function (xhr) {
+                console.error('Error fetching tax rate:', xhr);
+                // If tax rate API fails, use 0 as default tax rate
+                console.log('Using default tax rate: 0');
+                callback(0);
+            }
+        });
+    }
+
+    // ✅ Display bill summary - UPDATED for Paid bills with Paid Date
+    function displayBillSummary(currentBill, pendingBills, totalPendingReading, totalPendingAmount, totalPayable, userName, taxRate) {
+        // Get the token to extract user information
+        const token = localStorage.getItem("jwtToken");
+        const userInfo = getUserInfoFromToken(token);
+
+        // Remove any existing sections
+        $("#pendingDuesSection").remove();
+        $("#totalPayableSection").remove();
+
+        // Populate consumer information
+        $("#consumerName").text(userInfo.userName);
+        $("#consumerId").text(currentBill.consumerId || '-');
+        $("#billMeterSerialNo").text(currentBill.meterSerialNo);
+        $("#billMeterType").text(currentBill.typeOfMeter);
+
+        // Populate bill information - Use the clicked month's bill
+        $("#billNo").text(currentBill.billNo);
+        $("#billMonth").text(formatBillingMonth(currentBill.billingMonth));
+
+        const statusBadge = $("#billStatus");
+        statusBadge.text(currentBill.status);
+        statusBadge.removeClass('bg-success bg-warning bg-danger');
+        if (currentBill.status === 'Paid') {
+            statusBadge.addClass('bg-success');
+        } else if (currentBill.status === 'Pending') {
+            statusBadge.addClass('bg-warning');
+        } else {
+            statusBadge.addClass('bg-danger');
+        }
+
+        // Show/Hide Paid Date based on bill status
+        const paidDateRow = $("#paidDateRow");
+        const billPaidDate = $("#billPaidDate");
+
+        if (currentBill.status === 'Paid' && currentBill.paidDate) {
+            // Format the paid date for display
+            const paidDate = new Date(currentBill.paidDate);
+            billPaidDate.text(paidDate.toLocaleDateString('en-IN'));
+            paidDateRow.show();
+        } else {
+            paidDateRow.hide();
+        }
+
+        // Calculate individual amounts for current month
+        const baseAmount = currentBill.totalReading * currentBill.baseRate;
+        const tariffAmount = currentBill.totalReading * currentBill.tariffRate;
+        const taxAmount = (baseAmount + tariffAmount) * taxRate;
+
+        // Populate consumption details (current clicked month's bill)
+        $("#totalReading").text(currentBill.totalReading + ' units');
+        $("#baseRate").text('₹' + currentBill.baseRate.toFixed(2) + ' per unit');
+        $("#tariffRate").text('₹' + currentBill.tariffRate.toFixed(2) + ' per unit');
+        $("#taxRate").text((taxRate * 100).toFixed(2) + '%'); // Display tax rate as percentage
+
+        $("#baseAmount").text('₹' + baseAmount.toFixed(2));
+        $("#tariffAmount").text('₹' + tariffAmount.toFixed(2));
+        $("#taxAmount").text('₹' + taxAmount.toFixed(2));
+        $("#totalBillAmount").text('₹' + currentBill.totalBill.toFixed(2));
+
+        // Add pending dues section only if there are pending bills AND current bill is not Paid
+        if (pendingBills && pendingBills.length > 0 && currentBill.status !== 'Paid') {
+            addPendingDuesSection(pendingBills, totalPendingReading, totalPendingAmount);
+            addTotalPayableSection(currentBill.totalBill, totalPendingAmount, totalPayable, false);
+        } else if (currentBill.status === 'Paid') {
+            // For Paid bills, show only bill summary (no pending dues)
+            addTotalPayableSection(currentBill.totalBill, 0, currentBill.totalBill, true);
+        } else {
+            // For Pending bills with no pending dues, show current bill only
+            addPendingDuesSection([], 0, 0);
+            addTotalPayableSection(currentBill.totalBill, 0, currentBill.totalBill, false);
+        }
+
+        // Set up action buttons based on bill status
+        setupActionButtons(currentBill.status);
+
+        // Show the bill details card
+        $("#billDetailsCard").show();
+
+        // Scroll to the bill details card
+        $('html, body').animate({
+            scrollTop: $("#billDetailsCard").offset().top - 20
+        }, 500);
+    }
+
+    // ✅ Add pending dues section to the bill details
+    function addPendingDuesSection(pendingBills, totalPendingReading, totalPendingAmount) {
+        const pendingDuesHtml = `
+            <div id="pendingDuesSection" class="row mt-4">
+                <div class="col-12">
+                    <div class="card border-warning">
+                        <div class="card-header bg-warning text-dark">
+                            <h5 class="card-title mb-0">
+                                <i class="bi bi-exclamation-triangle"></i> Pending Dues (Previous Months)
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-sm table-bordered">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Billing Month</th>
+                                            <th>Bill No</th>
+                                            <th>Total Reading</th>
+                                            <th>Total Bill Amount</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${pendingBills.length > 0 ?
+                                            pendingBills.map(bill => `
+                                                <tr>
+                                                    <td>${formatBillingMonth(bill.billingMonth)}</td>
+                                                    <td>${bill.billNo}</td>
+                                                    <td>${bill.totalReading} units</td>
+                                                    <td>₹${bill.totalBill.toFixed(2)}</td>
+                                                    <td><span class="badge bg-warning">${bill.status}</span></td>
+                                                </tr>
+                                            `).join('') :
+                                            `<tr><td colspan="5" class="text-center text-muted">No pending dues</td></tr>`
+                                        }
+                                    </tbody>
+                                    <tfoot class="table-active">
+                                        <tr>
+                                            <td colspan="2" class="text-end"><strong>Total Pending:</strong></td>
+                                            <td><strong>${totalPendingReading} units</strong></td>
+                                            <td colspan="2"><strong>₹${totalPendingAmount.toFixed(2)}</strong></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        // Insert the pending dues section after the consumption details
+        $("#billDetailsCard .card-body").append(pendingDuesHtml);
+    }
+
+    // ✅ Add total payable section - UPDATED for Paid bills
+    function addTotalPayableSection(currentBillAmount, pendingAmount, totalPayable, isPaidBill = false) {
+        const totalPayableHtml = `
+            <div id="totalPayableSection" class="row mt-3">
+                <div class="col-12">
+                    <div class="card ${isPaidBill ? 'border-success' : 'border-primary'}">
+                        <div class="card-header ${isPaidBill ? 'bg-success' : 'bg-primary'} text-white">
+                            <h5 class="card-title mb-0">
+                                <i class="bi bi-calculator"></i> ${isPaidBill ? 'Bill Summary' : 'Total Amount Payable'}
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row text-center">
+                                ${isPaidBill ? `
+                                <div class="col-md-6">
+                                    <h6>Bill Amount</h6>
+                                    <h4 class="text-primary">₹${currentBillAmount.toFixed(2)}</h4>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Status</h6>
+                                    <h4 class="text-success">Paid</h4>
+                                </div>
+                                ` : `
+                                <div class="col-md-4">
+                                    <h6>Current Bill</h6>
+                                    <h4 class="text-primary">₹${currentBillAmount.toFixed(2)}</h4>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6>Pending Dues</h6>
+                                    <h4 class="text-warning">₹${pendingAmount.toFixed(2)}</h4>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6>Total Payable</h6>
+                                    <h4 class="text-success">₹${totalPayable.toFixed(2)}</h4>
+                                </div>
+                                `}
+                            </div>
+                            <div class="alert alert-${isPaidBill ? 'success' : 'info'} mt-3 mb-0">
+                                <small>
+                                    <i class="bi bi-${isPaidBill ? 'check-circle' : 'info-circle'}"></i>
+                                    ${isPaidBill ?
+                                        'This bill has been successfully paid.' :
+                                        'Paying now will clear both current bill and all pending dues.'
+                                    }
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        // Insert the total payable section
+        if ($("#pendingDuesSection").length) {
+            $("#pendingDuesSection").after(totalPayableHtml);
+        } else {
+            $("#billDetailsCard .card-body").append(totalPayableHtml);
+        }
+    }
+
+    // ✅ Setup action buttons based on bill status
+    function setupActionButtons(status) {
+        const actionButtonsContainer = $("#billActionButtons");
+        actionButtonsContainer.empty();
+
+        if (status === 'Pending') {
+            // For Pending bills: Show both Pay and Print buttons
+            actionButtonsContainer.html(`
+                <div class="col-md-6">
+                    <button id="payBillBtn" class="btn btn-success w-100">
+                        <i class="bi bi-credit-card"></i> Pay Bill
+                    </button>
+                </div>
+                <div class="col-md-6">
+                    <button id="printBillBtn" class="btn btn-outline-primary w-100">
+                        <i class="bi bi-printer"></i> Print Bill
+                    </button>
+                </div>
+            `);
+
+            // Add event handler for Pay button
+            $("#payBillBtn").click(payBill);
+        } else {
+            // For Paid bills: Show only Print button at center
+            actionButtonsContainer.html(`
+                <div class="col-12 text-center">
+                    <button id="printBillBtn" class="btn btn-outline-primary" style="width: 200px;">
+                        <i class="bi bi-printer"></i> Print Bill
+                    </button>
+                </div>
+            `);
+        }
+
+        // Add event handler for Print button
+        $("#printBillBtn").click(function() {
+            generatePDF();
+        });
+    }
+
+
+
+
+
+
+
+
+
+        // ✅ Pay Bill functionality - UPDATED with redirect to PayController
+    function payBill() {
+        if (!currentBillingMonth || !currentMeterSerialNo) {
+            alert("Bill information not found. Please generate the bill again.");
+            return;
+        }
+
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+            alert("Please login again.");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        const consumerId = getConsumerIdFromToken(token);
+        if (!consumerId) {
+            alert("Consumer ID not found. Please login again.");
+            return;
+        }
+
+        // Show confirmation dialog
+        if (!confirm("Are you sure you want to pay this bill?")) {
+            return;
+        }
+
+        // Show loading state
+        $("#payBillBtn").prop('disabled', true).html('<i class="bi bi-hourglass-split"></i> Processing...');
+
+        // Redirect to PayController View with necessary parameters
+        const params = new URLSearchParams({
+            billingMonth: currentBillingMonth,
+            consumerId: consumerId,
+            meterSerialNo: currentMeterSerialNo
+        });
+
+        window.location.href = `/Pay/PayControllerView?${params.toString()}`;
+    }
+
+
+
+
+
+
+    // ✅ Pay Bill functionality - UPDATED with new API endpoint
+    // function payBill() {
+    //     if (!currentBillingMonth || !currentMeterSerialNo) {
+    //         alert("Bill information not found. Please generate the bill again.");
+    //         return;
+    //     }
+
+    //     const token = localStorage.getItem("jwtToken");
+    //     if (!token) {
+    //         alert("Please login again.");
+    //         window.location.href = "/Auth/Login";
+    //         return;
+    //     }
+
+    //     const consumerId = getConsumerIdFromToken(token);
+    //     if (!consumerId) {
+    //         alert("Consumer ID not found. Please login again.");
+    //         return;
+    //     }
+
+    //     Show confirmation dialog
+    //     if (!confirm("Are you sure you want to pay this bill?")) {
+    //         return;
+    //     }
+
+    //     Show loading state
+    //     $("#payBillBtn").prop('disabled', true).html('<i class="bi bi-hourglass-split"></i> Processing...');
+
+    //     Call the UPDATED API to change bill status to Paid
+    //     $.ajax({
+    //         url: `https:localhost:7145/api/Billing/ChangeStatus/${currentBillingMonth}/${consumerId}/${currentMeterSerialNo}`,
+    //         type: "PUT",
+    //         headers: { "Authorization": "Bearer " + token },
+    //         success: function (response) {
+    //             alert("Bill paid successfully!");
+
+    //             Hide the bill details card
+    //             $("#billDetailsCard").hide();
+
+    //             Reload the bill data to reflect the updated status
+    //             loadMyBillData();
+    //         },
+    //         error: function (xhr) {
+    //             console.error('Error paying bill:', xhr);
+    //             alert("Error processing payment. Please try again.");
+    //             $("#payBillBtn").prop('disabled', false).html('<i class="bi bi-credit-card"></i> Pay Bill');
+    //         }
+    //     });
+    // }
+
+    // ✅ Generate PDF function - UPDATED with Paid Date for Paid bills
+    function generatePDF() {
+        if (!currentBillData) {
+            alert("No bill data available to generate PDF.");
+            return;
+        }
+
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+
+        // Get user info from token
+        const token = localStorage.getItem("jwtToken");
+        const userInfo = getUserInfoFromToken(token);
+
+        // Get tax rate for the PDF
+        getTaxRate(currentBillData.billingMonth, currentBillData.typeOfMeter, function(taxRate) {
+            // PDF Styling
+            const primaryColor = [41, 128, 185];
+            const secondaryColor = [52, 152, 219];
+            const lightColor = [236, 240, 241];
+
+            // Header Section
+            doc.setFillColor(...primaryColor);
+            doc.rect(0, 0, 210, 30, 'F');
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(20);
+            doc.setFont('helvetica', 'bold');
+            doc.text('ELECTRICITY BILL', 105, 15, { align: 'center' });
+
+            // Bill Information Section
+            doc.setTextColor(0, 0, 0);
+            doc.setFontSize(16);
+            doc.setFont('helvetica', 'bold');
+            doc.text('BILL SUMMARY', 20, 45);
+
+            // Consumer Information
+            doc.setFontSize(10);
+            doc.setFont('helvetica', 'bold');
+            doc.text('Consumer Information:', 20, 60);
+            doc.setFont('helvetica', 'normal');
+            doc.text(`Consumer Name: ${userInfo.userName}`, 20, 67);
+            doc.text(`Consumer ID: ${currentBillData.consumerId || 'N/A'}`, 20, 74);
+            doc.text(`Meter Serial No: ${currentBillData.meterSerialNo}`, 20, 81);
+            doc.text(`Type of Meter: ${currentBillData.typeOfMeter}`, 20, 88);
+
+            // Bill Details
+            doc.setFont('helvetica', 'bold');
+            doc.text('Bill Details:', 120, 60);
+            doc.setFont('helvetica', 'normal');
+            doc.text(`Bill No: ${currentBillData.billNo}`, 120, 67);
+            doc.text(`Billing Month: ${formatBillingMonth(currentBillData.billingMonth)}`, 120, 74);
+
+            // Status with color
+            doc.setFont('helvetica', 'bold');
+            doc.text('Status:', 120, 81);
+            doc.setFont('helvetica', 'normal');
+            if (currentBillData.status === 'Paid') {
+                doc.setTextColor(39, 174, 96);
+            } else if (currentBillData.status === 'Pending') {
+                doc.setTextColor(243, 156, 18);
+            } else {
+                doc.setTextColor(231, 76, 60);
+            }
+            doc.text(currentBillData.status, 145, 81);
+            doc.setTextColor(0, 0, 0);
+
+            // Paid Date - Only show for Paid bills
+            if (currentBillData.status === 'Paid' && currentBillData.paidDate) {
+                const paidDate = new Date(currentBillData.paidDate);
+                doc.text(`Paid Date: ${paidDate.toLocaleDateString('en-IN')}`, 120, 88);
+            }
+
+            // Consumption Details Table
+            const startY = currentBillData.status === 'Paid' && currentBillData.paidDate ? 105 : 98;
+
+            // Table Header
+            doc.setFillColor(...secondaryColor);
+            doc.rect(20, startY, 170, 10, 'F');
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(10);
+            doc.setFont('helvetica', 'bold');
+            doc.text('Description', 25, startY + 7);
+            doc.text('Units', 100, startY + 7);
+            doc.text('Rate', 130, startY + 7);
+            doc.text('Amount', 160, startY + 7);
+
+            // Table Rows
+            let currentY = startY + 10;
+            doc.setTextColor(0, 0, 0);
+            doc.setFont('helvetica', 'normal');
+
+            // Calculate amounts
+            const baseAmount = currentBillData.totalReading * currentBillData.baseRate;
+            const tariffAmount = currentBillData.totalReading * currentBillData.tariffRate;
+            const taxAmount = (baseAmount + tariffAmount) * taxRate;
+
+            // Energy Consumption Row
+            doc.setFont('helvetica', 'bold');
+            doc.text('Energy Consumption', 25, currentY + 7);
+            doc.text(`${currentBillData.totalReading} units`, 100, currentY + 7);
+            doc.text('-', 130, currentY + 7);
+            doc.text('-', 160, currentY + 7);
+            currentY += 10;
+
+            // Base Rate Row
+            doc.setFont('helvetica', 'normal');
+            doc.text('   Base Rate', 25, currentY + 7);
+            doc.text('-', 100, currentY + 7);
+            doc.text(currentBillData.baseRate.toString(), 130, currentY + 7);
+            doc.text(baseAmount.toFixed(2).toString(), 160, currentY + 7);
+            currentY += 10;
+
+            // Tariff Rate Row
+            doc.text('   Tariff Rate', 25, currentY + 7);
+            doc.text('-', 100, currentY + 7);
+            doc.text(currentBillData.tariffRate.toString(), 130, currentY + 7);
+            doc.text(tariffAmount.toFixed(2).toString(), 160, currentY + 7);
+            currentY += 10;
+
+            // Tax Row
+            doc.text('   Tax', 25, currentY + 7);
+            doc.text('-', 100, currentY + 7);
+            doc.text((taxRate * 100).toFixed(2) + '%', 130, currentY + 7);
+            doc.text(taxAmount.toFixed(2).toString(), 160, currentY + 7);
+            currentY += 10;
+
+            // Total Row
+            doc.setFillColor(...lightColor);
+            doc.rect(20, currentY, 170, 10, 'F');
+            doc.setFont('helvetica', 'bold');
+            doc.text('Total Bill Amount:', 130, currentY + 7, { align: 'right' });
+            doc.text(currentBillData.totalBill.toFixed(2).toString(), 160, currentY + 7);
+
+            // Footer
+            const footerY = 280;
+            doc.setDrawColor(...lightColor);
+            doc.line(20, footerY, 190, footerY);
+            doc.setFontSize(8);
+            doc.setFont('helvetica', 'normal');
+            doc.setTextColor(100, 100, 100);
+            doc.text('This is a computer generated bill. No signature required.', 105, footerY + 10, { align: 'center' });
+            doc.text('For any queries, contact customer support: support@esyasoft.com | Phone: 1800-123-4567', 105, footerY + 15, { align: 'center' });
+
+            // Save the PDF
+            const fileName = `Electricity_Bill_${currentBillData.billNo}_${formatBillingMonth(currentBillData.billingMonth).replace(' ', '_')}.pdf`;
+            doc.save(fileName);
+        });
+    }
+
+    // ✅ Format billing month from "2025-10" to "October 2025"
+    function formatBillingMonth(billingMonth) {
+        if (!billingMonth || !billingMonth.includes('-')) {
+            return billingMonth || 'N/A';
+        }
+
+        const [year, month] = billingMonth.split('-');
+        const monthNames = [
+            'January', 'February', 'March', 'April', 'May', 'June',
+            'July', 'August', 'September', 'October', 'November', 'December'
+        ];
+
+        const monthIndex = parseInt(month) - 1;
+        if (monthIndex >= 0 && monthIndex < 12) {
+            return `${monthNames[monthIndex]} ${year}`;
+        }
+
+        return billingMonth;
+    }
+
+    // ✅ Auto-load bill data when page loads if user is authenticated
+    $(document).ready(function () {
+        const token = localStorage.getItem("jwtToken");
+        if (token) {
+            const userInfo = getUserInfoFromToken(token);
+            if (userInfo.consumerId) {
+                loadMyBillData();
+            } else {
+                alert("You are not authorized to view this page. Please login as a consumer.");
+                window.location.href = "/Auth/Login";
+            }
+        } else {
+            window.location.href = "/Auth/Login";
+        }
+    });
+</script>
+
+

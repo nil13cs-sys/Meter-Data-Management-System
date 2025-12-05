@@ -1,0 +1,9 @@
+Scaffold-DbContext "Data Source=LAPTOP-OHCI8RBS\SQLEXPRESS;Initial Catalog=mdms2;Integrated Security=True;Trust Server Certificate=True" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Models -Force -ContextDir Data -Context MdmsContext
+
+
+
+***** Put Data Source-> According to your settings
+
+
+
+

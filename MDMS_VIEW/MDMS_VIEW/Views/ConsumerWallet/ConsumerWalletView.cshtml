@@ -1,0 +1,291 @@
+﻿@{
+    ViewData["Title"] = "My Wallet";
+}
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+<div class="container my-5">
+    <h2 class="text-primary text-center mb-4"><i class="bi bi-credit-card"></i> My Wallet</h2>
+
+    <div class="card shadow-lg p-4">
+        <!-- Wallet Balance Button at Upper Center of Card -->
+        <div class="text-center mb-4">
+            <button id="walletBalanceBtn" class="btn btn-primary btn-lg">
+                <i class="bi bi-wallet2"></i> Wallet Balance
+            </button>
+        </div>
+
+        <div id="walletInfo" class="text-center py-5">
+            <i class="bi bi-wallet display-1 text-muted"></i>
+            <h4 class="text-muted mt-3">Your Wallet Information</h4>
+            <p class="text-muted">Click the "Wallet Balance" button to view your current balance.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Add Funds -->
+<div class="modal fade" id="addFundsModal" tabindex="-1" aria-labelledby="addFundsModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title" id="addFundsModalLabel">
+                    <i class="bi bi-plus-circle"></i> Add Funds to Wallet
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addFundsForm">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">User ID</label>
+                        <input type="text" class="form-control" id="userIdDisplay" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label for="amount" class="form-label fw-semibold">Amount to Add *</label>
+                        <div class="input-group">
+                            <span class="input-group-text">₹</span>
+                            <input type="number"
+                                   class="form-control"
+                                   id="amount"
+                                   placeholder="Enter amount"
+                                   step="0.01"
+                                   min="0.01"
+                                   required />
+                        </div>
+                        <div class="form-text">Enter the amount you want to add to your wallet (minimum ₹0.01)</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Current Balance</label>
+                        <input type="text" class="form-control" id="currentBalanceDisplay" readonly />
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">
+                        <i class="bi bi-check-circle"></i> Add Funds
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- jQuery + Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    let currentUserId = null;
+    let currentBalance = 0;
+
+    // Function to get user info from JWT token
+    function getUserInfoFromToken(token) {
+        try {
+            const payload = JSON.parse(atob(token.split('.')[1]));
+            return {
+                userId: payload.nameid,
+                userName: payload.unique_name,
+                consumerId: payload.ConsumerId,
+                role: payload.role
+            };
+        } catch (e) {
+            console.error("Error parsing JWT token:", e);
+            return null;
+        }
+    }
+
+    // ✅ Load wallet balance
+    $("#walletBalanceBtn").click(loadWalletBalance);
+
+    function loadWalletBalance() {
+        const token = localStorage.getItem("jwtToken");
+
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        // Get user info from JWT token
+        const userInfo = getUserInfoFromToken(token);
+        if (!userInfo || !userInfo.userId) {
+            alert("You are not authorized to view this page. Please login as a consumer.");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        currentUserId = userInfo.userId;
+
+        $.ajax({
+            url: `https://localhost:7145/api/Wallet/GetByUserID/${currentUserId}`,
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                displayWalletBalance(data);
+            },
+            error: function (xhr) {
+                if (xhr.status === 401) {
+                    $("#walletInfo").html(`
+                        <div class="alert alert-danger">
+                            <i class="bi bi-exclamation-triangle"></i> Unauthorized. Please login again.
+                        </div>
+                    `);
+                } else if (xhr.status === 404) {
+                    $("#walletInfo").html(`
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i> No wallet found for your account.
+                        </div>
+                    `);
+                } else {
+                    $("#walletInfo").html(`
+                        <div class="alert alert-danger">
+                            <i class="bi bi-exclamation-triangle"></i> Error fetching your wallet information.
+                        </div>
+                    `);
+                }
+            }
+        });
+    }
+
+    // ✅ Display wallet balance
+    function displayWalletBalance(walletData) {
+        // Extract balance from response
+        if (walletData.balance !== undefined) {
+            currentBalance = parseFloat(walletData.balance);
+        } else if (walletData.currentBalance !== undefined) {
+            currentBalance = parseFloat(walletData.currentBalance);
+        } else if (typeof walletData === 'number') {
+            currentBalance = walletData;
+        }
+
+        // Format to 2 decimal places
+        const formattedBalance = currentBalance.toFixed(2);
+
+        $("#walletInfo").html(`
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card border-0 bg-light">
+                        <div class="card-body text-center py-4">
+                            <div class="mb-3">
+                                <i class="bi bi-wallet2 display-1 text-primary"></i>
+                            </div>
+                            <h3 class="card-title text-dark">Your Wallet Balance</h3>
+                            <div class="display-4 fw-bold text-success my-3">₹${formattedBalance}</div>
+                            <p class="text-muted">Current available balance</p>
+                            <div class="mt-4">
+                                <button id="refreshBalanceBtn" class="btn btn-outline-primary">
+                                    <i class="bi bi-arrow-clockwise"></i> Refresh Balance
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                            <button class="btn btn-success me-md-2" id="addFundsBtn">
+                                <i class="bi bi-plus-circle"></i> Add Funds
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `);
+
+        // Add event listeners for the new buttons
+        $("#refreshBalanceBtn").click(loadWalletBalance);
+        $("#addFundsBtn").click(openAddFundsModal);
+        
+    }
+
+    // ✅ Open Add Funds Modal
+    function openAddFundsModal() {
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        // Populate modal fields
+        $("#userIdDisplay").val(currentUserId);
+        $("#currentBalanceDisplay").val("₹" + currentBalance.toFixed(2));
+        $("#amount").val("");
+
+        $("#addFundsModal").modal("show");
+    }
+
+    // ✅ Submit Add Funds Form
+    $("#addFundsForm").submit(function (e) {
+        e.preventDefault();
+
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        const amount = parseFloat($("#amount").val());
+
+        // Validate amount
+        if (!amount || amount <= 0) {
+            alert("Please enter a valid amount greater than 0.");
+            return;
+        }
+
+        // Format amount to 2 decimal places
+        const formattedAmount = amount.toFixed(2);
+
+        // Show loading state
+        const submitBtn = $(this).find('button[type="submit"]');
+        submitBtn.prop('disabled', true).html('<i class="bi bi-hourglass-split"></i> Adding Funds...');
+
+        $.ajax({
+            url: `https://localhost:7145/api/Wallet/AddWalletByUserID/${currentUserId}/${formattedAmount}`,
+            type: "PUT",
+            headers: {
+                "Authorization": "Bearer " + token,
+                "Content-Type": "application/json"
+            },
+            success: function (response) {
+                $("#addFundsModal").modal("hide");
+                submitBtn.prop('disabled', false).html('<i class="bi bi-check-circle"></i> Add Funds');
+
+                alert(`Successfully added ₹${formattedAmount} to your wallet!`);
+                loadWalletBalance(); // Refresh the balance display
+            },
+            error: function (xhr) {
+                submitBtn.prop('disabled', false).html('<i class="bi bi-check-circle"></i> Add Funds');
+
+                let errorMessage = "Error adding funds. Please try again.";
+
+                try {
+                    const response = JSON.parse(xhr.responseText);
+                    if (response && (response.message || response.title)) {
+                        errorMessage = response.message || response.title;
+                    }
+                } catch (e) {
+                    console.error("Error parsing response:", e);
+                }
+
+                alert(errorMessage);
+                console.error("Add funds error:", xhr);
+            }
+        });
+    });
+
+    // Load user info when page loads
+    $(document).ready(function () {
+        const token = localStorage.getItem("jwtToken");
+        if (token) {
+            const userInfo = getUserInfoFromToken(token);
+            if (userInfo && userInfo.userId) {
+                currentUserId = userInfo.userId;
+            } else {
+                alert("You are not authorized to view this page. Please login as a consumer.");
+                window.location.href = "/Auth/Login";
+            }
+        } else {
+            window.location.href = "/Auth/Login";
+        }
+    });
+</script>
+

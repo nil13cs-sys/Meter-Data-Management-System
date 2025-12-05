@@ -1,0 +1,287 @@
+﻿
+
+
+@{
+    ViewData["Title"] = ViewData["Title"] ?? "MDMS";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="background-animation"></div>
+
+    <!-- Fixed Top Navbar -->
+    <nav class="navbar navbar-light border-bottom fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" asp-controller="Auth" asp-action="Login">MDMS</a>
+
+            <!-- Center Logo -->
+            @* <div class="navbar-center-logo">
+                <a id="logo-link" href="#">
+                    <img src="~/logo2.png" alt="Logo" />
+                </a>
+            </div> *@
+
+            <div class="d-flex">
+                <!-- Login link - Visible only when not logged in -->
+                <div id="nav-login">
+                    <a class="nav-link text-light" asp-controller="Auth" asp-action="Login">Login</a>
+                </div>
+
+                <!-- User Profile Dropdown - Visible only when logged in -->
+                <div id="user-profile" class="profile-dropdown d-none">
+                    <button class="btn btn-link text-decoration-none">
+                        <i class="bi bi-person-circle"></i>
+                        <span class="ms-1">Account</span>
+                    </button>
+                    <div class="profile-dropdown-content">
+                        <div class="profile-info">
+                            <div><strong>UserName:</strong> <span id="user-name">User</span></div>
+                            <div><strong>Role:</strong> <span id="user-role">User</span></div>
+                        </div>
+                        <button class="profile-item logout-item" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Fixed Sidebar -->
+    <div id="sidebar" class="sidebar d-none">
+        <div class="d-flex flex-column flex-shrink-0 w-100">
+            <ul class="nav nav-pills flex-column mb-auto w-100" id="sidebar-menu">
+                <!-- Admin Menu Items -->
+                <li class="nav-item w-100 admin-menu-item">
+                    <a class="nav-link link-dark" asp-controller="SmartMeter" asp-action="MeterView">
+                        <i class="bi bi-speedometer2 me-2"></i>
+                        Meter
+                    </a>
+                </li>
+                <li class="nav-item w-100 admin-menu-item">
+                    <a class="nav-link link-dark" asp-controller="Consumer" asp-action="ConsumerView">
+                        <i class="bi bi-people-fill me-2"></i>
+                        Consumers
+                    </a>
+                </li>
+                <li class="nav-item w-100 admin-menu-item">
+                    <a class="nav-link link-dark" asp-controller="TariffList" asp-action="TariffListView">
+                        <i class="bi bi-currency-rupee me-2"></i>
+                        Tariffs
+                    </a>
+                </li>
+                <li class="nav-item w-100 admin-menu-item">
+                    <a class="nav-link link-dark" asp-controller="TariffSlab" asp-action="TariffSlabView">
+                        <i class="bi bi-graph-up me-2"></i>
+                        Tariff Slab
+                    </a>
+                </li>
+                <li class="nav-item w-100 admin-menu-item">
+                    <a class="nav-link link-dark" asp-controller="OrgUnit" asp-action="OrgUnitView">
+                        <i class="bi bi-diagram-3-fill"></i>
+                        Org Unit
+                    </a>
+                </li>
+                <li class="nav-item w-100 admin-menu-item">
+                    <a class="nav-link link-dark" asp-controller="AdminBilling" asp-action="AdminBillingView">
+                        <i class="bi bi-receipt"></i>
+                        Bill Details
+                    </a>
+                </li>
+                <li class="nav-item w-100 admin-menu-item">
+                    <a class="nav-link link-dark" asp-controller="User" asp-action="UserView">
+                        <i class="bi bi-people"></i>
+                        User
+                    </a>
+                </li>
+                <li class="nav-item w-100 admin-menu-item">
+                    <a class="nav-link link-dark" asp-controller="Request" asp-action="RequestAdminView">
+                        <i class="bi bi-file-earmark-text"></i>
+                        Meter Requests
+                    </a>
+                </li>
+
+                <!-- Consumer Menu Items -->
+                <li class="nav-item w-100 consumer-menu-item">
+                    <a class="nav-link link-dark" asp-controller="ConsumerMeter" asp-action="ConsumerMeterView">
+                        <i class="bi bi-speedometer2 me-2"></i>
+                        Meter
+                    </a>
+                </li>
+                <li class="nav-item w-100 consumer-menu-item">
+                    <a class="nav-link link-dark" asp-controller="ConsumerBilling" asp-action="ConsumerBillingView">
+                        <i class="bi bi-receipt me-2"></i>
+                        Bill
+                    </a>
+                </li>
+                <li class="nav-item w-100 consumer-menu-item">
+                    <a class="nav-link link-dark" asp-controller="Consumer" asp-action="ConsumerUpdate">
+                        <i class="bi bi-receipt me-2"></i>
+                        Update Details
+                    </a>
+                </li>
+                <li class="nav-item w-100 consumer-menu-item">
+                    <a class="nav-link link-dark" asp-controller="Request" asp-action="RequestConsumerView">
+                        <i class="bi bi-file-earmark-text"></i>
+                        Meter Requests
+                    </a>
+                </li>
+                <li class="nav-item w-100 consumer-menu-item">
+                    <a class="nav-link link-dark" asp-controller="ConsumerWallet" asp-action="ConsumerWalletView">
+                        <i class="bi bi-credit-card"></i>
+                        Wallet
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" class="mt-5 pt-3">
+        <div class="container-fluid">
+            <main role="main">
+                @RenderBody()
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer class="border-top text-muted py-3 mt-5">
+            <div class="container-fluid">
+                &copy; 2025 - MDMS -
+                <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const token = localStorage.getItem("jwtToken");
+            const mainContent = document.getElementById('main-content');
+            const logoLink = document.getElementById('logo-link');
+            const backgroundAnimation = document.querySelector('.background-animation');
+
+            // Check if this is the first load (no previous session tracking)
+            const isFirstLoad = sessionStorage.getItem('isAppInitialized') === null;
+
+            if (isFirstLoad) {
+                // First time app is running - clear any previous token and mark as initialized
+                if (token) {
+                    localStorage.removeItem("jwtToken");
+                    console.log("Cleared previous session on app startup");
+                }
+                sessionStorage.setItem('isAppInitialized', 'true');
+            }
+
+            if (token) {
+                // Logged in - show sidebar and profile dropdown, hide login link, hide background GIF
+                document.getElementById("sidebar").classList.remove("d-none");
+                document.getElementById("nav-login").classList.add("d-none");
+                document.getElementById("user-profile").classList.remove("d-none");
+                backgroundAnimation.style.display = 'none'; // Hide background GIF
+                mainContent.classList.add('main-content-with-sidebar');
+
+                // Set logo link to Dashboard for logged-in users
+                // logoLink.setAttribute('href', '/Dashboard/DashboardView');
+                // logoLink.setAttribute('asp-controller', 'Dashboard');
+                // logoLink.setAttribute('asp-action', 'DashboardView');
+
+                // Extract user info from JWT token
+                let userRole = '';
+                try {
+                    const payload = JSON.parse(atob(token.split('.')[1]));
+                    if (payload.unique_name) {
+                        document.getElementById("user-name").textContent = payload.unique_name;
+                    }
+                    if (payload.role) {
+                        userRole = payload.role;
+                        document.getElementById("user-role").textContent = payload.role;
+                    }
+                } catch (e) {
+                    console.log("Could not extract user info from token");
+                }
+
+                // Show/hide menu items based on user role
+                setupSidebarMenu(userRole);
+
+                // Set active state for current page
+                setActiveSidebarItem();
+            } else {
+                // Logged out - hide sidebar and profile dropdown, show login link, show background GIF
+                document.getElementById("sidebar").classList.add("d-none");
+                document.getElementById("nav-login").classList.remove("d-none");
+                document.getElementById("user-profile").classList.add("d-none");
+                backgroundAnimation.style.display = 'block'; // Show background GIF
+                mainContent.classList.remove('main-content-with-sidebar');
+
+                // Set logo link to Login for logged-out users
+                // logoLink.setAttribute('href', '/Auth/Login');
+                // logoLink.setAttribute('asp-controller', 'Auth');
+                // logoLink.setAttribute('asp-action', 'Login');
+            }
+        });
+
+        function setupSidebarMenu(userRole) {
+            // Hide all menu items first
+            document.querySelectorAll('.admin-menu-item, .consumer-menu-item').forEach(item => {
+                item.style.display = 'none';
+            });
+
+            // Show menu items based on role
+            if (userRole === 'Admin') {
+                document.querySelectorAll('.admin-menu-item').forEach(item => {
+                    item.style.display = 'block';
+                });
+            } else if (userRole === 'Consumer') {
+                document.querySelectorAll('.consumer-menu-item').forEach(item => {
+                    item.style.display = 'block';
+                });
+            }
+        }
+
+        function setActiveSidebarItem() {
+            // Get current URL path
+            const currentPath = window.location.pathname.toLowerCase();
+
+            // Remove active class from all sidebar items
+            document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Add active class to current page
+            document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+                const href = link.getAttribute('href')?.toLowerCase();
+                if (href && currentPath.includes(href)) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        function logout() {
+            localStorage.removeItem("jwtToken");
+            window.location.href = "/Auth/Login";
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+

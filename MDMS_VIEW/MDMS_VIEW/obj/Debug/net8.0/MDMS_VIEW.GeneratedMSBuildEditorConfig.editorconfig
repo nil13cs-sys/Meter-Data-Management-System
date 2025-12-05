@@ -1,0 +1,119 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = MDMS_VIEW
+build_property.RootNamespace = MDMS_VIEW
+build_property.ProjectDir = C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/nil13/Downloads/MDMS_Project/MDMS_Project/MDMS_VIEW/MDMS_VIEW/Views/AdminBilling/AdminBillingView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5CaWxsaW5nXEFkbWluQmlsbGluZ1ZpZXcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nil13/Downloads/MDMS_Project/MDMS_Project/MDMS_VIEW/MDMS_VIEW/Views/Auth/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nil13/Downloads/MDMS_Project/MDMS_Project/MDMS_VIEW/MDMS_VIEW/Views/Auth/SignUp.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFxTaWduVXAuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nil13/Downloads/MDMS_Project/MDMS_Project/MDMS_VIEW/MDMS_VIEW/Views/ConsumerBilling/ConsumerBillingView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29uc3VtZXJCaWxsaW5nXENvbnN1bWVyQmlsbGluZ1ZpZXcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nil13/Downloads/MDMS_Project/MDMS_Project/MDMS_VIEW/MDMS_VIEW/Views/ConsumerMeter/ConsumerMeterView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29uc3VtZXJNZXRlclxDb25zdW1lck1ldGVyVmlldy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nil13/Downloads/MDMS_Project/MDMS_Project/MDMS_VIEW/MDMS_VIEW/Views/ConsumerWallet/ConsumerWalletView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29uc3VtZXJXYWxsZXRcQ29uc3VtZXJXYWxsZXRWaWV3LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nil13/Downloads/MDMS_Project/MDMS_Project/MDMS_VIEW/MDMS_VIEW/Views/Consumer/ConsumerUpdate.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29uc3VtZXJcQ29uc3VtZXJVcGRhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nil13/Downloads/MDMS_Project/MDMS_Project/MDMS_VIEW/MDMS_VIEW/Views/Consumer/ConsumerView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29uc3VtZXJcQ29uc3VtZXJWaWV3LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nil13/Downloads/MDMS_Project/MDMS_Project/MDMS_VIEW/MDMS_VIEW/Views/Dashboard/DashboardView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFzaGJvYXJkXERhc2hib2FyZFZpZXcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nil13/Downloads/MDMS_Project/MDMS_Project/MDMS_VIEW/MDMS_VIEW/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nil13/Downloads/MDMS_Project/MDMS_Project/MDMS_VIEW/MDMS_VIEW/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nil13/Downloads/MDMS_Project/MDMS_Project/MDMS_VIEW/MDMS_VIEW/Views/OrgUnit/OrgUnitView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3JnVW5pdFxPcmdVbml0Vmlldy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nil13/Downloads/MDMS_Project/MDMS_Project/MDMS_VIEW/MDMS_VIEW/Views/Pay/PayControllerView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5XFBheUNvbnRyb2xsZXJWaWV3LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nil13/Downloads/MDMS_Project/MDMS_Project/MDMS_VIEW/MDMS_VIEW/Views/Request/RequestAdminView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVxdWVzdFxSZXF1ZXN0QWRtaW5WaWV3LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nil13/Downloads/MDMS_Project/MDMS_Project/MDMS_VIEW/MDMS_VIEW/Views/Request/RequestConsumerView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVxdWVzdFxSZXF1ZXN0Q29uc3VtZXJWaWV3LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nil13/Downloads/MDMS_Project/MDMS_Project/MDMS_VIEW/MDMS_VIEW/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nil13/Downloads/MDMS_Project/MDMS_Project/MDMS_VIEW/MDMS_VIEW/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nil13/Downloads/MDMS_Project/MDMS_Project/MDMS_VIEW/MDMS_VIEW/Views/SmartMeter/MeterView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU21hcnRNZXRlclxNZXRlclZpZXcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nil13/Downloads/MDMS_Project/MDMS_Project/MDMS_VIEW/MDMS_VIEW/Views/TariffList/TariffListView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFyaWZmTGlzdFxUYXJpZmZMaXN0Vmlldy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nil13/Downloads/MDMS_Project/MDMS_Project/MDMS_VIEW/MDMS_VIEW/Views/TariffSlab/TariffSlabView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFyaWZmU2xhYlxUYXJpZmZTbGFiVmlldy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nil13/Downloads/MDMS_Project/MDMS_Project/MDMS_VIEW/MDMS_VIEW/Views/User/UserView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxVc2VyVmlldy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nil13/Downloads/MDMS_Project/MDMS_Project/MDMS_VIEW/MDMS_VIEW/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nil13/Downloads/MDMS_Project/MDMS_Project/MDMS_VIEW/MDMS_VIEW/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nil13/Downloads/MDMS_Project/MDMS_Project/MDMS_VIEW/MDMS_VIEW/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-vruix84yx7

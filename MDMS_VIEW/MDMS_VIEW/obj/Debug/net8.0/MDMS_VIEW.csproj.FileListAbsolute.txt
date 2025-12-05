@@ -1,0 +1,100 @@
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\appsettings.Development.json
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\appsettings.json
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\MDMS_VIEW.staticwebassets.runtime.json
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\MDMS_VIEW.staticwebassets.endpoints.json
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\MDMS_VIEW.exe
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\MDMS_VIEW.deps.json
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\MDMS_VIEW.runtimeconfig.json
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\MDMS_VIEW.dll
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\MDMS_VIEW.pdb
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.GeneratedMSBuildEditorConfig.editorconfig
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.AssemblyInfoInputs.cache
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.AssemblyInfo.cs
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.csproj.CoreCompileInputs.cache
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.MvcApplicationPartsAssemblyInfo.cache
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.RazorAssemblyInfo.cache
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.RazorAssemblyInfo.cs
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\rjimswa.dswa.cache.json
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\scopedcss\bundle\MDMS_VIEW.styles.css
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\scopedcss\projectbundle\MDMS_VIEW.bundle.scp.css
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\staticwebassets.build.json
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\staticwebassets.build.json.cache
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\staticwebassets.development.json
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\staticwebassets.build.endpoints.json
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.dll
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\refint\MDMS_VIEW.dll
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.pdb
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.genruntimeconfig.cache
+C:\MDMS Backend Trial\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\ref\MDMS_VIEW.dll
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\appsettings.Development.json
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\appsettings.json
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\MDMS_VIEW.staticwebassets.endpoints.json
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\MDMS_VIEW.staticwebassets.runtime.json
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\MDMS_VIEW.exe
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\MDMS_VIEW.deps.json
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\MDMS_VIEW.runtimeconfig.json
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\MDMS_VIEW.dll
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\MDMS_VIEW.pdb
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.GeneratedMSBuildEditorConfig.editorconfig
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.AssemblyInfoInputs.cache
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.AssemblyInfo.cs
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.csproj.CoreCompileInputs.cache
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.MvcApplicationPartsAssemblyInfo.cache
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.RazorAssemblyInfo.cache
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.RazorAssemblyInfo.cs
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\rjimswa.dswa.cache.json
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\scopedcss\bundle\MDMS_VIEW.styles.css
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\scopedcss\projectbundle\MDMS_VIEW.bundle.scp.css
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\staticwebassets.build.json
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\staticwebassets.build.json.cache
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\staticwebassets.development.json
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\staticwebassets.build.endpoints.json
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.dll
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\refint\MDMS_VIEW.dll
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.pdb
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.genruntimeconfig.cache
+C:\Nilanjan\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\ref\MDMS_VIEW.dll
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\appsettings.Development.json
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\appsettings.json
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\MDMS_VIEW.staticwebassets.runtime.json
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\MDMS_VIEW.staticwebassets.endpoints.json
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\MDMS_VIEW.exe
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\MDMS_VIEW.deps.json
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\MDMS_VIEW.runtimeconfig.json
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\MDMS_VIEW.dll
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\bin\Debug\net8.0\MDMS_VIEW.pdb
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.AssemblyInfoInputs.cache
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.AssemblyInfo.cs
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.csproj.CoreCompileInputs.cache
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.RazorAssemblyInfo.cache
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.RazorAssemblyInfo.cs
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\rjimswa.dswa.cache.json
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\scopedcss\bundle\MDMS_VIEW.styles.css
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\scopedcss\projectbundle\MDMS_VIEW.bundle.scp.css
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\staticwebassets.build.json.cache
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\staticwebassets.development.json
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\staticwebassets.build.endpoints.json
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\swae.build.ex.cache
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.dll
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\refint\MDMS_VIEW.dll
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.pdb
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\MDMS_VIEW.genruntimeconfig.cache
+C:\Users\nil13\Downloads\MDMS_Project\MDMS_Project\MDMS_VIEW\MDMS_VIEW\obj\Debug\net8.0\ref\MDMS_VIEW.dll

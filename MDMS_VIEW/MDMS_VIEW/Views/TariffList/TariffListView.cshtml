@@ -1,0 +1,589 @@
+﻿
+@{
+    ViewData["Title"] = "TariffList";
+}
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <button id="loadBtn" class="btn btn-primary">
+            <i class="bi bi-arrow-clockwise"></i> Load Tariffs
+        </button>
+        <h2 class="text-primary"><i class="bi bi-currency-rupee"></i> Tariff List</h2>
+        <div>
+            <button id="addTariffBtn" class="btn btn-success me-2">
+                <i class="bi bi-plus-circle"></i> Add Tariff
+            </button>
+            <button id="addTariffListBtn" class="btn btn-success">
+                <i class="bi bi-plus-circle-fill"></i> Add Tariff List
+            </button>
+        </div>
+    </div>
+
+    <div class="card shadow-lg p-4">
+        <div id="tariffs" class="table-responsive"></div>
+    </div>
+</div>
+
+<!-- Modal for Add Tariff List -->
+<div class="modal fade" id="tariffModal" tabindex="-1" aria-labelledby="tariffModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="tariffModalLabel">Add Tariff List</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="tariffForm">
+                    <div class="mb-3">
+                        <label for="tariffType" class="form-label fw-semibold">Tariff Type *</label>
+                        <select id="tariffType" class="form-control" required>
+                            <option value="">Select Tariff Type</option>
+                            <!-- Options will be populated dynamically -->
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="effectiveFrom" class="form-label fw-semibold">Effective From *</label>
+                        <input type="date" id="effectiveFrom" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="effectiveTo" class="form-label fw-semibold">Effective To</label>
+                        <input type="date" id="effectiveTo" class="form-control" placeholder="Optional end date" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="baseRate" class="form-label fw-semibold">Base Rate *</label>
+                        <input type="number" step="0.01" id="baseRate" class="form-control" placeholder="Enter base rate" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="taxRate" class="form-label fw-semibold">Tax Rate *</label>
+                        <input type="number" step="0.01" id="taxRate" class="form-control" placeholder="Enter tax rate" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Save</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Add Tariff -->
+<div class="modal fade" id="addTariffModal" tabindex="-1" aria-labelledby="addTariffModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title" id="addTariffModalLabel">Add Tariff</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addTariffForm">
+                    <div class="mb-3">
+                        <label for="tariffName" class="form-label fw-semibold">Tariff Name *</label>
+                        <input type="text" id="tariffName" class="form-control" placeholder="Enter tariff name" required />
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Save</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- jQuery + Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    let tariffsData = [];
+    let currentPage = 1;
+    const pageSize = 5;
+    let filteredData = [];
+    let allTariffs = []; // Store all tariffs for dropdown
+
+    // ✅ Load all tariffs
+    $("#loadBtn").click(loadAllTariffs);
+
+    function loadAllTariffs() {
+        const token = localStorage.getItem("jwtToken");
+
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        $.ajax({
+            url: "https://localhost:7145/api/TariffList/GetAllTariffs",
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                tariffsData = data;
+                filteredData = [...data];
+                currentPage = 1;
+                renderTariffTable();
+            },
+            error: function (xhr) {
+                if (xhr.status === 401) {
+                    $("#tariffs").html("<p class='text-danger'>Unauthorized. Please login again.</p>");
+                } else {
+                    $("#tariffs").html("<p class='text-danger'>Error fetching data.</p>");
+                }
+                console.error("Load error:", xhr);
+            }
+        });
+    }
+
+    // ✅ Load all tariffs for dropdown
+    function loadTariffsForDropdown() {
+        const token = localStorage.getItem("jwtToken");
+
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        $.ajax({
+            url: "https://localhost:7145/api/Tariff/GetAllTariffs",
+            type: "GET",
+            headers: { "Authorization": "Bearer " + token },
+            success: function (data) {
+                allTariffs = data;
+                populateTariffDropdown(data);
+            },
+            error: function (xhr) {
+                console.error("Error loading tariffs for dropdown:", xhr);
+                alert("Error loading tariff types. Please try again.");
+            }
+        });
+    }
+
+    // ✅ Populate tariff dropdown
+    function populateTariffDropdown(tariffs) {
+        const dropdown = $("#tariffType");
+        dropdown.empty();
+        dropdown.append('<option value="">Select Tariff Type</option>');
+
+        tariffs.forEach(tariff => {
+            dropdown.append(`<option value="${tariff.tariffId}">${tariff.name}</option>`);
+        });
+    }
+
+    // ✅ Open Modal for Add Tariff List
+    $("#addTariffListBtn").click(function () {
+        $("#tariffForm")[0].reset();
+        $("#tariffModalLabel").text("Add Tariff List");
+
+        // Load tariffs for dropdown
+        loadTariffsForDropdown();
+
+        // Set current date for Effective From
+        const today = new Date().toISOString().split('T')[0];
+        $("#effectiveFrom").val(today);
+
+        $("#tariffModal").modal("show");
+    });
+
+    // ✅ Open Modal for Add Tariff
+    $("#addTariffBtn").click(function () {
+        $("#addTariffForm")[0].reset();
+        $("#addTariffModalLabel").text("Add Tariff");
+        $("#addTariffModal").modal("show");
+    });
+
+    // ✅ Submit Add Tariff Form
+    $("#addTariffForm").submit(function (e) {
+        e.preventDefault();
+
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        const tariffData = {
+            name: $("#tariffName").val().trim()
+        };
+
+        // Validate input
+        if (!tariffData.name) {
+            alert("Please enter a tariff name");
+            return;
+        }
+
+        $.ajax({
+            url: "https://localhost:7145/api/Tariff/CreateTariff",
+            type: "POST",
+            headers: {
+                "Authorization": "Bearer " + token,
+                "Content-Type": "application/json"
+            },
+            data: JSON.stringify(tariffData),
+            success: function (response) {
+                $("#addTariffModal").modal("hide");
+                alert("Tariff added successfully!");
+                // Reload tariffs for dropdown in case new tariff was added
+                loadTariffsForDropdown();
+            },
+            error: function (xhr) {
+                if (xhr.status === 403) {
+                    alert("Access denied. You don't have permission to add tariffs.");
+                } else if (xhr.status === 400) {
+                    alert("Bad request. Please check the tariff name.");
+                } else if (xhr.status === 409) {
+                    alert("A tariff with this name already exists.");
+                } else {
+                    alert("Error saving tariff.");
+                }
+                console.error("Save error:", xhr);
+            }
+        });
+    });
+
+    // ✅ Submit Tariff List Form (Add Tariff List functionality)
+    $("#tariffForm").submit(function (e) {
+        e.preventDefault();
+
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "/Auth/Login";
+            return;
+        }
+
+        const selectedTariffId = parseInt($("#tariffType").val());
+        const selectedTariff = allTariffs.find(tariff => tariff.tariffId === selectedTariffId);
+
+        if (!selectedTariff) {
+            alert("Please select a valid tariff type");
+            return;
+        }
+
+        const tariffList = {
+            tariffType: selectedTariffId, // This will be the TariffId
+            name: selectedTariff.name,    // This will be the Name from selected tariff
+            effectiveFrom: $("#effectiveFrom").val(),
+            effectiveTo: $("#effectiveTo").val() || null,
+            baseRate: parseFloat($("#baseRate").val()),
+            taxRate: parseFloat($("#taxRate").val())
+        };
+
+        $.ajax({
+            url: "https://localhost:7145/api/TariffList/CreateTariff",
+            type: "POST",
+            headers: {
+                "Authorization": "Bearer " + token,
+                "Content-Type": "application/json"
+            },
+            data: JSON.stringify(tariffList),
+            success: function () {
+                $("#tariffModal").modal("hide");
+                loadAllTariffs();
+                alert("Tariff List added successfully!");
+            },
+            // error: function (xhr) {
+            //     if (xhr.status === 403) {
+            //         alert("Access denied. You don't have permission to add tariffs.");
+            //     } else {
+            //         alert("Error saving tariff list.");
+            //     }
+            //     console.error("Save error:", xhr);
+            // }
+                error: function (xhr) {
+        let userMessage = '';
+
+        if (xhr.status === 403) {
+            userMessage = "❌ Access Denied\n\nYou don't have permission to add tariffs.\n\nPlease contact your administrator for access.";
+        }
+        else if (xhr.status === 400) {
+            userMessage = "❌ Invalid Input\n\nPlease check the tariff information:\n• Tariff name should not be empty\n• All fields should be properly filled\n• Check for special characters";
+        }
+        else if (xhr.status === 409) {
+            userMessage = "❌ Tariff Already Exists\n\nA tariff with this name already exists.\n\nPlease use a different tariff name.";
+        }
+        else if (xhr.status === 500) {
+            // Better error extraction for 500 status
+            let errorDetails = '';
+
+            // Try multiple ways to extract the error message
+            if (xhr.responseText) {
+                try {
+                    const response = JSON.parse(xhr.responseText);
+
+                    // Check different possible locations for the error message
+                    errorDetails = response.message || response.title || response.detail ||
+                                  response.error || response.Message ||
+                                  (response.errors && JSON.stringify(response.errors)) ||
+                                  xhr.responseText;
+
+                    console.log("Raw 500 error response:", response);
+                    console.log("Extracted error details:", errorDetails);
+
+                } catch (e) {
+                    // If JSON parsing fails, use the raw response text
+                    errorDetails = xhr.responseText;
+                    console.log("Raw response text:", errorDetails);
+                }
+            }
+
+            // Convert to lowercase for easier matching
+            const errorText = errorDetails.toString().toLowerCase();
+            console.log("Error text for matching:", errorText);
+
+            // Now check for specific cases
+            if (errorText.includes("chk_effectivedates") ||
+                errorText.includes("effective date") ||
+                errorText.includes("from date") ||
+                errorText.includes("to date") ||
+                errorText.includes("date range") ||
+                errorText.includes("start date") ||
+                errorText.includes("end date")) {
+                userMessage = "❌ Invalid Date Range\n\nThere's an issue with the tariff dates:\n\n• Start date must be before end date\n• Check if dates are in the correct order\n• End date cannot be earlier than start date";
+            }
+            else if (errorText.includes("chk_nooverlappingtariffdates") ||
+                     errorText.includes("overlap") ||
+                     errorText.includes("conflict") && errorText.includes("date")) {
+                userMessage = "❌ Date Overlap\n\nThis tariff overlaps with existing dates:\n\n• Check if dates conflict with other tariffs\n• Adjust start or end date to avoid overlap\n• Ensure date range is unique";
+            }
+            else if (errorText.includes("check constraint")) {
+                userMessage = "❌ Invalid Data\n\nSome tariff information doesn't meet requirements:\n\n• Check all date ranges are valid\n• Ensure rates are positive numbers\n• Verify all required fields are correct";
+            }
+            else if (errorText.includes("insert") && errorText.includes("conflict")) {
+                userMessage = "❌ Data Conflict\n\nThis tariff conflicts with existing data:\n\n• Check for duplicate tariff names\n• Verify date ranges don't overlap\n• Ensure all values are within allowed limits";
+            }
+            else if (errorText.includes("foreign key")) {
+                userMessage = "❌ Reference Error\n\nSome referenced data doesn't exist:\n\n• Check if all related data is valid\n• Verify category or other references exist";
+            }
+            else if (errorText.includes("unique") || errorText.includes("duplicate")) {
+                userMessage = "❌ Duplicate Entry\n\nA tariff with similar details already exists.\n\nPlease use a different name or adjust the details.";
+            }
+            else {
+                userMessage = "❌ System Error\n\nWe encountered a problem saving the tariff.\n\nPlease:\n• Check all information is correct\n• Ensure start date is before end date\n• Try again in a few moments\n• Contact support if it continues";
+            }
+        }
+        else if (xhr.status === 401) {
+            userMessage = "❌ Session Expired\n\nYour login has expired.\n\nPlease refresh the page and login again.";
+        }
+        else if (xhr.status === 404) {
+            userMessage = "❌ Service Unavailable\n\nThe tariff service is currently unavailable.\n\nPlease try again later.";
+        }
+        else if (xhr.status === 422) {
+            userMessage = "❌ Invalid Data\n\nPlease check the tariff details:\n\n• All fields must be properly formatted\n• Dates should be in correct format\n• Rates should be valid numbers\n• Start date must be before end date";
+        }
+        else {
+            userMessage = "❌ Unexpected Error\n\nWe encountered an unexpected problem.\n\nPlease:\n• Check your internet connection\n• Verify all tariff information\n• Ensure start date is before end date\n• Try again in a few moments";
+        }
+
+        alert(userMessage);
+        console.error("Save error details:", {
+            status: xhr.status,
+            statusText: xhr.statusText,
+            responseText: xhr.responseText,
+            fullError: xhr
+        });
+    }
+
+        });
+    });
+
+    // ✅ Delete Tariff
+    $(document).on("click", ".deleteBtn", function () {
+        const id = $(this).data("id");
+        const tariff = tariffsData.find(tariff => tariff.tariffListId === id);
+
+        if (tariff && confirm(`Are you sure you want to delete tariff "${tariff.name}"?`)) {
+            const token = localStorage.getItem("jwtToken");
+
+            if (!token) {
+                alert("Please login first!");
+                window.location.href = "/Auth/Login";
+                return;
+            }
+
+            $.ajax({
+                url: `https://localhost:7145/api/TariffList/DeleteTariff/${id}`,
+                type: "DELETE",
+                headers: { "Authorization": "Bearer " + token },
+                success: function () {
+                    loadAllTariffs();
+                    alert("Tariff deleted successfully!");
+                },
+                error: function (xhr) {
+                    if (xhr.status === 403) {
+                        alert("Access denied. You don't have permission to delete tariffs.");
+                    } else {
+                        alert("Error deleting tariff.");
+                    }
+                    console.error("Delete error:", xhr);
+                }
+            });
+        }
+    });
+
+    // ✅ Generate page numbers with ellipsis
+    function getPageNumbers() {
+        const totalPages = Math.ceil(filteredData.length / pageSize);
+        const pageNumbers = [];
+
+        if (totalPages <= 5) {
+            for (let i = 1; i <= totalPages; i++) {
+                pageNumbers.push(i);
+            }
+        } else {
+            pageNumbers.push(1);
+            let startPage = Math.max(2, currentPage - 1);
+            let endPage = Math.min(totalPages - 1, currentPage + 1);
+
+            if (startPage > 2) {
+                pageNumbers.push('...');
+            }
+
+            for (let i = startPage; i <= endPage; i++) {
+                pageNumbers.push(i);
+            }
+
+            if (endPage < totalPages - 1) {
+                pageNumbers.push('...');
+            }
+
+            pageNumbers.push(totalPages);
+        }
+
+        return pageNumbers;
+    }
+
+    // ✅ Render Table with Enhanced Pagination
+    function renderTariffTable() {
+        if (!filteredData || filteredData.length === 0) {
+            $("#tariffs").html("<p class='text-muted text-center'>No tariffs found.</p>");
+            return;
+        }
+
+        const totalPages = Math.ceil(filteredData.length / pageSize);
+        const start = (currentPage - 1) * pageSize;
+        const end = start + pageSize;
+        const paginatedData = filteredData.slice(start, end);
+        const pageNumbers = getPageNumbers();
+
+        let html = `
+            <table class='table table-hover align-middle text-center'>
+                <thead class='table-dark'>
+                    <tr>
+                        <th>ID</th>
+                        <th>Tariff Type</th>
+                        <th>Name</th>
+                        <th>Effective From</th>
+                        <th>Effective To</th>
+                        <th>Base Rate</th>
+                        <th>Tax Rate</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `;
+
+        paginatedData.forEach(tariff => {
+            html += `
+                <tr>
+                    <td>${tariff.tariffListId}</td>
+                    <td>${tariff.tariffType}</td>
+                    <td>${tariff.name}</td>
+                    <td>${formatDate(tariff.effectiveFrom)}</td>
+                    <td>${tariff.effectiveTo ? formatDate(tariff.effectiveTo) : 'N/A'}</td>
+                    <td><i class="bi bi-currency-rupee"></i> ${tariff.baseRate.toFixed(2)}</td>
+                    <td>${tariff.taxRate.toFixed(2)}</td>
+                    <td>
+                        <button class='btn btn-danger btn-sm deleteBtn' data-id='${tariff.tariffListId}'>
+                            <i class='bi bi-trash'></i> Delete
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+
+        html += `
+                </tbody>
+            </table>
+
+            <!-- Enhanced Pagination Controls -->
+            <div class='d-flex justify-content-between align-items-center mt-4'>
+                <button class='btn btn-outline-primary btn-sm' id='prevPage' ${currentPage === 1 ? "disabled" : ""}>
+                    <i class='bi bi-arrow-left'></i> Previous
+                </button>
+
+                <div class='d-flex gap-2'>
+        `;
+
+        pageNumbers.forEach((page, index) => {
+            if (page === '...') {
+                html += `<span class='px-3 py-2 text-muted'>...</span>`;
+            } else {
+                html += `
+                    <button class='btn btn-sm ${currentPage === page ? 'btn-primary' : 'btn-outline-primary'} page-number' data-page='${page}'>
+                        ${page}
+                    </button>
+                `;
+            }
+        });
+
+        html += `
+                </div>
+
+                <button class='btn btn-outline-primary btn-sm' id='nextPage' ${currentPage === totalPages ? "disabled" : ""}>
+                    Next <i class='bi bi-arrow-right'></i>
+                </button>
+            </div>
+
+            <div class='text-center mt-2'>
+                <small class='text-muted'>
+                    Page ${currentPage} of ${totalPages} |
+                    Showing ${paginatedData.length} of ${filteredData.length} tariffs
+                </small>
+            </div>
+        `;
+
+        $("#tariffs").html(html);
+
+        $("#prevPage").off('click').click(() => {
+            if (currentPage > 1) {
+                currentPage--;
+                renderTariffTable();
+            }
+        });
+
+        $("#nextPage").off('click').click(() => {
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderTariffTable();
+            }
+        });
+
+        $(".page-number").off('click').click(function() {
+            const page = parseInt($(this).data('page'));
+            if (page && page !== currentPage) {
+                currentPage = page;
+                renderTariffTable();
+            }
+        });
+    }
+
+    // Format date for display
+    function formatDate(dateString) {
+        if (!dateString) return 'N/A';
+        const date = new Date(dateString);
+        return date.toLocaleDateString('en-IN'); // Indian date format
+    }
+
+    // Auto-load tariffs when page loads if user is authenticated
+    $(document).ready(function () {
+        const token = localStorage.getItem("jwtToken");
+        if (token) {
+            loadAllTariffs();
+            // Pre-load tariffs for dropdown
+            loadTariffsForDropdown();
+        } else {
+            window.location.href = "/Auth/Login";
+        }
+    });
+</script>

@@ -1,0 +1,583 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Nilanjan\\MDMS_VIEW\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\views\\request\\requestadminview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\views\\request\\requestadminview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\views\\consumerwallet\\consumerwalletview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\views\\consumerwallet\\consumerwalletview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\views\\user\\userview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\views\\user\\userview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\views\\auth\\signup.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\views\\auth\\signup.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\views\\pay\\paycontrollerview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\views\\pay\\paycontrollerview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\views\\consumerbilling\\consumerbillingview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\views\\consumerbilling\\consumerbillingview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\controllers\\paycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\controllers\\paycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\views\\consumer\\consumerview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\views\\consumer\\consumerview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\views\\consumermeter\\consumermeterview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\views\\consumermeter\\consumermeterview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\views\\request\\requestconsumerview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\views\\request\\requestconsumerview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\controllers\\consumerwallet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\controllers\\consumerwallet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\views\\adminbilling\\adminbillingview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\views\\adminbilling\\adminbillingview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\views\\tarifflist\\tarifflistview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\views\\tarifflist\\tarifflistview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\views\\smartmeter\\meterview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\views\\smartmeter\\meterview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\controllers\\adminbilling.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\controllers\\adminbilling.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\views\\tariffslab\\tariffslabview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\views\\tariffslab\\tariffslabview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\controllers\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\controllers\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\controllers\\consumerbilling.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\controllers\\consumerbilling.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\views\\consumer\\consumerupdate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\views\\consumer\\consumerupdate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\views\\auth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\views\\auth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\controllers\\request.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\controllers\\request.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\views\\orgunit\\orgunitview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\views\\orgunit\\orgunitview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\controllers\\orgunit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\controllers\\orgunit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\controllers\\tarifflist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\controllers\\tarifflist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\controllers\\consumermeter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\controllers\\consumermeter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\views\\dashboard\\dashboardview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\views\\dashboard\\dashboardview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\controllers\\consumer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\controllers\\consumer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\controllers\\dashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\controllers\\dashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\mdms_view.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\mdms_view.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\controllers\\smartmeter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\controllers\\smartmeter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|c:\\nilanjan\\mdms_view\\mdms_view\\controllers\\tariffslab.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A95E949E-B54F-40EF-92A4-3BF27F734552}|MDMS_VIEW\\MDMS_VIEW.csproj|solutionrelative:mdms_view\\controllers\\tariffslab.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "SignUp.cshtml",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\Auth\\SignUp.cshtml",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Views\\Auth\\SignUp.cshtml",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\Auth\\SignUp.cshtml",
+              "RelativeToolTip": "MDMS_VIEW\\Views\\Auth\\SignUp.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAMQAAABKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-11T06:56:38.682Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "UserView.cshtml",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\User\\UserView.cshtml",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Views\\User\\UserView.cshtml",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\User\\UserView.cshtml",
+              "RelativeToolTip": "MDMS_VIEW\\Views\\User\\UserView.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-09T13:47:02.303Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ConsumerWalletView.cshtml",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\ConsumerWallet\\ConsumerWalletView.cshtml",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Views\\ConsumerWallet\\ConsumerWalletView.cshtml",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\ConsumerWallet\\ConsumerWalletView.cshtml",
+              "RelativeToolTip": "MDMS_VIEW\\Views\\ConsumerWallet\\ConsumerWalletView.cshtml",
+              "ViewState": "AgIAAKIAAAAAAAAAAAAAAMIAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-19T10:59:47.207Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "RequestAdminView.cshtml",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\Request\\RequestAdminView.cshtml",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Views\\Request\\RequestAdminView.cshtml",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\Request\\RequestAdminView.cshtml",
+              "RelativeToolTip": "MDMS_VIEW\\Views\\Request\\RequestAdminView.cshtml",
+              "ViewState": "AgIAAG4CAAAAAAAAAAAAAIwCAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-17T10:40:40.841Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "PayController.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\PayController.cs",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Controllers\\PayController.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\PayController.cs",
+              "RelativeToolTip": "MDMS_VIEW\\Controllers\\PayController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T13:13:01.862Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "PayControllerView.cshtml",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\Pay\\PayControllerView.cshtml",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Views\\Pay\\PayControllerView.cshtml",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\Pay\\PayControllerView.cshtml",
+              "RelativeToolTip": "MDMS_VIEW\\Views\\Pay\\PayControllerView.cshtml",
+              "ViewState": "AgIAALkBAAAAAAAAAAAYwFUCAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-19T13:13:27.805Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ConsumerBillingView.cshtml",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\ConsumerBilling\\ConsumerBillingView.cshtml",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Views\\ConsumerBilling\\ConsumerBillingView.cshtml",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\ConsumerBilling\\ConsumerBillingView.cshtml",
+              "RelativeToolTip": "MDMS_VIEW\\Views\\ConsumerBilling\\ConsumerBillingView.cshtml",
+              "ViewState": "AgIAALsDAAAAAAAAAAAUwNEDAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-07T01:32:01.644Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ConsumerMeterView.cshtml",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\ConsumerMeter\\ConsumerMeterView.cshtml",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Views\\ConsumerMeter\\ConsumerMeterView.cshtml",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\ConsumerMeter\\ConsumerMeterView.cshtml",
+              "RelativeToolTip": "MDMS_VIEW\\Views\\ConsumerMeter\\ConsumerMeterView.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIcBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-07T01:31:01.978Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "MDMS_VIEW\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAHQAAAAAAAAAAAAAwI8AAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-03T10:35:47.997Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ConsumerView.cshtml",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\Consumer\\ConsumerView.cshtml",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Views\\Consumer\\ConsumerView.cshtml",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\Consumer\\ConsumerView.cshtml",
+              "RelativeToolTip": "MDMS_VIEW\\Views\\Consumer\\ConsumerView.cshtml",
+              "ViewState": "AgIAALICAAAAAAAAAAAAAM4CAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-03T16:11:13.24Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "RequestConsumerView.cshtml",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\Request\\RequestConsumerView.cshtml",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Views\\Request\\RequestConsumerView.cshtml",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\Request\\RequestConsumerView.cshtml",
+              "RelativeToolTip": "MDMS_VIEW\\Views\\Request\\RequestConsumerView.cshtml",
+              "ViewState": "AgIAAMQBAAAAAAAAAAAgwOwBAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-17T10:42:32.599Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\User.cs",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Controllers\\User.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\User.cs",
+              "RelativeToolTip": "MDMS_VIEW\\Controllers\\User.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-09T13:46:32.347Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ConsumerWallet.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\ConsumerWallet.cs",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Controllers\\ConsumerWallet.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\ConsumerWallet.cs",
+              "RelativeToolTip": "MDMS_VIEW\\Controllers\\ConsumerWallet.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T10:59:10.458Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "TariffListView.cshtml",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\TariffList\\TariffListView.cshtml",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Views\\TariffList\\TariffListView.cshtml",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\TariffList\\TariffListView.cshtml",
+              "RelativeToolTip": "MDMS_VIEW\\Views\\TariffList\\TariffListView.cshtml",
+              "ViewState": "AgIAAGABAAAAAAAAAADwv4ABAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-14T13:48:31.089Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "AdminBillingView.cshtml",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\AdminBilling\\AdminBillingView.cshtml",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Views\\AdminBilling\\AdminBillingView.cshtml",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\AdminBilling\\AdminBillingView.cshtml",
+              "RelativeToolTip": "MDMS_VIEW\\Views\\AdminBilling\\AdminBillingView.cshtml",
+              "ViewState": "AgIAAOoBAAAAAAAAAADwvw4EAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-17T13:19:34.921Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "MeterView.cshtml",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\SmartMeter\\MeterView.cshtml",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Views\\SmartMeter\\MeterView.cshtml",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\SmartMeter\\MeterView.cshtml",
+              "RelativeToolTip": "MDMS_VIEW\\Views\\SmartMeter\\MeterView.cshtml",
+              "ViewState": "AgIAAPYIAAAAAAAAAADwvwIJAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-04T09:00:25.596Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "AdminBilling.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\AdminBilling.cs",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Controllers\\AdminBilling.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\AdminBilling.cs",
+              "RelativeToolTip": "MDMS_VIEW\\Controllers\\AdminBilling.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-17T13:18:44.234Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "TariffSlabView.cshtml",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\TariffSlab\\TariffSlabView.cshtml",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Views\\TariffSlab\\TariffSlabView.cshtml",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\TariffSlab\\TariffSlabView.cshtml",
+              "RelativeToolTip": "MDMS_VIEW\\Views\\TariffSlab\\TariffSlabView.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAPkBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-04T11:31:02.973Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\Auth\\Login.cshtml",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Views\\Auth\\Login.cshtml",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\Auth\\Login.cshtml",
+              "RelativeToolTip": "MDMS_VIEW\\Views\\Auth\\Login.cshtml",
+              "ViewState": "AgIAAMAAAAAAAAAAAAAAAMUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-03T10:33:47.555Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "ConsumerBilling.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\ConsumerBilling.cs",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Controllers\\ConsumerBilling.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\ConsumerBilling.cs",
+              "RelativeToolTip": "MDMS_VIEW\\Controllers\\ConsumerBilling.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-07T01:29:42.184Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "site.css",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\wwwroot\\css\\site.css",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "MDMS_VIEW\\wwwroot\\css\\site.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAOoAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-11-04T04:11:15.387Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "ConsumerUpdate.cshtml",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\Consumer\\ConsumerUpdate.cshtml",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Views\\Consumer\\ConsumerUpdate.cshtml",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\Consumer\\ConsumerUpdate.cshtml",
+              "RelativeToolTip": "MDMS_VIEW\\Views\\Consumer\\ConsumerUpdate.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAF0BAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-11T09:11:03.025Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "ConsumerMeter.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\ConsumerMeter.cs",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Controllers\\ConsumerMeter.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\ConsumerMeter.cs",
+              "RelativeToolTip": "MDMS_VIEW\\Controllers\\ConsumerMeter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-07T01:29:22.382Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Request.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\Request.cs",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Controllers\\Request.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\Request.cs",
+              "RelativeToolTip": "MDMS_VIEW\\Controllers\\Request.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-17T10:38:49.748Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "OrgUnitView.cshtml",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\OrgUnit\\OrgUnitView.cshtml",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Views\\OrgUnit\\OrgUnitView.cshtml",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\OrgUnit\\OrgUnitView.cshtml",
+              "RelativeToolTip": "MDMS_VIEW\\Views\\OrgUnit\\OrgUnitView.cshtml",
+              "ViewState": "AgIAAAsEAAAAAAAAAAAAwBYEAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T04:45:51.134Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "OrgUnit.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\OrgUnit.cs",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Controllers\\OrgUnit.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\OrgUnit.cs",
+              "RelativeToolTip": "MDMS_VIEW\\Controllers\\OrgUnit.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T04:45:19.835Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "TariffList.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\TariffList.cs",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Controllers\\TariffList.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\TariffList.cs",
+              "RelativeToolTip": "MDMS_VIEW\\Controllers\\TariffList.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T10:40:01.685Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "MDMS_VIEW\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-03T10:33:17.405Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "DashboardView.cshtml",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\Dashboard\\DashboardView.cshtml",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Views\\Dashboard\\DashboardView.cshtml",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Views\\Dashboard\\DashboardView.cshtml",
+              "RelativeToolTip": "MDMS_VIEW\\Views\\Dashboard\\DashboardView.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-10T07:20:46.677Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Consumer.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\Consumer.cs",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Controllers\\Consumer.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\Consumer.cs",
+              "RelativeToolTip": "MDMS_VIEW\\Controllers\\Consumer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-03T16:10:13.536Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Dashboard.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\Dashboard.cs",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Controllers\\Dashboard.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\Dashboard.cs",
+              "RelativeToolTip": "MDMS_VIEW\\Controllers\\Dashboard.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-10T07:20:16.96Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "MDMS_VIEW.csproj",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\MDMS_VIEW.csproj",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\MDMS_VIEW.csproj",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\MDMS_VIEW.csproj",
+              "RelativeToolTip": "MDMS_VIEW\\MDMS_VIEW.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-11-10T06:37:03.734Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "SmartMeter.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\SmartMeter.cs",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Controllers\\SmartMeter.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\SmartMeter.cs",
+              "RelativeToolTip": "MDMS_VIEW\\Controllers\\SmartMeter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T08:59:46.255Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Program.cs",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Program.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Program.cs",
+              "RelativeToolTip": "MDMS_VIEW\\Program.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAQwBwAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-03T16:07:20.146Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "TariffSlab.cs",
+              "DocumentMoniker": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\TariffSlab.cs",
+              "RelativeDocumentMoniker": "MDMS_VIEW\\Controllers\\TariffSlab.cs",
+              "ToolTip": "C:\\Nilanjan\\MDMS_VIEW\\MDMS_VIEW\\Controllers\\TariffSlab.cs",
+              "RelativeToolTip": "MDMS_VIEW\\Controllers\\TariffSlab.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T11:30:25.642Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
